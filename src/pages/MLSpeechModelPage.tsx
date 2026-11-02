@@ -327,7 +327,7 @@ export const MLSpeechModelPage: React.FC = () => {
           <div className="space-y-0.5">
             <span className="font-bold">Non-Diagnostic Research Notice:</span>
             <p className="text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
-              FluencyAI's ML studio provides experimental acoustic estimates to support speech practice self-awareness. These simulated metrics do NOT constitute a medical diagnosis, SLP clinical evaluation, or formal disability rating.
+              StutterCare AI's ML studio provides experimental acoustic estimates to support speech practice self-awareness. These simulated metrics do NOT constitute a medical diagnosis, SLP clinical evaluation, or formal disability rating.
             </p>
           </div>
         </div>

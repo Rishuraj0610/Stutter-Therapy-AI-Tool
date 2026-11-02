@@ -22,7 +22,7 @@ export const DisclaimerNotice: React.FC<{ compact?: boolean }> = ({ compact }) =
             Clinical Therapy Advisory & Disclaimer
           </h4>
           <p className="leading-relaxed text-[11px] text-amber-800 dark:text-amber-300">
-            FluencyAI is designed based on evidence-based Speech-Language Pathology principles (Prolonged Speech, Camperdown Program, and CBT for Social Communication Anxiety). It acts as an adjunct biofeedback tool and connects patients with certified Speech-Language Pathologists (SLPs). For acute physical vocal cords or psychiatric distress, consult a medical physician directly.
+            StutterCare AI is designed based on evidence-based Speech-Language Pathology principles (Prolonged Speech, Camperdown Program, and CBT for Social Communication Anxiety). It acts as an adjunct biofeedback tool and connects patients with certified Speech-Language Pathologists (SLPs). For acute physical vocal cords or psychiatric distress, consult a medical physician directly.
           </p>
         </div>
       </div>

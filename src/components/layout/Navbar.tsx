@@ -78,13 +78,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, isSidebarOpen }
           onClick={() => setCurrentPage(isAuthenticated ? (user?.role === 'therapist' ? 'admin' : 'dashboard') : 'landing')}
           className="flex items-center gap-2.5 text-left group"
         >
-          <div className="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-bold text-sm shadow-xs group-hover:bg-teal-800 transition-colors">
-            <HeartPulse className="w-4 h-4" />
+          <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shadow-xs border border-teal-500/20 group-hover:scale-105 transition-transform bg-white dark:bg-slate-800">
+            <img
+              src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+              alt="StutterCare AI"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-                FluencyAI
+                StutterCare AI
               </span>
               <span className="rounded-md bg-teal-50 px-1.5 py-0.2 text-[10px] font-semibold text-teal-700 border border-teal-200/60 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800">
                 Clinical

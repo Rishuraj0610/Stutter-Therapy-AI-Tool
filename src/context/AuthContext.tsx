@@ -891,7 +891,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `FluencyAI-Patient-Data-${user.id}.json`;
+    a.download = `StutterCareAI-Patient-Data-${user.id}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -922,7 +922,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const defaultName = user?.fullName && !user.fullName.includes('Marcus') ? user.fullName : 'Patient Member';
         patientUser = {
           id: `usr-patient-${Date.now()}`,
-          email: user?.email && !user.email.includes('marcus') ? user.email : 'patient@fluencyai.org',
+          email: user?.email && !user.email.includes('marcus') ? user.email : 'patient@stuttercare.ai',
           fullName: defaultName,
           role: 'patient',
           avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(defaultName)}`,

@@ -8,13 +8,22 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 pb-16">
-      <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          About FluencyAI Clinical Platform
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Bridging neural acoustic machine learning and board-certified speech pathology.
-        </p>
+      <div className="flex items-center gap-4">
+        <div className="w-14 h-14 rounded-2xl overflow-hidden shadow-sm border border-teal-500/20 bg-white dark:bg-slate-800 p-1 shrink-0">
+          <img
+            src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+            alt="StutterCare AI"
+            className="w-full h-full object-cover rounded-xl"
+          />
+        </div>
+        <div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            About StutterCare AI Clinical Platform
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Bridging neural acoustic machine learning and board-certified speech pathology.
+          </p>
+        </div>
       </div>
 
       <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-4">
@@ -22,7 +31,7 @@ export const AboutPage: React.FC = () => {
           Our Clinical Methodology
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          FluencyAI integrates evidence-based behavioral speech modification strategies—specifically the Camperdown Program for prolonged speech, gentle phonatory onset, and continuous voicing—with modern deep-learning acoustic extraction.
+          StutterCare AI integrates evidence-based behavioral speech modification strategies—specifically the Camperdown Program for prolonged speech, gentle phonatory onset, and continuous voicing—with modern deep-learning acoustic extraction.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">

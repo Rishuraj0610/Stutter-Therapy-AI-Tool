@@ -14,7 +14,6 @@ import {
   Award,
   Lock
 } from 'lucide-react';
-import { DisclaimerNotice } from '../components/common/DisclaimerNotice';
 
 export const LandingPage: React.FC = () => {
   const { setCurrentPage, isAuthenticated } = useAuth();
@@ -42,10 +41,6 @@ export const LandingPage: React.FC = () => {
         id="landing-hero"
         className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 dark:border-slate-800 dark:bg-slate-900 shadow-xs text-center space-y-6 max-w-4xl mx-auto"
       >
-        <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 border border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800">
-          <HeartPulse className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-          Clinical Speech Pathology & Therapeutic Care
-        </div>
 
         <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
           Compassionate Speech Therapy & AI-Powered Fluency Practice
@@ -145,8 +140,6 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      <DisclaimerNotice />
     </div>
   );
 };

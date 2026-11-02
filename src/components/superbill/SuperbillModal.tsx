@@ -62,9 +62,16 @@ export const SuperbillModal: React.FC<SuperbillModalProps> = ({
           {/* Header Block */}
           <div className="flex flex-col sm:flex-row justify-between items-start gap-6 border-b border-slate-300 dark:border-slate-700 pb-6 print:border-black">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg overflow-hidden border border-teal-500/20 bg-white print:border-black shrink-0">
+                  <img
+                    src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+                    alt="StutterCare AI"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <span className="font-serif font-black text-2xl text-teal-700 dark:text-teal-400 print:text-black">
-                  FluencyAI Speech Pathology Clinic
+                  StutterCare AI Speech Pathology Clinic
                 </span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 print:text-slate-700 mt-1">
@@ -95,7 +102,7 @@ export const SuperbillModal: React.FC<SuperbillModalProps> = ({
                 {patientName || user?.fullName || (user?.email ? user.email.split('@')[0] : 'Patient')}
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-400 print:text-slate-700">DOB: {user?.dateOfBirth || '10/14/1996'} | Sex: {user?.role === 'therapist' ? 'Clinician' : 'Patient'}</p>
-              <p className="text-xs text-slate-600 dark:text-slate-400 print:text-slate-700">Email: {user?.email || 'patient@fluencyai.org'}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 print:text-slate-700">Email: {user?.email || 'patient@stuttercare.ai'}</p>
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Insurance & Authorization</span>

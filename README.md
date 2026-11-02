@@ -1,6 +1,6 @@
-# FluencyAI — Speech Therapy & Fluency Care Platform
+# StutterCare AI — Speech Therapy & Fluency Care Platform
 
-FluencyAI is a clinical speech therapy and fluency practice web application. It integrates motor-speech exercises, daily practice routines, licensed Speech-Language Pathologist (CCC-SLP) consultations, and AI-assisted speech counselling.
+StutterCare AI is a clinical speech therapy and fluency practice web application. It integrates motor-speech exercises, daily practice routines, licensed Speech-Language Pathologist (CCC-SLP) consultations, and AI-assisted speech counselling.
 
 ---
 

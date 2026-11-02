@@ -79,12 +79,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
               onClick={() => handleNav('dashboard')}
               className="flex items-center gap-2.5 cursor-pointer group flex-1 min-w-0"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-700 text-white font-bold shadow-xs group-hover:bg-teal-800 transition-colors shrink-0">
-                <HeartPulse className="w-5 h-5" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg overflow-hidden shadow-xs border border-teal-500/20 group-hover:scale-105 transition-transform bg-white dark:bg-slate-800 shrink-0">
+                <img
+                  src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+                  alt="StutterCare AI"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="truncate">
                 <span className="font-display font-bold text-base text-slate-900 dark:text-white leading-none block">
-                  FluencyAI
+                  StutterCare AI
                 </span>
                 <span className="text-[11px] text-teal-700 dark:text-teal-400 font-medium truncate block">
                   Speech Therapy Portal

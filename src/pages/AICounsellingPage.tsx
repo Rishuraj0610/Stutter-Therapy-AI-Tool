@@ -42,7 +42,7 @@ export const AICounsellingPage: React.FC = () => {
     {
       id: 'msg-welcome',
       sender: 'assistant',
-      content: `Hello **${user?.fullName?.split(' ')[0] || (user?.email ? user.email.split('@')[0] : 'there')}**! I am your **FluencyAI Clinical Companion**, powered directly by **Gemini AI**.
+      content: `Hello **${user?.fullName?.split(' ')[0] || (user?.email ? user.email.split('@')[0] : 'there')}**! I am your **StutterCare AI Clinical Companion**, powered directly by **Gemini AI**.
 
 Here to support you with:
 - 🎯 **Technique Mastery:** Physical mechanics for **Gentle Onset**, **Light Contact**, **Continuous Phonation**, and **Pull-Outs**.
@@ -554,13 +554,21 @@ Choose a mode or prompt below, or ask any question to get started!`,
               >
                 {/* Avatar Icon */}
                 <div
-                  className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 text-xs font-bold shadow-2xs ${
+                  className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 text-xs font-bold shadow-2xs overflow-hidden ${
                     isUser
                       ? 'bg-teal-600 text-white'
-                      : 'bg-indigo-600 text-white'
+                      : 'border border-teal-500/20 bg-white dark:bg-slate-800'
                   }`}
                 >
-                  {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                  {isUser ? (
+                    <User className="w-4 h-4" />
+                  ) : (
+                    <img
+                      src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+                      alt="StutterCare AI"
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
 
                 {/* Message Bubble */}
@@ -577,7 +585,7 @@ Choose a mode or prompt below, or ask any question to get started!`,
                       isUser ? 'text-teal-100' : 'text-slate-400 dark:text-slate-400'
                     }`}
                   >
-                    <span>{isUser ? user?.fullName || 'You' : 'FluencyAI SLP Companion'}</span>
+                    <span>{isUser ? user?.fullName || 'You' : 'StutterCare AI SLP Companion'}</span>
                     <span>{m.timestamp}</span>
                   </div>
 
@@ -634,8 +642,12 @@ Choose a mode or prompt below, or ask any question to get started!`,
           {/* Typing Indicator */}
           {isLoading && (
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                <Bot className="w-4 h-4" />
+              <div className="w-9 h-9 rounded-2xl border border-teal-500/20 bg-white dark:bg-slate-800 flex items-center justify-center shrink-0 shadow-2xs overflow-hidden">
+                <img
+                  src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+                  alt="StutterCare AI"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 dark:bg-slate-800/80 dark:border-slate-700 rounded-tl-xs flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
                 <span className="flex gap-1 items-center">

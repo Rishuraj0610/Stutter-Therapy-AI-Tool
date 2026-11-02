@@ -457,7 +457,7 @@ export const DashboardPage: React.FC = () => {
               <strong className="text-teal-800 dark:text-teal-300 block mb-1">Clinician Note:</strong>
               {hasSessions
                 ? `"${user?.fullName ? `${user.fullName.split(' ')[0]}, your` : 'Your'} articulatory movements are coordinating nicely. Continue focusing on gentle phonatory onset drills during daily practice."`
-                : `"Welcome to FluencyAI, ${user?.fullName ? user.fullName.split(' ')[0] : 'Friend'}! Complete your first guided speech drill or diaphragmatic breath anchor to start tracking your clinical progress."`
+                : `"Welcome to StutterCare AI, ${user?.fullName ? user.fullName.split(' ')[0] : 'Friend'}! Complete your first guided speech drill or diaphragmatic breath anchor to start tracking your clinical progress."`
               }
             </div>
           </div>

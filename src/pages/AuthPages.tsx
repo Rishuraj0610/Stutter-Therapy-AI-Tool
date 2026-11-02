@@ -399,9 +399,13 @@ export const AuthPages: React.FC<AuthPagesProps> = ({ initialMode = 'login' }) =
 
           {/* Top Branding */}
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 border border-white/15 backdrop-blur-md text-teal-200 shadow-xs">
-              <Waves className="w-3.5 h-3.5 text-teal-300 animate-pulse" />
-              <span>FluencyAI Speech Suite</span>
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 border border-white/15 backdrop-blur-md text-teal-200 shadow-xs">
+              <img
+                src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+                alt="StutterCare AI"
+                className="w-5 h-5 rounded-full object-cover shadow-2xs"
+              />
+              <span>StutterCare AI Speech Suite</span>
             </div>
             <div>
               <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
@@ -487,8 +491,8 @@ export const AuthPages: React.FC<AuthPagesProps> = ({ initialMode = 'login' }) =
           <div className="space-y-1">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                {mode === 'login' && 'Sign in to FluencyAI'}
-                {mode === 'register' && 'Create Your Fluency Account'}
+                {mode === 'login' && 'Sign in to StutterCare AI'}
+                {mode === 'register' && 'Create Your StutterCare AI Account'}
                 {mode === 'forgot' && 'Reset Your Password'}
                 {mode === 'reset' && 'Set a New Password'}
                 {mode === '2fa' && 'Two-Factor Authentication'}

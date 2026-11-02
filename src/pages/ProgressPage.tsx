@@ -87,7 +87,7 @@ export const ProgressPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `FluencyAI-Patient-Records-${user?.fullName?.replace(/\s+/g, '_') || 'Patient'}.json`;
+    a.download = `StutterCareAI-Patient-Records-${user?.fullName?.replace(/\s+/g, '_') || 'Patient'}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
