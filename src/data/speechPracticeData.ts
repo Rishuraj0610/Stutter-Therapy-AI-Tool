@@ -157,7 +157,7 @@ export const PRACTICE_SPEECHES: PracticeExerciseItem[] = [
     wpm: 130,
     phoneticFocus: 'Bilabial plosive /p/',
     description: 'Strengthens light articulatory contact on rapid bilabial plosives (/p/) without pressing lips tightly.',
-    sample: 'Peter Piper picked a peck of pickled peppers. If Peter Piper picked a peck of pickled peppers, where is the peck of pickled peppers Peter Piper picked?'
+    sample: 'Peter Piper picked a peck of pickled peppers. If Peter Piper picked a peck of pickled peppers, where is the peck of pickled peppers Peter Piper picked? '
   },
   {
     id: 'twister-2',
@@ -212,7 +212,7 @@ export const PRACTICE_SPEECHES: PracticeExerciseItem[] = [
     wpm: 130,
     phoneticFocus: 'Voiced & voiceless fricatives',
     description: 'Coordinates continuous vocal fold vibration while modulating lip-teeth fricative air streams.',
-    sample: 'Fuzzy Wuzzy was a bear, Fuzzy Wuzzy had no hair, Fuzzy Wuzzy was not very fuzzy, was he?'
+    sample: 'Fuzzy Wuzzy was a bear, Fuzzy Wuzzy had no hair, Fuzzy Wuzzy was not very fuzzy, was he? '
   },
   {
     id: 'twister-7',
@@ -247,7 +247,7 @@ export const PRACTICE_SPEECHES: PracticeExerciseItem[] = [
     wpm: 125,
     phoneticFocus: 'Social ease & polite phrasing',
     description: 'Practice natural, relaxed speaking in a routine social setting where time pressure often triggers blocks.',
-    sample: 'Good morning! Could I please order a warm vanilla latte with oat milk and a toasted blueberry muffin to go, please?'
+    sample: 'Good morning! Could I please order a warm vanilla latte with oat milk and a toasted blueberry muffin to go, please? '
   },
   {
     id: 'conv-2',
@@ -280,7 +280,7 @@ export const PRACTICE_SPEECHES: PracticeExerciseItem[] = [
     wpm: 120,
     phoneticFocus: 'Spontaneous conversation',
     description: 'Overcome conversational hesitation when initiating dialogue with people in public places.',
-    sample: 'Excuse me, could you please tell me the quickest way to get to the central train station and the public botanical garden from here?'
+    sample: 'Excuse me, could you please tell me the quickest way to get to the central train station and the public botanical garden from here? '
   },
   {
     id: 'conv-5',
@@ -291,7 +291,7 @@ export const PRACTICE_SPEECHES: PracticeExerciseItem[] = [
     wpm: 120,
     phoneticFocus: 'Confident requests & explanations',
     description: 'Maintain steady cadence and easy onsets when explaining a request at a checkout counter.',
-    sample: 'Hello! I would like to return this jacket that I bought last weekend. Here is my receipt and the original packaging. Could I exchange it for a medium size?'
+    sample: 'Hello! I would like to return this jacket that I bought last weekend. Here is my receipt and the original packaging. Could I exchange it for a medium size? '
   }
 ];
 

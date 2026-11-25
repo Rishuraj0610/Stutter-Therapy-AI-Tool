@@ -44,7 +44,6 @@ interface AuthContextType {
   role: UserRole;
   token: string | null;
   isAuthenticated: boolean;
-  theme: 'light' | 'dark';
   appTheme: AppTheme;
   fontSize: FontSize;
   currentPage: string;
@@ -58,7 +57,6 @@ interface AuthContextType {
   inactivityWarning: boolean;
   remainingInactivitySeconds: number;
   // Account Actions
-  toggleTheme: () => void;
   setAppTheme: (theme: AppTheme) => void;
   setFontSize: (size: FontSize) => void;
   setCurrentPage: (page: string, options?: { subPage?: string; token?: string }) => void;
@@ -323,27 +321,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return localStorage.getItem('fluency_token') || null;
   });
 
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      const saved = localStorage.getItem('fluency_dark_theme');
-      return saved === 'dark' ? 'dark' : 'light';
-    } catch (e) {
-      return 'light';
-    }
-  });
-
-  // Authoritatively sync theme with documentElement and localStorage (defaults to light)
+  // Permanently enforce light theme and clean up any legacy dark theme preference
   useEffect(() => {
     try {
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('fluency_dark_theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('fluency_dark_theme', 'light');
-      }
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+      localStorage.removeItem('fluency_dark_theme');
     } catch (e) {}
-  }, [theme]);
+  }, []);
 
   const [appTheme, setAppThemeState] = useState<AppTheme>(() => {
     return (localStorage.getItem('fluency_app_theme') as AppTheme) || 'teal';
@@ -576,10 +561,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     setPracticeSessions((prev) => [newSession, ...prev]);
-  };
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   const setAppTheme = (t: AppTheme) => {
@@ -982,7 +963,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         role: user?.role || 'patient',
         token,
         isAuthenticated: !!user,
-        theme,
         appTheme,
         fontSize,
         currentPage,
@@ -995,7 +975,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         practiceSessions,
         inactivityWarning,
         remainingInactivitySeconds,
-        toggleTheme,
         setAppTheme,
         setFontSize,
         setCurrentPage,

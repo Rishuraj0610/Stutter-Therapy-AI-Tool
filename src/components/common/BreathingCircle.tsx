@@ -85,10 +85,10 @@ export const BreathingCircle: React.FC<BreathingCircleProps> = ({ technique = 'd
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-6 bg-slate-900 rounded-2xl text-white border border-slate-800 shadow-xl w-full max-w-md mx-auto">
-      <div className="flex items-center gap-2 mb-6">
-        <Wind className="w-5 h-5 text-teal-400" />
-        <span className="text-xs uppercase tracking-wider font-semibold text-teal-300">
+    <div className="flex flex-col items-center justify-center p-6 bg-gradient-to-b from-white to-teal-50/40 rounded-3xl text-slate-900 border border-slate-200/90 shadow-sm w-full max-w-md mx-auto">
+      <div className="flex items-center gap-2 mb-6 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/70">
+        <Wind className="w-4 h-4 text-teal-700" />
+        <span className="text-[11px] uppercase tracking-wider font-bold text-teal-800">
           {technique.toUpperCase()} PACING • CYCLE {cyclesCompleted + 1}
         </span>
       </div>
@@ -96,22 +96,22 @@ export const BreathingCircle: React.FC<BreathingCircleProps> = ({ technique = 'd
       {/* Breathing Visual Core */}
       <div className="relative flex items-center justify-center w-64 h-64 my-4">
         {/* Outer Glow Halo */}
-        <div className={`absolute w-56 h-56 rounded-full bg-teal-500/20 blur-xl ${isActive ? 'animate-pulse' : ''}`} />
+        <div className={`absolute w-56 h-56 rounded-full bg-teal-200/45 blur-xl ${isActive ? 'animate-pulse' : ''}`} />
 
         {/* Dynamic Expanding Circle */}
         <div
-          className={`w-44 h-44 rounded-full border-4 border-teal-400/40 bg-radial from-teal-500/30 to-emerald-600/40 flex flex-col items-center justify-center shadow-2xl ${getScaleClass()}`}
+          className={`w-44 h-44 rounded-full border-4 border-teal-300/80 bg-radial from-white via-teal-50 to-teal-100/70 flex flex-col items-center justify-center shadow-lg shadow-teal-900/5 ${getScaleClass()}`}
         >
-          <span className="text-2xl font-bold tracking-tight text-white mb-1">
+          <span className="font-display text-2xl font-bold tracking-tight text-slate-900 mb-1">
             {phase}
           </span>
-          <span className="text-4xl font-extrabold font-mono text-teal-300">
+          <span className="text-4xl font-extrabold font-mono text-teal-700 tabular-nums">
             {countdown}s
           </span>
         </div>
       </div>
 
-      <p className="text-sm text-slate-400 text-center max-w-xs mt-2 mb-6 min-h-[40px] leading-relaxed">
+      <p className="text-sm text-slate-600 text-center max-w-xs mt-2 mb-6 min-h-[40px] leading-relaxed">
         {phase === 'Inhale' && 'Breathe in quietly through your nose, expanding your lower abdomen.'}
         {phase === 'Hold' && 'Hold gently without straining your throat or chest muscles.'}
         {phase === 'Exhale' && 'Release smoothly through relaxed lips like a warm gentle breeze.'}
@@ -122,14 +122,14 @@ export const BreathingCircle: React.FC<BreathingCircleProps> = ({ technique = 'd
       <div className="flex items-center gap-3">
         <button
           onClick={toggle}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold shadow-lg shadow-teal-500/25 transition-all transform active:scale-95"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-semibold shadow-sm transition-all transform active:scale-95"
         >
           {isActive ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           {isActive ? 'Pause Guide' : 'Start Breathing'}
         </button>
         <button
           onClick={reset}
-          className="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+          className="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200/80 transition-colors"
           title="Reset"
         >
           <RotateCcw className="w-4 h-4" />

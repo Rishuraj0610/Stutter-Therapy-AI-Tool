@@ -26,14 +26,14 @@ const ClinicianInactivityBanner: React.FC = () => {
   if (!inactivityWarning) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-      <div className="max-w-md w-full p-6 rounded-3xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 shadow-2xl space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+      <div className="max-w-md w-full p-6 rounded-3xl bg-white border border-amber-200 shadow-2xl space-y-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-200/70">
             <Clock className="w-5 h-5 animate-spin" />
           </div>
           <div>
-            <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+            <h3 className="font-bold text-sm text-slate-900">
               Clinician Inactivity Timeout Warning
             </h3>
             <p className="text-xs text-slate-500">
@@ -42,21 +42,21 @@ const ClinicianInactivityBanner: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           You have been inactive for nearly 30 minutes. To protect sensitive patient health records and disfluency spectrograms, your session will automatically terminate in{' '}
-          <strong className="text-amber-600 dark:text-amber-400 font-mono text-sm">{remainingInactivitySeconds}s</strong>.
+          <strong className="text-amber-600 font-mono text-sm tabular-nums">{remainingInactivitySeconds}s</strong>.
         </p>
 
         <div className="flex gap-2 justify-end pt-2">
           <button
             onClick={logout}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
           >
             Log Out Now
           </button>
           <button
             onClick={dismissInactivityWarning}
-            className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md transition-colors"
+            className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm transition-colors"
           >
             Keep Working
           </button>
@@ -135,10 +135,10 @@ const AppContent: React.FC = () => {
     }
   };
 
-  const showSidebar = isAuthenticated && currentPage !== 'landing' && currentPage !== 'login' && currentPage !== 'register';
+  const showSidebar = isAuthenticated && !['landing', 'login', 'register', 'forgot', 'reset', 'verify', 'auth'].includes(currentPage);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F7F9FB] text-slate-900">
       <Navbar
         onToggleSidebar={toggleSidebar}
         isSidebarOpen={isSidebarOpen}
@@ -152,10 +152,10 @@ const AppContent: React.FC = () => {
         {showSidebar && !isSidebarOpen && (
           <button
             onClick={toggleSidebar}
-            className="hidden lg:flex fixed left-0 top-24 z-30 items-center gap-1.5 px-3 py-2 rounded-r-xl border border-l-0 border-slate-200/80 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 shadow-md hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-400 transition-all text-xs font-bold group backdrop-blur-xs"
+            className="hidden lg:flex fixed left-0 top-24 z-30 items-center gap-1.5 px-3 py-2 rounded-r-xl border border-l-0 border-slate-200/80 bg-white/95 text-slate-700 shadow-sm hover:bg-teal-50 hover:text-teal-700 transition-all text-xs font-bold group backdrop-blur-xs"
             title="Unhide Sidebar Navigation"
           >
-            <ChevronsRight className="w-4 h-4 text-teal-600 dark:text-teal-400 group-hover:translate-x-0.5 transition-transform" />
+            <ChevronsRight className="w-4 h-4 text-teal-600 group-hover:translate-x-0.5 transition-transform" />
             <span>Unhide Menu</span>
           </button>
         )}
@@ -165,7 +165,7 @@ const AppContent: React.FC = () => {
             {/* Mobile backdrop */}
             {isSidebarOpen && (
               <div
-                className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 lg:hidden"
+                className="fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-30 lg:hidden"
                 onClick={() => setIsSidebarOpen(false)}
               />
             )}

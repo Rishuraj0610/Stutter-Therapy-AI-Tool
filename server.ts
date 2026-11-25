@@ -224,12 +224,33 @@ function resolveUserContext(req: express.Request) {
   return { role, userId, email, token: !!token };
 }
 
-// Health Check API
+// Health Check API (Detailed diagnostic and telemetry endpoint)
 app.get('/api/health', (_req, res) => {
+  const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY);
   res.json({
-    status: 'ok',
+    status: 'healthy',
     timestamp: new Date().toISOString(),
-    geminiConfigured: !!process.env.GEMINI_API_KEY
+    uptimeSeconds: Math.round(process.uptime()),
+    geminiConfigured: hasGeminiKey,
+    database: {
+      status: 'operational',
+      engine: 'In-Memory State with Browser LocalStorage Client Cache'
+    },
+    geminiAi: {
+      available: hasGeminiKey,
+      primaryModel: 'gemini-3.8-flash',
+      fallbackModel: 'gemini-2.5-flash',
+      capabilities: ['counseling', 'forensic_audio_spectrogram', 'custom_practice_generation']
+    },
+    speechRecognition: {
+      clientWebSpeech: 'supported',
+      acousticDspWorker: 'enabled',
+      dafFafAudioNodes: 'WebAudio AudioContext ready'
+    },
+    ethicsGuardrails: {
+      crisisDetection: 'active (Tele-MANAS, 988, NHS 111)',
+      clinicalDisclaimer: 'enforced on all outputs'
+    }
   });
 });
 
@@ -582,7 +603,7 @@ app.post('/api/ai/counsel', async (req, res) => {
 Please reach out to a trusted professional, family member, or doctor right now. You deserve care, understanding, and human support.
 
 ---
-*⚠️ Safety Notice: FluencyAI is an educational speech practice tool, not a medical device or crisis response service.*`;
+*⚠️ Safety Notice: StutterCare AI is an educational speech practice tool, not a medical device or crisis response service.*`;
 
     return res.json({
       success: true,
@@ -592,7 +613,7 @@ Please reach out to a trusted professional, family member, or doctor right now. 
     });
   }
 
-  const disclaimerFooter = `\n\n---\n*⚠️ Clinical Notice: FluencyAI is an educational practice and support tool, not a medical device. It does not provide medical diagnosis or prescription. Consult a certified Speech-Language Pathologist (SLP) for clinical care.*`;
+  const disclaimerFooter = `\n\n---\n*⚠️ Clinical Notice: StutterCare AI is an educational practice and support tool, not a medical device. It does not provide medical diagnosis or prescription. Consult a certified Speech-Language Pathologist (SLP) for clinical care.*`;
 
   const ai = getAi();
   if (ai) {
@@ -629,7 +650,7 @@ MODE: COMPREHENSIVE CLINICAL FLUENCY COMPANION.
 - Validate the neurological reality of stuttering while giving tools to speak with more ease and less tension.`;
       }
 
-      const systemInstruction = `You are FluencyAI's clinical Speech-Language Pathology (SLP) and Cognitive-Behavioral Companion.
+      const systemInstruction = `You are StutterCare AI's clinical Speech-Language Pathology (SLP) and Cognitive-Behavioral Companion.
 ${modeSpecificGuidance}
 
 General Clinical Standards:
@@ -894,35 +915,6 @@ Return ONLY valid JSON.`;
   res.json({ success: true, customPractice, fallback: true });
 });
 
-// Quality, Testing & Observability: Health check reporting DB, Gemini & Model cascade status
-app.get('/api/health', (_req, res) => {
-  const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY);
-  res.json({
-    status: 'healthy',
-    timestamp: new Date().toISOString(),
-    uptimeSeconds: Math.round(process.uptime()),
-    database: {
-      status: 'operational',
-      engine: 'In-Memory State with Browser LocalStorage Client Cache / PostgreSQL & Firestore schema ready'
-    },
-    geminiAi: {
-      available: hasGeminiKey,
-      primaryModel: 'gemini-3.8-flash',
-      fallbackModel: 'gemini-2.5-flash',
-      capabilities: ['counseling', 'forensic_audio_spectrogram', 'custom_practice_generation']
-    },
-    speechRecognition: {
-      clientWebSpeech: 'supported',
-      acousticDspWorker: 'enabled',
-      dafFafAudioNodes: 'WebAudio AudioContext ready'
-    },
-    ethicsGuardrails: {
-      crisisDetection: 'active (Tele-MANAS, 988, NHS 111)',
-      clinicalDisclaimer: 'enforced on all outputs'
-    }
-  });
-});
-
 async function startServer() {
   // Mount Vite middleware for dev or serve static files in production
   if (process.env.NODE_ENV !== 'production') {
@@ -941,7 +933,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`FluencyAI Server running on port ${PORT}`);
+    console.log(`StutterCare AI Server running on port ${PORT}`);
   });
 }
 

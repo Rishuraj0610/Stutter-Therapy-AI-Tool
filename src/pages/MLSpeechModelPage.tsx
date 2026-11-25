@@ -25,7 +25,7 @@ export const MLSpeechModelPage: React.FC = () => {
   const { setCurrentPage, token } = useAuth();
   const [isRecording, setIsRecording] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
-  const [selectedPassage, setSelectedPassage] = useState<'rainbow' | 'grandfather' | 'spontaneous'>('rainbow');
+  const [selectedPassage, setSelectedPassage] = useState<'rainbow' |'grandfather' |'spontaneous'>('rainbow');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<MLModelOutput | null>(null);
   const [micActive, setMicActive] = useState(false);
@@ -74,7 +74,7 @@ export const MLSpeechModelPage: React.FC = () => {
       setMicActive(true);
       drawVisualizer();
     } catch (err) {
-      console.warn('Microphone access not granted or unavailable:', err);
+      console.warn('Microphone access not granted or unavailable: ', err);
       // Generate synthetic visualizer loop
       setMicActive(true);
       drawSyntheticVisualizer();
@@ -118,9 +118,17 @@ export const MLSpeechModelPage: React.FC = () => {
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Background grid line
-      ctx.fillStyle = '#0f172a';
+      // Light clinical instrument background
+      ctx.fillStyle ='#f8fafc';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle ='#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let y = 40; y < canvas.height; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
 
       const barWidth = (canvas.width / bufferLength) * 2.2;
       let x = 0;
@@ -154,8 +162,16 @@ export const MLSpeechModelPage: React.FC = () => {
       phase += 0.05;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle ='#f8fafc';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle ='#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let y = 40; y < canvas.height; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
 
       const bars = 64;
       const barWidth = canvas.width / bars;
@@ -198,7 +214,7 @@ export const MLSpeechModelPage: React.FC = () => {
       const res = await fetch('/api/ml/analyze-speech', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({
@@ -271,11 +287,11 @@ export const MLSpeechModelPage: React.FC = () => {
         ],
         transcription: passages[selectedPassage].text,
         clinicalImpression:
-          'Mild disfluency pattern characterized primarily by initial sound prolongations and brief phrase repetitions. Vocal cord tension remained within normal limits; gentle onset techniques will provide strong stabilization.',
+'Mild disfluency pattern characterized primarily by initial sound prolongations and brief phrase repetitions. Vocal cord tension remained within normal limits; gentle onset techniques will provide strong stabilization.',
         suggestedTechniques: [
-          'Gentle Onset Phonation on initial vowels and unvoiced plosives',
-          'Diaphragmatic abdominal breath reload prior to phonation start',
-          'Camperdown prolonged syllable pacing targeting 130 WPM'
+'Gentle Onset Phonation on initial vowels and unvoiced plosives',
+'Diaphragmatic abdominal breath reload prior to phonation start',
+'Camperdown prolonged syllable pacing targeting 130 WPM'
         ],
         confidenceLevel: 94.6,
         inferenceDurationMs: 340,
@@ -297,17 +313,17 @@ export const MLSpeechModelPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl space-y-8 pb-16">
       {/* Top Header Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8 space-y-4">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
+            <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800 ">
               <Cpu className="w-3.5 h-3.5 text-amber-600" />
               Simulated / Experimental Research Bench • Wav2Vec2 + StutterNet
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 ">
               Clinical Speech Disfluency Analyzer
             </h1>
-            <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+            <p className="max-w-2xl text-sm text-slate-600 ">
               Multi-band acoustic feature extraction evaluating fundamental pitch (F0), vocal jitter, shimmer, phoneme prolongations, syllable repetitions, and silent aerodynamic blocks.
             </p>
           </div>
@@ -322,11 +338,11 @@ export const MLSpeechModelPage: React.FC = () => {
         </div>
 
         {/* Clinical Disclaimer Banner */}
-        <div className="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 flex items-start gap-3 text-xs text-amber-900 dark:text-amber-200">
+        <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3 text-xs text-amber-900 ">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <span className="font-bold">Non-Diagnostic Research Notice:</span>
-            <p className="text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+            <p className="text-amber-800/90 leading-relaxed">
               StutterCare AI's ML studio provides experimental acoustic estimates to support speech practice self-awareness. These simulated metrics do NOT constitute a medical diagnosis, SLP clinical evaluation, or formal disability rating.
             </p>
           </div>
@@ -337,17 +353,17 @@ export const MLSpeechModelPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Spectrogram & Recording Console */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 ">
               <div className="flex items-center gap-2.5">
-                <div className={`p-2 rounded-xl ${isRecording ? 'bg-red-100 text-red-600 animate-pulse' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>
+                <div className={`p-2 rounded-xl ${isRecording ? 'bg-red-100 text-red-600 animate-pulse' : 'bg-slate-100 text-slate-600'}`}>
                   <Activity className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-sm text-slate-900 ">
                     Real-Time FFT Spectrogram
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 ">
                     Live WebAudio frequency bins (0 Hz – 8,000 Hz)
                   </p>
                 </div>
@@ -355,19 +371,19 @@ export const MLSpeechModelPage: React.FC = () => {
 
               {/* Status Indicators */}
               <div className="flex items-center gap-3 text-xs">
-                <div className="flex items-center gap-1 text-slate-600 dark:text-slate-400 font-medium">
+                <div className="flex items-center gap-1 text-slate-600 font-medium">
                   <span>Pitch (f0):</span>
-                  <span className="font-bold text-teal-600 dark:text-teal-400">{livePitch} Hz</span>
+                  <span className="font-bold text-teal-600 ">{livePitch} Hz</span>
                 </div>
-                <div className="flex items-center gap-1 text-slate-600 dark:text-slate-400 font-medium">
+                <div className="flex items-center gap-1 text-slate-600 font-medium">
                   <span>Input:</span>
-                  <span className="font-bold text-teal-600 dark:text-teal-400">{liveVolume}%</span>
+                  <span className="font-bold text-teal-600 ">{liveVolume}%</span>
                 </div>
               </div>
             </div>
 
             {/* Canvas Spectrogram */}
-            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 relative">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50 relative">
               <canvas
                 ref={canvasRef}
                 width={700}
@@ -375,12 +391,14 @@ export const MLSpeechModelPage: React.FC = () => {
                 className="w-full h-48 block"
               />
               {!isRecording && !analysisResult && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/70 backdrop-blur-xs text-center p-4">
-                  <Mic className="w-8 h-8 text-teal-400 mb-2 animate-bounce" />
-                  <p className="text-xs font-semibold text-white">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/85 backdrop-blur-xs text-center p-4">
+                  <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200/80 flex items-center justify-center mb-2.5 shadow-2xs">
+                    <Mic className="w-6 h-6 text-teal-700" />
+                  </div>
+                  <p className="text-xs font-bold text-slate-900">
                     Click "Start Model Recording" below to speak into the acoustic visualizer
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
+                  <p className="text-[11px] text-slate-500 mt-0.5">
                     Model captures 44.1kHz audio stream for real-time feature extraction
                   </p>
                 </div>
@@ -409,7 +427,7 @@ export const MLSpeechModelPage: React.FC = () => {
                 )}
 
                 {isRecording && (
-                  <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">
+                  <span className="text-xs font-mono font-bold text-red-600 ">
                     Recording: {recordingTime}s
                   </span>
                 )}
@@ -418,7 +436,7 @@ export const MLSpeechModelPage: React.FC = () => {
               {analysisResult && (
                 <button
                   onClick={handleStartRecording}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 "
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Record Another Sample
@@ -428,20 +446,20 @@ export const MLSpeechModelPage: React.FC = () => {
           </div>
 
           {/* Passage Card */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-4">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+              <h3 className="font-bold text-sm text-slate-900 ">
                 Reading Passage Diagnostic Material
               </h3>
-              <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800 text-xs">
+              <div className="flex rounded-xl bg-slate-100 p-1 text-xs">
                 {(['rainbow', 'grandfather', 'spontaneous'] as const).map((key) => (
                   <button
                     key={key}
                     onClick={() => setSelectedPassage(key)}
                     className={`px-3 py-1.5 rounded-lg font-semibold capitalize transition-all ${
                       selectedPassage === key
-                        ? 'bg-white text-teal-700 dark:bg-slate-700 dark:text-teal-300 shadow-xs'
-                        : 'text-slate-500 hover:text-slate-800 dark:text-slate-400'
+                        ? 'bg-white text-teal-700 shadow-xs'
+                        : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
                     {key}
@@ -450,11 +468,11 @@ export const MLSpeechModelPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-              <p className="text-xs font-bold text-teal-700 dark:text-teal-400 mb-1">
+            <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 ">
+              <p className="text-xs font-bold text-teal-700 mb-1">
                 {passages[selectedPassage].title}
               </p>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-serif">
+              <p className="text-sm text-slate-700 leading-relaxed font-serif">
                 "{passages[selectedPassage].text}"
               </p>
             </div>
@@ -464,41 +482,41 @@ export const MLSpeechModelPage: React.FC = () => {
         {/* Right 1 Col: Model Specifications & Real Doctor Connect */}
         <div className="space-y-6">
           {/* Architecture Spec Card */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-4">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-teal-600" />
-              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 ">
                 Model Pipeline Specifications
               </h4>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex justify-between py-2 border-b border-slate-100 ">
                 <span className="text-slate-500">Neural Network:</span>
-                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">Bi-LSTM + CTC</span>
+                <span className="font-mono font-semibold text-slate-800 ">Bi-LSTM + CTC</span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex justify-between py-2 border-b border-slate-100 ">
                 <span className="text-slate-500">Sample Rate:</span>
-                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">44.1 kHz 16-bit</span>
+                <span className="font-mono font-semibold text-slate-800 ">44.1 kHz 16-bit</span>
               </div>
-              <div className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex justify-between py-2 border-b border-slate-100 ">
                 <span className="text-slate-500">Disfluency Classes:</span>
-                <span className="font-semibold text-teal-600 dark:text-teal-400">4 (Block, Prol, Rep, Interj)</span>
+                <span className="font-semibold text-teal-600 ">4 (Block, Prol, Rep, Interj)</span>
               </div>
               <div className="flex justify-between py-2">
                 <span className="text-slate-500">Acoustic Window:</span>
-                <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">25ms Hanning / 10ms Hop</span>
+                <span className="font-mono font-semibold text-slate-800 ">25ms Hanning / 10ms Hop</span>
               </div>
             </div>
           </div>
 
           {/* Real Doctor Connect Banner */}
-          <div className="rounded-3xl border border-teal-200 bg-teal-50/70 p-6 dark:border-teal-900/60 dark:bg-teal-950/30 space-y-3">
-            <div className="flex items-center gap-2 text-teal-800 dark:text-teal-300">
+          <div className="rounded-3xl border border-teal-200 bg-teal-50/70 p-6 space-y-3">
+            <div className="flex items-center gap-2 text-teal-800 ">
               <Stethoscope className="w-5 h-5 text-teal-600" />
               <h4 className="font-bold text-sm">Connect With A Licensed Doctor</h4>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Certified Speech-Language Pathologists (CCC-SLP) are available on this platform. You can share your model-generated acoustic spectrogram directly to receive individualized treatment plans.
             </p>
             <button
@@ -514,9 +532,9 @@ export const MLSpeechModelPage: React.FC = () => {
 
       {/* Model Inference Results Section */}
       {isAnalyzing && (
-        <div className="rounded-3xl border border-teal-200 bg-teal-50/40 p-8 text-center dark:border-teal-900 dark:bg-slate-900">
+        <div className="rounded-3xl border border-teal-200 bg-teal-50/40 p-8 text-center ">
           <div className="inline-block animate-spin rounded-full border-4 border-teal-600 border-t-transparent h-10 w-10 mb-3" />
-          <p className="text-sm font-bold text-slate-900 dark:text-white">
+          <p className="text-sm font-bold text-slate-900 ">
             Computing Neural Acoustic Vectors...
           </p>
           <p className="text-xs text-slate-500 mt-1">
@@ -528,7 +546,7 @@ export const MLSpeechModelPage: React.FC = () => {
       {analysisResult && !isAnalyzing && (
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="font-display text-xl font-bold text-slate-900 ">
               Model Inference Output
             </h2>
             <span className="text-xs font-mono text-slate-500">
@@ -538,33 +556,33 @@ export const MLSpeechModelPage: React.FC = () => {
 
           {/* 4 Metrics Highlight Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <span className="text-xs text-slate-500">Fluency Score</span>
-              <p className="mt-1 text-2xl font-bold text-teal-600 dark:text-teal-400">
+              <p className="mt-1 text-2xl font-bold text-teal-600 ">
                 {analysisResult.overallFluencyScore}%
               </p>
               <span className="text-[10px] text-emerald-600 font-semibold">High Stability</span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <span className="text-xs text-slate-500">Disfluency Rate</span>
-              <p className="mt-1 text-2xl font-bold text-orange-600 dark:text-orange-400">
+              <p className="mt-1 text-2xl font-bold text-orange-600 ">
                 {analysisResult.disfluencyFrequencyPct}%
               </p>
               <span className="text-[10px] text-slate-400">Target: &lt; 5.0%</span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <span className="text-xs text-slate-500">Pacing (WPM)</span>
-              <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
+              <p className="mt-1 text-2xl font-bold text-slate-900 ">
                 {analysisResult.speechRateWpm}
               </p>
               <span className="text-[10px] text-teal-600 font-semibold">Optimal 130-150</span>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <span className="text-xs text-slate-500">Pitch Stability</span>
-              <p className="mt-1 text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+              <p className="mt-1 text-2xl font-bold text-indigo-600 ">
                 {analysisResult.features.pitchStabilityPct}%
               </p>
               <span className="text-[10px] text-slate-400">f0: {analysisResult.features.f0FundamentalPitchHz} Hz</span>
@@ -572,19 +590,19 @@ export const MLSpeechModelPage: React.FC = () => {
           </div>
 
           {/* Detected Acoustic Events Timeline */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-4">
-            <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+            <h3 className="font-bold text-sm text-slate-900 ">
               Detected Acoustic Disfluency Events ({analysisResult.detectedEvents.length})
             </h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-100 ">
               {analysisResult.detectedEvents.map((evt, idx) => (
                 <div key={idx} className="py-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 ">
                       {(evt.timestampMs / 1000).toFixed(2)}s
                     </span>
                     <div>
-                      <p className="text-xs font-bold text-slate-900 dark:text-white capitalize">
+                      <p className="text-xs font-bold text-slate-900 capitalize">
                         {evt.type} • <span className="font-serif font-normal text-teal-600">{evt.phonemeOrWord}</span>
                       </p>
                       <p className="text-[11px] text-slate-500">
@@ -592,7 +610,7 @@ export const MLSpeechModelPage: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
                     {evt.confidencePct}% Model Confidence
                   </span>
                 </div>
@@ -602,22 +620,22 @@ export const MLSpeechModelPage: React.FC = () => {
 
           {/* Clinical Impression & Suggested Techniques */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-teal-700 dark:text-teal-400 font-bold text-xs uppercase tracking-wider">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+              <div className="flex items-center gap-2 text-teal-700 font-bold text-xs uppercase tracking-wider">
                 <FileText className="w-4 h-4" />
                 Clinical Interpretation
               </div>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 {analysisResult.clinicalImpression}
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-teal-700 dark:text-teal-400 font-bold text-xs uppercase tracking-wider">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+              <div className="flex items-center gap-2 text-teal-700 font-bold text-xs uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4" />
                 Recommended Therapy Techniques
               </div>
-              <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2 text-xs text-slate-700 ">
                 {analysisResult.suggestedTechniques.map((tech, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0" />

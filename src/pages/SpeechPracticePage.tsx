@@ -343,10 +343,18 @@ export const SpeechPracticePage: React.FC = () => {
         setLivePitch(estimatedHz);
       }
 
-      // Draw real-time spectrum
+      // Draw real-time spectrum on crisp light canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#090d16';
+      ctx.fillStyle ='#f8fafc';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle ='#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let y = 28; y < canvas.height; y += 28) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
 
       const barWidth = (canvas.width / bufferLength) * 2.5;
       let x = 0;
@@ -380,8 +388,16 @@ export const SpeechPracticePage: React.FC = () => {
       phase += 0.08;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle ='#f8fafc';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle ='#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let y = 28; y < canvas.height; y += 28) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
 
       const bars = 48;
       const barWidth = canvas.width / bars;
@@ -456,7 +472,7 @@ export const SpeechPracticePage: React.FC = () => {
         };
 
         recognition.onerror = (e: any) => {
-          console.warn('SpeechRecognition error:', e.error);
+          console.warn('SpeechRecognition error: ', e.error);
         };
 
         recognition.start();
@@ -469,14 +485,14 @@ export const SpeechPracticePage: React.FC = () => {
       setDuration(0);
       setIsSimulating(false);
     } catch (err: any) {
-      console.warn('Microphone access restricted:', err);
+      console.warn('Microphone access restricted: ', err);
       setMicError('Microphone access restricted in this preview. Use the interactive quick test simulators below to verify fluent speech, stuttering repetitions, blocks, and off-target speech!');
       startSimulationMode('fluent');
     }
   };
 
   // Simulation mode for testing
-  const startSimulationMode = (type: 'fluent' | 'stutter_repetitions' | 'stutter_blocks' | 'other_words') => {
+  const startSimulationMode = (type: 'fluent' |'stutter_repetitions' |'stutter_blocks' |'other_words') => {
     setIsPracticing(true);
     setIsSimulating(true);
     setDuration(0);
@@ -496,7 +512,7 @@ export const SpeechPracticePage: React.FC = () => {
   };
 
   // Simulates speech tokens: fluent prompt words, stutter repetitions, stutter blocks, or completely other words
-  const startTextPacingSimulation = (type: 'fluent' | 'stutter_repetitions' | 'stutter_blocks' | 'other_words') => {
+  const startTextPacingSimulation = (type: 'fluent' |'stutter_repetitions' |'stutter_blocks' |'other_words') => {
     const allWords = current.sample.split(/\s+/).map((w) => w.trim()).filter(Boolean);
     // For extended reading paragraphs, simulate the first 16 words for quick, responsive testing
     const rawTargetWords = allWords.length > 18 ? allWords.slice(0, 18) : allWords;
@@ -616,17 +632,17 @@ export const SpeechPracticePage: React.FC = () => {
 
   // Color code helper for fluency scores
   const getScoreColor = (score: number) => {
-    if (score === 0) return 'text-slate-400 dark:text-slate-500';
-    if (score >= 85) return 'text-emerald-600 dark:text-emerald-400';
-    if (score >= 70) return 'text-amber-500 dark:text-amber-400';
-    return 'text-rose-500 dark:text-rose-400';
+    if (score === 0) return 'text-slate-400';
+    if (score >= 85) return 'text-emerald-600';
+    if (score >= 70) return 'text-amber-500';
+    return 'text-rose-500';
   };
 
   const getScoreBg = (score: number) => {
-    if (score === 0) return 'bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-300 border-slate-200 dark:border-slate-800';
-    if (score >= 85) return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
-    if (score >= 70) return 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800';
-    return 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800';
+    if (score === 0) return 'bg-slate-50 text-slate-700 border-slate-200';
+    if (score >= 85) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    if (score >= 70) return 'bg-amber-50 text-amber-700 border-amber-200';
+    return 'bg-rose-50 text-rose-700 border-rose-200';
   };
 
   const currentListIndex = filteredSpeeches.findIndex((s) => s.id === current.id);
@@ -650,7 +666,7 @@ export const SpeechPracticePage: React.FC = () => {
     handleSelectSpeech(filteredSpeeches[prevIdx].id);
   };
 
-  const renderCategoryIcon = (catId: PracticeCategory, className: string = 'w-3.5 h-3.5') => {
+  const renderCategoryIcon = (catId: PracticeCategory, className: string ='w-3.5 h-3.5') => {
     switch (catId) {
       case 'technique':
         return <Sparkles className={className} />;
@@ -668,13 +684,13 @@ export const SpeechPracticePage: React.FC = () => {
   const getCategoryBadgeStyle = (category: string) => {
     switch (category) {
       case 'paragraph':
-        return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
+        return 'bg-indigo-50 text-indigo-700 border-indigo-200';
       case 'tongue_twister':
-        return 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+        return 'bg-amber-50 text-amber-700 border-amber-200';
       case 'conversation':
-        return 'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+        return 'bg-sky-50 text-sky-700 border-sky-200';
       default:
-        return 'bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border-teal-200 dark:border-teal-800';
+        return 'bg-teal-50 text-teal-700 border-teal-200';
     }
   };
 
@@ -696,10 +712,10 @@ export const SpeechPracticePage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 ">
             Real-Time Speech Practice & Target Evaluation
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Clinical motor-speech techniques with live word-by-word target alignment and multi-factor fluency scoring.
           </p>
         </div>
@@ -707,15 +723,15 @@ export const SpeechPracticePage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowFormulaModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition-colors border border-slate-200 "
           >
-            <Calculator className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+            <Calculator className="w-3.5 h-3.5 text-teal-600 " />
             Scoring Breakdown
           </button>
 
           <button
             onClick={() => setCurrentPage('ml_speech')}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 text-xs font-bold border border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-900 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 text-teal-700 text-xs font-bold border border-teal-200 hover:bg-teal-100 transition-colors"
           >
             <Cpu className="w-3.5 h-3.5" />
             ML Spectrogram Lab
@@ -725,7 +741,7 @@ export const SpeechPracticePage: React.FC = () => {
 
       {/* Mic Warning Banner if restricted */}
       {micError && (
-        <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200">
+        <div className="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 ">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="flex-1">
             <span className="font-bold">Audio Environment Note:</span> {micError}
@@ -734,18 +750,18 @@ export const SpeechPracticePage: React.FC = () => {
       )}
 
       {/* Mode Selector: Target Exercise vs Free Speech */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100 border border-slate-200 ">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-slate-700 dark:text-slate-300 ml-1">
+          <span className="text-xs font-bold text-slate-700 ml-1">
             Practice Mode:
           </span>
-          <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 ">
             <button
               onClick={() => setIsFreeSpeechMode(false)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
                 !isFreeSpeechMode
                   ? 'bg-teal-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Target className="w-3.5 h-3.5" />
@@ -756,7 +772,7 @@ export const SpeechPracticePage: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
                 isFreeSpeechMode
                   ? 'bg-teal-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" />
@@ -765,7 +781,7 @@ export const SpeechPracticePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 dark:text-slate-400 sm:text-right px-1">
+        <div className="text-[11px] text-slate-500 sm:text-right px-1">
           {!isFreeSpeechMode ? (
             <span>
               🎯 <strong>Target Mode:</strong> Saying other words will penalize accuracy and lower your score.
@@ -779,7 +795,7 @@ export const SpeechPracticePage: React.FC = () => {
       </div>
 
       {/* Advanced Clinical Tools Bar: Multilingual Selector, DAF/FAF, Live Spectrogram, GenAI Passage Generator */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+      <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Language Selector */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
@@ -790,8 +806,8 @@ export const SpeechPracticePage: React.FC = () => {
               onClick={() => setSelectedLanguage('all')}
               className={`px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
                 selectedLanguage === 'all'
-                  ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 border-slate-800'
-                  : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                  ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
+                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
               }`}
             >
               All Languages
@@ -803,7 +819,7 @@ export const SpeechPracticePage: React.FC = () => {
                 className={`px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1 border ${
                   selectedLanguage === lang.code
                     ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
-                    : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-slate-300'
+                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300'
                 }`}
               >
                 <span>{lang.flag}</span>
@@ -820,7 +836,7 @@ export const SpeechPracticePage: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border ${
                 showProstheticAids
                   ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-teal-400'
               }`}
             >
               <Volume2 className="w-3.5 h-3.5" />
@@ -833,7 +849,7 @@ export const SpeechPracticePage: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border ${
                 showSpectrogram
                   ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-400'
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
@@ -843,7 +859,7 @@ export const SpeechPracticePage: React.FC = () => {
             {/* Mic Calibration */}
             <button
               onClick={() => setShowCalibrationModal(true)}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
+              className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border bg-white text-slate-700 border-slate-200 hover:border-amber-400"
               title="Calibrate room noise floor and vocal intensity"
             >
               <Compass className="w-3.5 h-3.5 text-amber-500" />
@@ -856,7 +872,7 @@ export const SpeechPracticePage: React.FC = () => {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border ${
                 isManualSelfRating
                   ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-amber-400'
               }`}
               title="Manual Self-Rating Fallback Mode (for all browsers)"
             >
@@ -877,8 +893,8 @@ export const SpeechPracticePage: React.FC = () => {
 
         {/* Manual Self-Rating Quick Tap Bar */}
         {isManualSelfRating && (
-          <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold">
+          <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-amber-900 font-bold">
               <Edit3 className="w-4 h-4 text-amber-600" />
               <span>Clinical Self-Rating Counter (Browser Fallback):</span>
             </div>
@@ -888,7 +904,7 @@ export const SpeechPracticePage: React.FC = () => {
                 onClick={() =>
                   setManualDisfluencies((prev) => ({ ...prev, repetitions: prev.repetitions + 1 }))
                 }
-                className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100 shadow-2xs"
               >
                 + Repetition ({manualDisfluencies.repetitions})
               </button>
@@ -897,7 +913,7 @@ export const SpeechPracticePage: React.FC = () => {
                 onClick={() =>
                   setManualDisfluencies((prev) => ({ ...prev, prolongations: prev.prolongations + 1 }))
                 }
-                className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100 shadow-2xs"
               >
                 + Prolongation ({manualDisfluencies.prolongations})
               </button>
@@ -906,7 +922,7 @@ export const SpeechPracticePage: React.FC = () => {
                 onClick={() =>
                   setManualDisfluencies((prev) => ({ ...prev, blocks: prev.blocks + 1 }))
                 }
-                className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100 shadow-2xs"
               >
                 + Block ({manualDisfluencies.blocks})
               </button>
@@ -915,7 +931,7 @@ export const SpeechPracticePage: React.FC = () => {
                 onClick={() =>
                   setManualDisfluencies({ repetitions: 0, prolongations: 0, blocks: 0 })
                 }
-                className="px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-semibold text-[11px]"
+                className="px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-semibold text-[11px]"
               >
                 Reset
               </button>
@@ -965,48 +981,48 @@ export const SpeechPracticePage: React.FC = () => {
 
       {/* Acoustic Calibration Modal */}
       {showCalibrationModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 relative space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl relative space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
               <div className="flex items-center gap-2">
                 <Compass className="w-5 h-5 text-amber-500" />
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="font-display text-base font-bold text-slate-900 ">
                   Acoustic Noise Floor & Mic Calibration
                 </h3>
               </div>
               <button
                 onClick={() => setShowCalibrationModal(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="text-slate-400 hover:text-slate-600 "
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               Calibrate your microphone sensitivity to isolate ambient room noise (fans, air conditioning) from genuine aerodynamic silent blocks.
             </p>
 
-            <div className="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 space-y-2">
-              <span className="text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300 block">
+            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2">
+              <span className="text-[10px] font-bold uppercase text-amber-800 block">
                 Calibration Reference Sentence:
               </span>
-              <p className="text-sm font-serif italic text-slate-900 dark:text-white">
+              <p className="text-sm font-serif italic text-slate-900 ">
                 "My vocal airflow is steady, relaxed, and continuous."
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-center text-xs">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 ">
                 <span className="text-slate-400 text-[10px] block uppercase font-bold">Room Noise Floor</span>
-                <span className="font-mono font-bold text-lg text-slate-800 dark:text-slate-200">
+                <span className="font-mono font-bold text-lg text-slate-800 ">
                   {calibratedNoiseFloorDb} dB
                 </span>
                 <span className="text-[10px] text-emerald-600 block font-medium">Quiet Ambient</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 ">
                 <span className="text-slate-400 text-[10px] block uppercase font-bold">Peak Voice Signal</span>
-                <span className="font-mono font-bold text-lg text-teal-600 dark:text-teal-400">
+                <span className="font-mono font-bold text-lg text-teal-600 ">
                   {calibratedPeakVoiceDb} dB
                 </span>
                 <span className="text-[10px] text-teal-600 block font-medium">Clear Phonation</span>
@@ -1022,7 +1038,6 @@ export const SpeechPracticePage: React.FC = () => {
                     setCalibratedNoiseFloorDb(Math.round(22 + Math.random() * 6));
                     setCalibratedPeakVoiceDb(Math.round(70 + Math.random() * 8));
                     setIsCalibrating(false);
-                    alert('Calibration complete! Silence block thresholds updated for your acoustic environment.');
                     setShowCalibrationModal(false);
                   }, 1800);
                 }}
@@ -1063,7 +1078,7 @@ export const SpeechPracticePage: React.FC = () => {
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 border ${
                     isActive
                       ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   {renderCategoryIcon(cat.id, 'w-3.5 h-3.5')}
@@ -1072,7 +1087,7 @@ export const SpeechPracticePage: React.FC = () => {
                     className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                       isActive
                         ? 'bg-teal-700 text-teal-100'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                        : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     {count}
@@ -1090,12 +1105,12 @@ export const SpeechPracticePage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search speeches, twisters, passages..."
-              className="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-colors"
+              className="w-full pl-8 pr-8 py-1.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 "
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1113,35 +1128,35 @@ export const SpeechPracticePage: React.FC = () => {
                 onClick={() => handleSelectSpeech(item.id)}
                 className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between h-full ${
                   isSelected
-                    ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/40 dark:border-teal-500 shadow-xs ring-1 ring-teal-500'
-                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                    ? 'border-teal-600 bg-teal-50/70 shadow-xs ring-1 ring-teal-500'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-teal-600 uppercase tracking-wider">
                       {item.technique}
                     </span>
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 ">
                       {item.wordCount || item.sample.split(/\s+/).length} words
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-xs text-slate-900 dark:text-white line-clamp-1">
+                  <h3 className="font-bold text-xs text-slate-900 line-clamp-1">
                     {item.title}
                   </h3>
 
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500 dark:text-slate-400">
+                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <span className="text-slate-500 ">
                     Pacing: <strong>{item.wpm} WPM</strong>
                   </span>
                   {isSelected && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-600 dark:text-teal-400">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-600 ">
                       <CheckCircle2 className="w-3 h-3" /> Selected
                     </span>
                   )}
@@ -1152,14 +1167,14 @@ export const SpeechPracticePage: React.FC = () => {
         </div>
 
         {filteredSpeeches.length === 0 && (
-          <div className="p-8 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-            <p className="text-xs text-slate-500 dark:text-slate-400">No practice speeches found matching "{searchQuery}".</p>
+          <div className="p-8 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 ">
+            <p className="text-xs text-slate-500 ">No practice speeches found matching "{searchQuery}".</p>
             <button
               onClick={() => {
                 setSearchQuery('');
                 setActiveCategory('all');
               }}
-              className="mt-2 text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline"
+              className="mt-2 text-xs font-semibold text-teal-600 hover:underline"
             >
               Reset filters
             </button>
@@ -1168,25 +1183,25 @@ export const SpeechPracticePage: React.FC = () => {
       </div>
 
       {/* Main Real-Time Practice Workspace */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 dark:border-slate-800">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100 ">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider ${getCategoryBadgeStyle(current.category)}`}>
                 {getCategoryLabel(current.category)}
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700 ">
                 Target: {current.wpm} Words Per Minute
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               {current.description}
             </p>
           </div>
 
           {/* Real-Time Live Status Pill */}
           {isPracticing && (
-            <div className="flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-xs font-bold animate-pulse">
+            <div className="flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-bold animate-pulse">
               <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
               Live Microphone & Real-Time Scoring Active
             </div>
@@ -1194,15 +1209,15 @@ export const SpeechPracticePage: React.FC = () => {
         </div>
 
         {/* Practice Prompt Display with Live Word-by-Word Matching */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 dark:border-slate-700 dark:bg-slate-800/60 space-y-4">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 space-y-4">
           {/* Prompter Toolbar: Category, Pacing, Word Count, and Quick Prev/Next controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-700/80 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold text-[11px]">
-                {isFreeSpeechMode ? 'Reference Practice Prompt (Free Speech Mode Active):' : 'Read Aloud with Natural Cadence:'}
+              <span className="text-slate-500 uppercase tracking-wider font-bold text-[11px]">
+                {isFreeSpeechMode ? 'Reference Practice Prompt (Free Speech Mode Active): ' : 'Read Aloud with Natural Cadence: '}
               </span>
               {current.phoneticFocus && (
-                <span className="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-semibold">
+                <span className="px-2 py-0.5 rounded-md bg-slate-200/80 text-slate-700 text-[10px] font-semibold">
                   {current.phoneticFocus}
                 </span>
               )}
@@ -1213,21 +1228,21 @@ export const SpeechPracticePage: React.FC = () => {
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
                     alignmentResult.targetAccuracyPct >= 80
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                       : alignmentResult.targetAccuracyPct >= 50
-                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300 dark:border-amber-700'
-                      : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border-rose-300 dark:border-rose-700'
+                      ? 'bg-amber-100 text-amber-800 border-amber-300'
+                      : 'bg-rose-100 text-rose-800 border-rose-300'
                   }`}
                 >
                   Target Match: {alignmentResult.targetAccuracyPct}% ({alignmentResult.matchedWordsCount}/{alignmentResult.totalTargetWords} words)
                 </span>
               )}
 
-              <div className="flex items-center gap-1 border-l border-slate-200 dark:border-slate-700 pl-2">
+              <div className="flex items-center gap-1 border-l border-slate-200 pl-2">
                 <button
                   onClick={handlePrevSpeech}
                   disabled={filteredSpeeches.length <= 1}
-                  className="p-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 transition-colors"
+                  className="p-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 disabled:opacity-40 transition-colors"
                   title="Previous Speech in List"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
@@ -1238,7 +1253,7 @@ export const SpeechPracticePage: React.FC = () => {
                 <button
                   onClick={handleNextSpeech}
                   disabled={filteredSpeeches.length <= 1}
-                  className="p-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white disabled:opacity-40 transition-colors"
+                  className="p-1 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 disabled:opacity-40 transition-colors"
                   title="Next Speech in List"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -1260,10 +1275,10 @@ export const SpeechPracticePage: React.FC = () => {
                 key={item.id}
                 className={`px-2 py-0.5 rounded-lg transition-all duration-150 ${
                   item.isMatched
-                    ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200 font-bold border border-emerald-300 dark:border-emerald-700 shadow-xs'
+                    ? 'bg-emerald-100 text-emerald-900 font-bold border border-emerald-300 shadow-xs'
                     : item.isCurrent && isPracticing
-                    ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200 border-2 border-teal-500 animate-pulse font-semibold'
-                    : 'text-slate-700 dark:text-slate-300'
+                    ? 'bg-teal-100 text-teal-900 border-2 border-teal-500 animate-pulse font-semibold'
+                    : 'text-slate-700'
                 }`}
               >
                 {item.word}
@@ -1273,7 +1288,7 @@ export const SpeechPracticePage: React.FC = () => {
 
           {/* Specialized Practice Tips based on Exercise Category */}
           {current.category === 'tongue_twister' && (
-            <div className="p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/80 text-[11px] text-amber-900 dark:text-amber-200 flex items-center gap-2">
+            <div className="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-900 flex items-center gap-2">
               <Zap className="w-4 h-4 text-amber-600 shrink-0" />
               <span>
                 <strong>Tongue Twister Guidance:</strong> Prioritize feather-light articulatory touch over sheer speed. Touch lips and tongue tip gently to prevent locking on consonant transitions.
@@ -1282,7 +1297,7 @@ export const SpeechPracticePage: React.FC = () => {
           )}
 
           {current.category === 'paragraph' && (
-            <div className="p-2.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] text-indigo-900 dark:text-indigo-200 flex items-center gap-2">
+            <div className="p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-[11px] text-indigo-900 flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-indigo-600 shrink-0" />
               <span>
                 <strong>Paragraph Reading Guidance:</strong> Inhale silently through your abdomen at commas and periods. Keep vocal cords gently vibrating across word transitions without rushing.
@@ -1292,7 +1307,7 @@ export const SpeechPracticePage: React.FC = () => {
 
           {/* Off-Target Words Alert Banner: Triggers when user says other words! */}
           {alignmentResult.offTargetWordsCount > 0 && !isFreeSpeechMode && (
-            <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
@@ -1304,7 +1319,7 @@ export const SpeechPracticePage: React.FC = () => {
 
               <button
                 onClick={() => setIsFreeSpeechMode(true)}
-                className="px-3 py-1.5 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-900 dark:bg-amber-900/60 dark:hover:bg-amber-800 dark:text-amber-100 font-bold text-[11px] shrink-0 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-900 font-bold text-[11px] shrink-0 transition-colors"
               >
                 Switch to Free Speech Mode
               </button>
@@ -1313,7 +1328,7 @@ export const SpeechPracticePage: React.FC = () => {
         </div>
 
         {/* Live Audio Visualizer Canvas */}
-        <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 h-28 flex items-center justify-center">
+        <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-50 h-28 flex items-center justify-center shadow-inner">
           <canvas
             ref={canvasRef}
             width={720}
@@ -1322,17 +1337,19 @@ export const SpeechPracticePage: React.FC = () => {
           />
 
           {!isPracticing && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-xs text-slate-400 text-xs space-y-2">
-              <Mic className="w-6 h-6 text-teal-500/70" />
-              <span>Click "Start Real-Time Recording" to activate live acoustic scoring</span>
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/85 backdrop-blur-xs text-slate-600 text-xs space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center">
+                <Mic className="w-5 h-5 text-teal-700" />
+              </div>
+              <span className="font-medium text-slate-700">Click "Start Real-Time Recording" to activate live acoustic scoring</span>
             </div>
           )}
 
           {isPracticing && (
-            <div className="absolute top-2 right-3 flex items-center gap-3 text-[11px] text-slate-400 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800">
-              <span>Vol: <strong className="text-teal-400">{liveVolume}%</strong></span>
-              <span>•</span>
-              <span>Pitch: <strong className="text-cyan-400">{livePitch} Hz</strong></span>
+            <div className="absolute top-2 right-3 flex items-center gap-3 text-[11px] text-slate-600 bg-white/95 px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs font-mono tabular-nums">
+              <span>Vol: <strong className="text-teal-700">{liveVolume}%</strong></span>
+              <span className="text-slate-300">•</span>
+              <span>Pitch: <strong className="text-sky-700">{livePitch} Hz</strong></span>
             </div>
           )}
         </div>
@@ -1340,12 +1357,12 @@ export const SpeechPracticePage: React.FC = () => {
         {/* REAL-TIME FLUENCY SCORE HUD (Updates continuously while speaking) */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {/* Main Live Score */}
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between">
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 ">
                 Live Fluency Score
               </span>
-              <Activity className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+              <Activity className="w-4 h-4 text-teal-600 " />
             </div>
             <div className="mt-2">
               <span className={`text-3xl font-extrabold tracking-tight ${getScoreColor(fluencyMetrics.overallScore)}`}>
@@ -1358,9 +1375,9 @@ export const SpeechPracticePage: React.FC = () => {
           </div>
 
           {/* Target Word Match (Or Mode) */}
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between">
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 ">
                 Target Alignment
               </span>
               <Target className="w-4 h-4 text-teal-500" />
@@ -1368,9 +1385,9 @@ export const SpeechPracticePage: React.FC = () => {
             <div className="mt-2">
               <span className={`text-2xl font-bold ${
                 isFreeSpeechMode
-                  ? 'text-teal-600 dark:text-teal-400'
+                  ? 'text-teal-600'
                   : alignmentResult.targetAccuracyPct >= 70
-                  ? 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-emerald-600'
                   : 'text-rose-500'
               }`}>
                 {isFreeSpeechMode ? 'Free' : `${alignmentResult.targetAccuracyPct}%`}
@@ -1384,15 +1401,15 @@ export const SpeechPracticePage: React.FC = () => {
           </div>
 
           {/* Real-time WPM */}
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between">
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 ">
                 Pacing (WPM)
               </span>
               <Sliders className="w-4 h-4 text-indigo-500" />
             </div>
             <div className="mt-2">
-              <span className="text-2xl font-bold text-slate-900 dark:text-white">
+              <span className="text-2xl font-bold text-slate-900 ">
                 {fluencyMetrics.currentWpm}
               </span>
               <span className="text-xs text-slate-400 ml-1">WPM</span>
@@ -1403,9 +1420,9 @@ export const SpeechPracticePage: React.FC = () => {
           </div>
 
           {/* Real-time Disfluency Rate */}
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between">
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 ">
                 Disfluency Rate (%SS)
               </span>
               <AlertTriangle className="w-4 h-4 text-orange-500" />
@@ -1421,15 +1438,15 @@ export const SpeechPracticePage: React.FC = () => {
           </div>
 
           {/* Phonation Continuity */}
-          <div className="p-4 rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between col-span-2 sm:col-span-1">
+          <div className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs flex flex-col justify-between col-span-2 sm:col-span-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-semibold text-slate-500 ">
                 Phonation Flow
               </span>
               <Volume2 className="w-4 h-4 text-teal-500" />
             </div>
             <div className="mt-2">
-              <span className="text-2xl font-bold text-teal-600 dark:text-teal-400">
+              <span className="text-2xl font-bold text-teal-600 ">
                 {fluencyMetrics.voicedContinuityPct}%
               </span>
               <span className="block text-[10px] text-slate-400 mt-0.5">
@@ -1441,23 +1458,23 @@ export const SpeechPracticePage: React.FC = () => {
 
         {/* Real-Time Spoken Transcription */}
         {liveTranscript && (
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-slate-500 ">
                 Spoken Speech ({fluencyMetrics.totalWords} words spoken):
               </span>
               <span className="text-[10px] text-slate-400 font-mono">
                 Duration: {duration}s
               </span>
             </div>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+            <p className="text-sm font-medium text-slate-800 leading-relaxed">
               "{liveTranscript}"
             </p>
           </div>
         )}
 
         {/* Action Controls & Interactive Simulation Tests */}
-        <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="space-y-3 pt-4 border-t border-slate-100 ">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <button
@@ -1480,7 +1497,7 @@ export const SpeechPracticePage: React.FC = () => {
               </button>
 
               {isPracticing && (
-                <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">
+                <span className="text-xs font-mono font-bold text-red-600 ">
                   Recording Active: {duration}s
                 </span>
               )}
@@ -1488,7 +1505,7 @@ export const SpeechPracticePage: React.FC = () => {
 
             <button
               onClick={() => setShowHowItCountsPanel(!showHowItCountsPanel)}
-              className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline inline-flex items-center gap-1.5"
+              className="text-xs font-semibold text-teal-700 hover:underline inline-flex items-center gap-1.5"
             >
               <Activity className="w-4 h-4" />
               {showHowItCountsPanel ? 'Hide Score Breakdown' : 'Show Real-Time Score Breakdown'}
@@ -1504,7 +1521,7 @@ export const SpeechPracticePage: React.FC = () => {
               </span>
               <button
                 onClick={() => startSimulationMode('fluent')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium transition-colors"
                 title="Simulates reading the exact prompt smoothly at optimal cadence"
               >
                 <Play className="w-3 h-3" />
@@ -1512,7 +1529,7 @@ export const SpeechPracticePage: React.FC = () => {
               </button>
               <button
                 onClick={() => startSimulationMode('stutter_repetitions')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-medium transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-medium transition-colors"
                 title="Simulates speaking prompt with whole-word and sound repetitions ('Peter Peter', 'b-blue')"
               >
                 <Play className="w-3 h-3" />
@@ -1520,7 +1537,7 @@ export const SpeechPracticePage: React.FC = () => {
               </button>
               <button
                 onClick={() => startSimulationMode('stutter_blocks')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200 dark:border-orange-800 font-medium transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 font-medium transition-colors"
                 title="Simulates speaking prompt with articulatory silent blocks and hesitation pauses"
               >
                 <Play className="w-3 h-3" />
@@ -1528,7 +1545,7 @@ export const SpeechPracticePage: React.FC = () => {
               </button>
               <button
                 onClick={() => startSimulationMode('other_words')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-medium transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-medium transition-colors"
                 title="Simulates speaking completely unrelated words instead of the prompt"
               >
                 <Play className="w-3 h-3" />
@@ -1540,19 +1557,19 @@ export const SpeechPracticePage: React.FC = () => {
 
         {/* REAL-TIME LIVE SCORE & COMPONENT BREAKDOWN */}
         {showHowItCountsPanel && (
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-4 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
+          <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                <Activity className="w-4 h-4 text-teal-600 " />
+                <h4 className="font-bold text-slate-900 text-sm">
                   Real-Time Fluency Score Breakdown
                 </h4>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 ">
                   {isFreeSpeechMode ? 'Free Speech Mode' : 'Target Mode'}
                 </span>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-700 text-slate-800 dark:text-slate-200">
+                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-800 ">
                   Current Score: {fluencyMetrics.overallScore > 0 ? `${fluencyMetrics.overallScore}%` : '--'}
                 </span>
               </div>
@@ -1562,28 +1579,28 @@ export const SpeechPracticePage: React.FC = () => {
               {Object.values(fluencyMetrics.components).filter(Boolean).map((comp: FormulaComponentBreakdown, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-2xs"
+                  className="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <strong className="text-slate-900 dark:text-white font-bold text-xs">
+                      <strong className="text-slate-900 font-bold text-xs">
                         {comp.name}
                       </strong>
-                      <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">
+                      <span className="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-slate-500">
                         {comp.weightPct}% weight
                       </span>
                     </div>
-                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 block">
-                      {comp.metricLabel}: <span className="font-bold text-teal-600 dark:text-teal-400">{comp.metricValue}</span>
+                    <span className="text-xs font-semibold text-slate-700 block">
+                      {comp.metricLabel}: <span className="font-bold text-teal-600 ">{comp.metricValue}</span>
                     </span>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
+                    <p className="text-[10px] text-slate-500 leading-tight">
                       {comp.description}
                     </p>
                   </div>
 
-                  <div className="text-right shrink-0 pl-3 border-l border-slate-100 dark:border-slate-800">
+                  <div className="text-right shrink-0 pl-3 border-l border-slate-100 ">
                     <span className="text-[10px] text-slate-400 block font-medium">Real-Time</span>
-                    <strong className="text-teal-600 dark:text-teal-400 font-mono text-base">
+                    <strong className="text-teal-600 font-mono text-base">
                       +{comp.weightedScore} pts
                     </strong>
                   </div>
@@ -1611,7 +1628,7 @@ export const SpeechPracticePage: React.FC = () => {
 
               <button
                 onClick={() => setCurrentPage('progress')}
-                className="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-900/80 font-bold text-xs shadow-xs hover:bg-white inline-flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl bg-white/80 font-bold text-xs shadow-xs hover:bg-white inline-flex items-center gap-1"
               >
                 View in Analytics <ArrowRight className="w-3 h-3" />
               </button>
@@ -1621,7 +1638,7 @@ export const SpeechPracticePage: React.FC = () => {
 
         {/* Streak & Plan Notification */}
         {recordedToPlan && (
-          <div className="mt-4 flex items-center justify-between p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200">
+          <div className="mt-4 flex items-center justify-between p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 ">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
@@ -1631,7 +1648,7 @@ export const SpeechPracticePage: React.FC = () => {
             </div>
             <button
               onClick={() => setCurrentPage('daily_plan')}
-              className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-900 dark:text-emerald-300 ml-3 shrink-0"
+              className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:text-emerald-900 ml-3 shrink-0"
             >
               Daily Plan <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -1641,15 +1658,15 @@ export const SpeechPracticePage: React.FC = () => {
 
       {/* FORMULA & CLINICAL WEIGHTS MODAL / INSPECTOR */}
       {showFormulaModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-xs">
+          <div className="w-full max-w-2xl rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400">
+                <div className="p-2 rounded-xl bg-teal-50 text-teal-600 ">
                   <Calculator className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-base text-slate-900 ">
                     Fluency Calculation Formula & Weights
                   </h3>
                   <span className="text-xs text-slate-500">
@@ -1660,16 +1677,16 @@ export const SpeechPracticePage: React.FC = () => {
 
               <button
                 onClick={() => setShowFormulaModal(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm font-bold p-1"
+                className="text-slate-400 hover:text-slate-600 text-sm font-bold p-1"
               >
                 ✕
               </button>
             </div>
 
             {/* Clinical Overview */}
-            <div className="p-3.5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 text-xs">
+            <div className="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200 text-teal-900 text-xs">
               <span className="font-bold block mb-0.5">Clinical Multi-Factor Scoring:</span>
-              <p className="text-[11px] text-teal-800 dark:text-teal-300 leading-relaxed">
+              <p className="text-[11px] text-teal-800 leading-relaxed">
                 Evaluates oral reading target accuracy, disfluency frequency (%SS repetitions, prolongations, blocks), speech cadence (WPM), and continuous vocal fold phonation in real time.
               </p>
             </div>
@@ -1684,18 +1701,18 @@ export const SpeechPracticePage: React.FC = () => {
                 {Object.values(fluencyMetrics.components).filter(Boolean).map((comp: FormulaComponentBreakdown, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <strong className="text-slate-900 dark:text-white font-bold">
+                        <strong className="text-slate-900 font-bold">
                           {comp.name}
                         </strong>
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-600 dark:text-slate-400">
+                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600 ">
                           Weight: {comp.weightPct}%
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] text-slate-500 ">
                         {comp.description}
                       </p>
                     </div>
@@ -1703,11 +1720,11 @@ export const SpeechPracticePage: React.FC = () => {
                     <div className="flex items-center gap-4 shrink-0 sm:text-right">
                       <div>
                         <span className="text-[10px] text-slate-400 block">{comp.metricLabel}</span>
-                        <strong className="text-slate-800 dark:text-slate-200">{comp.metricValue}</strong>
+                        <strong className="text-slate-800 ">{comp.metricValue}</strong>
                       </div>
-                      <div className="pl-3 border-l border-slate-100 dark:border-slate-800">
+                      <div className="pl-3 border-l border-slate-100 ">
                         <span className="text-[10px] text-slate-400 block">Contribution</span>
-                        <strong className="text-teal-600 dark:text-teal-400 font-mono text-sm">
+                        <strong className="text-teal-600 font-mono text-sm">
                           +{comp.weightedScore} pts
                         </strong>
                       </div>
@@ -1718,24 +1735,24 @@ export const SpeechPracticePage: React.FC = () => {
             </div>
 
             {/* Severity Thresholds Guide */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs">
-              <span className="font-bold text-slate-700 dark:text-slate-300">
+            <div className="rounded-2xl border border-slate-200 p-4 space-y-2 text-xs">
+              <span className="font-bold text-slate-700 ">
                 Clinical SSI Severity Tiers:
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-1">
-                <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">
+                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 ">
                   <strong className="block font-bold">90 - 100%</strong>
                   <span>Exceptional (&lt;2% SS)</span>
                 </div>
-                <div className="p-2 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800">
+                <div className="p-2 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 ">
                   <strong className="block font-bold">80 - 89%</strong>
                   <span>Functional (2-4% SS)</span>
                 </div>
-                <div className="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800">
+                <div className="p-2 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 ">
                   <strong className="block font-bold">70 - 79%</strong>
                   <span>Mild (4-7% SS)</span>
                 </div>
-                <div className="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800">
+                <div className="p-2 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 ">
                   <strong className="block font-bold">&lt; 70%</strong>
                   <span>Moderate (&gt;7% SS)</span>
                 </div>

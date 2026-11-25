@@ -32,7 +32,7 @@ export const DoctorDirectoryPage: React.FC = () => {
   const { user, token, isAuthenticated, setCurrentPage, login } = useAuth();
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
-  const [activeTab, setActiveTab] = useState<'directory' | 'my_appointments' | 'doctor_portal'>('directory');
+  const [activeTab, setActiveTab] = useState<'directory' |'my_appointments' |'doctor_portal'>('directory');
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>('all');
   const [onlyVirtual, setOnlyVirtual] = useState<boolean>(false);
 
@@ -45,7 +45,7 @@ export const DoctorDirectoryPage: React.FC = () => {
   // Booking Form State
   const [bookingDate, setBookingDate] = useState<string>('2026-09-08');
   const [bookingTime, setBookingTime] = useState<string>('10:00 AM');
-  const [bookingFormat, setBookingFormat] = useState<'virtual' | 'in-person'>('virtual');
+  const [bookingFormat, setBookingFormat] = useState<'virtual' |'in-person'>('virtual');
   const [bookingReason, setBookingReason] = useState<string>('Acoustic Speech Evaluation & Prolonged Speech Therapy');
   const [attachMLReport, setAttachMLReport] = useState<boolean>(true);
   const [bookingConsent, setBookingConsent] = useState<boolean>(true);
@@ -54,6 +54,7 @@ export const DoctorDirectoryPage: React.FC = () => {
 
   // Doctor portal states
   const [isDoctorAvailableToday, setIsDoctorAvailableToday] = useState(true);
+  const [noteSavedFeedback, setNoteSavedFeedback] = useState(false);
 
   useEffect(() => {
     fetchDoctors();
@@ -190,9 +191,9 @@ export const DoctorDirectoryPage: React.FC = () => {
       const res = await fetch(`/api/appointments?${queryParams.toString()}`, {
         headers: {
           Authorization: `Bearer ${token}`,
-          'X-User-Id': user?.id || '',
-          'X-User-Role': user?.role || 'patient',
-          'X-User-Email': user?.email || ''
+'X-User-Id': user?.id || '',
+'X-User-Role': user?.role || 'patient',
+'X-User-Email': user?.email || ''
         }
       });
       if (res.ok) {
@@ -257,11 +258,11 @@ export const DoctorDirectoryPage: React.FC = () => {
       const res = await fetch('/api/appointments', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
-          'X-User-Id': user?.id || '',
-          'X-User-Role': user?.role || 'patient',
-          'X-User-Email': user?.email || ''
+'X-User-Id': user?.id || '',
+'X-User-Role': user?.role || 'patient',
+'X-User-Email': user?.email || ''
         },
         body: JSON.stringify(newApt)
       });
@@ -328,39 +329,39 @@ export const DoctorDirectoryPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="mx-auto max-w-3xl space-y-6 py-8 px-4 animate-fadeIn">
-        <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-12 text-center shadow-xl space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-400 flex items-center justify-center mx-auto border border-teal-200/80 dark:border-teal-800/80 shadow-xs">
+        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-12 text-center shadow-xl space-y-6">
+          <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto border border-teal-200/80 shadow-xs">
             <Lock className="w-8 h-8" />
           </div>
 
           <div className="space-y-2 max-w-lg mx-auto">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/80">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/80 ">
               <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
               Protected Healthcare Directory • HIPAA & DPDP Act 2023
             </span>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 ">
               Speech Therapist Directory Protected
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               To protect licensed Speech-Language Pathologist credentials, prevent scraping of medical schedules, and safeguard patient-provider telepractice sessions under HIPAA & DPDP Act 2023, access to our certified clinician directory is fully protected. Please sign in or register to browse specialists and book consultations.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-600 ">
             <div className="space-y-1">
-              <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span className="font-bold text-slate-900 flex items-center gap-1.5">
                 <BadgeCheck className="w-4 h-4 text-teal-600" /> Verified Credentials
               </span>
               <p className="text-[11px] text-slate-500">Board-certified CCC-SLP and active state licensure numbers.</p>
             </div>
             <div className="space-y-1">
-              <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span className="font-bold text-slate-900 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-teal-600" /> Zero Audio Retention
               </span>
               <p className="text-[11px] text-slate-500">In-browser speech DSP; no patient voice recordings stored.</p>
             </div>
             <div className="space-y-1">
-              <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span className="font-bold text-slate-900 flex items-center gap-1.5">
                 <Video className="w-4 h-4 text-teal-600" /> Encrypted Telehealth
               </span>
               <p className="text-[11px] text-slate-500">Peer-to-peer WebRTC consultation rooms with automated Superbills.</p>
@@ -377,20 +378,20 @@ export const DoctorDirectoryPage: React.FC = () => {
             </button>
             <button
               onClick={() => setCurrentPage('register')}
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-2xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 transition-colors"
             >
               Create Patient Account
             </button>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
             <span>Are you a licensed Speech Clinician?</span>
             <button
               type="button"
               onClick={() => {
                 login('marcus.vance@speechclinic.org', 'slpSpecialist2026!', true, 'therapist');
               }}
-              className="text-teal-700 dark:text-teal-400 font-bold hover:underline"
+              className="text-teal-700 font-bold hover:underline"
             >
               Quick SLP Clinician Sign In
             </button>
@@ -403,17 +404,17 @@ export const DoctorDirectoryPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl space-y-8 pb-16">
       {/* Hero Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/80">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 border border-teal-200/80 ">
               <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
               Verified Speech-Language Pathologists • DPDP Act 2023 & HIPAA Scoped
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 ">
               Speech Therapy Clinician Directory
             </h1>
-            <p className="max-w-2xl text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="max-w-2xl text-xs sm:text-sm text-slate-600 leading-relaxed">
               Find and inspect board-certified Speech-Language Pathologists (CCC-SLP / BCS-F). Open any doctor's verified licensure details, clinical methodology, and book private consultations with end-to-end encrypted telehealth.
             </p>
           </div>
@@ -421,7 +422,7 @@ export const DoctorDirectoryPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setCurrentPage('ml_speech')}
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
             >
               <FileAudio className="w-4 h-4 text-teal-600" />
               Run Speech ML Model First
@@ -430,13 +431,13 @@ export const DoctorDirectoryPage: React.FC = () => {
         </div>
 
         {/* Tab Navigation */}
-        <div className="mt-6 flex border-b border-slate-100 dark:border-slate-800 text-xs font-semibold gap-2">
+        <div className="mt-6 flex border-b border-slate-100 text-xs font-semibold gap-2">
           <button
             onClick={() => setActiveTab('directory')}
             className={`pb-3 border-b-2 px-3 transition-colors ${
               activeTab === 'directory'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-300'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400'
+                ? 'border-teal-600 text-teal-700'
+                : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
             Doctor Directory ({doctors.length})
@@ -445,8 +446,8 @@ export const DoctorDirectoryPage: React.FC = () => {
             onClick={() => setActiveTab('my_appointments')}
             className={`pb-3 border-b-2 px-3 transition-colors ${
               activeTab === 'my_appointments'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-300'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400'
+                ? 'border-teal-600 text-teal-700'
+                : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
             My Appointments ({isAuthenticated ? appointments.length : 'Protected'})
@@ -455,8 +456,8 @@ export const DoctorDirectoryPage: React.FC = () => {
             onClick={() => setActiveTab('doctor_portal')}
             className={`pb-3 border-b-2 px-3 transition-colors flex items-center gap-1.5 ${
               activeTab === 'doctor_portal'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-300'
-                : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400'
+                ? 'border-teal-600 text-teal-700'
+                : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
             <span>Clinician / Doctor Portal</span>
@@ -469,7 +470,7 @@ export const DoctorDirectoryPage: React.FC = () => {
       {activeTab === 'directory' && (
         <div className="space-y-6">
           {/* Filters & Privacy Guarantee Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
                 <Filter className="w-3.5 h-3.5" /> Clinical Focus:
@@ -487,7 +488,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                     selectedSpecialty === f.id
                       ? 'bg-teal-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
                   {f.label}
@@ -496,7 +497,7 @@ export const DoctorDirectoryPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={onlyVirtual}
@@ -506,7 +507,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                 Telehealth Only
               </label>
 
-              <div className="hidden sm:flex items-center gap-1 text-[11px] text-teal-700 dark:text-teal-400 font-semibold bg-teal-50 dark:bg-teal-950/60 px-2.5 py-1 rounded-full border border-teal-200/60 dark:border-teal-800/60">
+              <div className="hidden sm:flex items-center gap-1 text-[11px] text-teal-700 font-semibold bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/60 ">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Verified Licensure</span>
               </div>
@@ -518,7 +519,7 @@ export const DoctorDirectoryPage: React.FC = () => {
             {filteredDoctors.map((doc) => (
               <div
                 key={doc.id}
-                className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 hover:border-teal-300 dark:hover:border-teal-800 transition-all hover:shadow-md group"
+                className="flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm hover:border-teal-300 transition-all hover:shadow-md group"
               >
                 <div>
                   {/* Doctor Profile Header */}
@@ -530,7 +531,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200/60 ">
                           <BadgeCheck className="w-3 h-3 text-teal-600" />
                           Verified CCC-SLP
                         </span>
@@ -540,11 +541,11 @@ export const DoctorDirectoryPage: React.FC = () => {
                       </div>
                       <h3
                         onClick={() => handleOpenDetails(doc)}
-                        className="font-bold text-base text-slate-900 dark:text-white leading-tight cursor-pointer hover:text-teal-600 transition-colors"
+                        className="font-bold text-base text-slate-900 leading-tight cursor-pointer hover:text-teal-600 transition-colors"
                       >
                         {doc.name}
                       </h3>
-                      <p className="text-xs text-teal-700 dark:text-teal-400 font-medium mt-0.5 line-clamp-1">
+                      <p className="text-xs text-teal-700 font-medium mt-0.5 line-clamp-1">
                         {doc.title}
                       </p>
                       <div className="flex items-center gap-2 mt-1.5 text-xs text-slate-500">
@@ -559,7 +560,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                   </div>
 
                   {/* Bio & Details */}
-                  <p className="mt-3.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="mt-3.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">
                     {doc.bio}
                   </p>
 
@@ -568,7 +569,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                     {doc.specialties.map((s, idx) => (
                       <span
                         key={idx}
-                        className="rounded-lg bg-teal-50/80 px-2 py-0.5 text-[10px] font-semibold text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-100 dark:border-teal-900/40"
+                        className="rounded-lg bg-teal-50/80 px-2 py-0.5 text-[10px] font-semibold text-teal-700 border border-teal-100 "
                       >
                         {s}
                       </span>
@@ -576,20 +577,20 @@ export const DoctorDirectoryPage: React.FC = () => {
                   </div>
 
                   {/* Badges & Location */}
-                  <div className="mt-4 space-y-1.5 border-t border-slate-100 dark:border-slate-800 pt-3 text-xs text-slate-500">
+                  <div className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-500">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 truncate">
                         <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span className="truncate">{doc.location}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200/60 dark:border-emerald-800/60 shrink-0">
+                      <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60 shrink-0">
                         {doc.virtualAvailable ? 'Telehealth Available' : 'In-Clinic Only'}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span className="text-emerald-700 dark:text-emerald-400 font-medium text-[11px]">
+                      <span className="text-emerald-700 font-medium text-[11px]">
                         Next Available: {doc.availableDays[0]} at {doc.timeSlots[0]}
                       </span>
                     </div>
@@ -603,10 +604,10 @@ export const DoctorDirectoryPage: React.FC = () => {
                 </div>
 
                 {/* Footer Action: View Details + Book Appointment */}
-                <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Consultation</span>
-                    <p className="text-base font-bold text-slate-900 dark:text-white leading-tight">
+                    <p className="text-base font-bold text-slate-900 leading-tight">
                       ${doc.hourlyRate}
                       <span className="text-xs font-normal text-slate-400">/hr</span>
                     </p>
@@ -615,7 +616,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleOpenDetails(doc)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors"
                       title="Open full clinical credentials and practice details"
                     >
                       <Eye className="w-3.5 h-3.5 text-teal-600" />
@@ -641,18 +642,18 @@ export const DoctorDirectoryPage: React.FC = () => {
       {activeTab === 'my_appointments' && (
         <div className="space-y-6">
           {!isAuthenticated ? (
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-12 text-center space-y-4 max-w-2xl mx-auto shadow-sm">
-              <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center mx-auto border border-teal-200/60 dark:border-teal-800/60 shadow-xs">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center space-y-4 max-w-2xl mx-auto shadow-sm">
+              <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto border border-teal-200/60 shadow-xs">
                 <ShieldCheck className="w-8 h-8" />
               </div>
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200/60 ">
                   Protected Health Information (PHI)
                 </span>
-                <h3 className="font-bold text-xl text-slate-900 dark:text-white">
+                <h3 className="font-bold text-xl text-slate-900 ">
                   Sign In to View Confidential Consultations
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
+                <p className="text-xs text-slate-600 leading-relaxed max-w-lg mx-auto">
                   Your scheduled speech consultations, doctor telepractice links, and attached acoustic biofeedback recordings are private and end-to-end encrypted under HIPAA and DPDP Act 2023 regulations. Please sign in to access your appointments.
                 </p>
               </div>
@@ -665,16 +666,16 @@ export const DoctorDirectoryPage: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setCurrentPage('register')}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors"
                 >
                   Create Patient Account
                 </button>
               </div>
             </div>
           ) : appointments.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-3">
+            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-sm space-y-3">
               <Calendar className="w-12 h-12 text-slate-300 mx-auto" />
-              <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+              <h3 className="font-bold text-base text-slate-800 ">
                 No Booked Appointments Yet
               </h3>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -692,7 +693,7 @@ export const DoctorDirectoryPage: React.FC = () => {
               {appointments.map((apt) => (
                 <div
                   key={apt.id}
-                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm "
                 >
                   <div className="flex items-start gap-4">
                     <img
@@ -702,24 +703,24 @@ export const DoctorDirectoryPage: React.FC = () => {
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200/60 ">
                           <CheckCircle2 className="w-3 h-3" /> Confirmed
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono">
                           ID: {apt.id}
                         </span>
                       </div>
-                      <h4 className="font-bold text-base text-slate-900 dark:text-white mt-1">
+                      <h4 className="font-bold text-base text-slate-900 mt-1">
                         {apt.doctorName}
                       </h4>
                       <p className="text-xs text-slate-500">{apt.reason}</p>
 
-                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
-                        <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-600 ">
+                        <span className="flex items-center gap-1 font-semibold text-slate-800 ">
                           <Calendar className="w-3.5 h-3.5 text-teal-600" />
                           {apt.date}
                         </span>
-                        <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="flex items-center gap-1 font-semibold text-slate-800 ">
                           <Clock className="w-3.5 h-3.5 text-teal-600" />
                           {apt.timeSlot}
                         </span>
@@ -761,13 +762,13 @@ export const DoctorDirectoryPage: React.FC = () => {
       {activeTab === 'doctor_portal' && (
         <div>
           {user?.role === 'therapist' ? (
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-sm space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 ">
                 <div>
                   <span className="text-xs font-bold text-teal-600 uppercase tracking-wider">
                     Clinician Management Console
                   </span>
-                  <h3 className="font-bold text-lg text-slate-900 dark:text-white mt-0.5">
+                  <h3 className="font-bold text-lg text-slate-900 mt-0.5">
                     Doctor Practice & Schedule Portal
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -776,15 +777,15 @@ export const DoctorDirectoryPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-semibold text-slate-700 ">
                     Live Status:
                   </span>
                   <button
                     onClick={() => setIsDoctorAvailableToday(!isDoctorAvailableToday)}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
                       isDoctorAvailableToday
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                        : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-slate-200 text-slate-600'
                     }`}
                   >
                     {isDoctorAvailableToday ? '● Accepting Appointments' : '○ Unavailable Today'}
@@ -793,62 +794,72 @@ export const DoctorDirectoryPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 ">
                   <span className="text-slate-500">Total Patient Bookings</span>
-                  <p className="text-xl font-bold text-slate-900 dark:text-white mt-1">
+                  <p className="text-xl font-bold text-slate-900 mt-1">
                     {appointments.length} Consultations
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 ">
                   <span className="text-slate-500">ML Spectrograms Awaiting Review</span>
-                  <p className="text-xl font-bold text-teal-600 dark:text-teal-400 mt-1">
+                  <p className="text-xl font-bold text-teal-600 mt-1">
                     3 Audio Submissions
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 ">
                   <span className="text-slate-500">Telehealth Video Server</span>
-                  <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+                  <p className="text-xl font-bold text-emerald-600 mt-1">
                     Active & HIPAA Ready
                   </p>
                 </div>
               </div>
 
               {/* Quick Doctor Note Editor */}
-              <div className="p-4 rounded-2xl border border-slate-100 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
+              <div className="p-4 rounded-2xl border border-slate-100 bg-slate-50/70 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 ">
                   <Edit3 className="w-4 h-4 text-teal-600" />
                   <span>Clinician Session Note Template</span>
                 </div>
                 <textarea
                   defaultValue="Patient exhibits mild initial plosive blocks on [b] and [d]. Recommended continuous phonation exercises at 130 WPM with diaphragmatic breath resets."
-                  className="w-full h-20 rounded-xl border border-slate-200 bg-white p-3 text-xs dark:border-slate-700 dark:bg-slate-900 text-slate-800 dark:text-slate-200"
+                  className="w-full h-20 rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 "
                 />
-                <button
-                  type="button"
-                  onClick={() => alert('Clinical note saved to patient record.')}
-                  className="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition-colors"
-                >
-                  Save Clinical Note
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNoteSavedFeedback(true);
+                      setTimeout(() => setNoteSavedFeedback(false), 2500);
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition-colors"
+                  >
+                    Save Clinical Note
+                  </button>
+                  {noteSavedFeedback && (
+                    <span className="text-xs font-semibold text-emerald-600 animate-fadeIn">
+                      ✓ Clinical note saved to record.
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           ) : (
             /* Secure Access Gate for Non-Clinicians */
-            <div className="rounded-3xl border border-amber-200/90 dark:border-amber-900/60 bg-white dark:bg-slate-900 p-8 sm:p-12 text-center space-y-4 max-w-2xl mx-auto shadow-md">
-              <div className="w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto border border-amber-200 dark:border-amber-800 shadow-xs">
+            <div className="rounded-3xl border border-amber-200/90 bg-white p-8 sm:p-12 text-center space-y-4 max-w-2xl mx-auto shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mx-auto border border-amber-200 shadow-xs">
                 <Lock className="w-8 h-8" />
               </div>
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100/70 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800/80">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100/70 text-amber-900 border border-amber-200/80 ">
                   <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
                   Licensed Clinician Access Required
                 </span>
-                <h3 className="font-bold text-xl text-slate-900 dark:text-white">
+                <h3 className="font-bold text-xl text-slate-900 ">
                   Clinician Practice Console Restricted
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
+                <p className="text-xs text-slate-600 leading-relaxed max-w-lg mx-auto">
                   Under HIPAA Security Rules and the DPDP Act 2023, access to doctor schedule configuration, clinical note templates, and patient caseload telemetry is restricted strictly to verified Speech-Language Pathologists (CCC-SLP / BCS-F / RCI).
                 </p>
               </div>
@@ -863,7 +874,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                   onClick={() => {
                     login('marcus.vance@speechclinic.org', 'slpSpecialist2026!', true, 'therapist');
                   }}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors"
                 >
                   Load Dr. Marcus Vance (Demo SLP)
                 </button>
@@ -875,10 +886,10 @@ export const DoctorDirectoryPage: React.FC = () => {
 
       {/* DOCTOR CLINICAL PROFILE & VERIFICATION DETAILS MODAL */}
       {isDetailsModalOpen && selectedDoctorForDetails && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+          <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 animate-fadeIn">
             {/* Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start justify-between pb-4 border-b border-slate-100 ">
               <div className="flex items-center gap-4">
                 <img
                   src={selectedDoctorForDetails.avatar}
@@ -887,7 +898,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                 />
                 <div>
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200/60 ">
                       <BadgeCheck className="w-3.5 h-3.5 text-teal-600" />
                       Board-Certified Specialist
                     </span>
@@ -895,10 +906,10 @@ export const DoctorDirectoryPage: React.FC = () => {
                       {selectedDoctorForDetails.experienceYears} Years Practice
                     </span>
                   </div>
-                  <h3 className="font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight">
+                  <h3 className="font-bold text-lg sm:text-xl text-slate-900 leading-tight">
                     {selectedDoctorForDetails.name}
                   </h3>
-                  <p className="text-xs text-teal-700 dark:text-teal-400 font-medium mt-0.5">
+                  <p className="text-xs text-teal-700 font-medium mt-0.5">
                     {selectedDoctorForDetails.title}
                   </p>
                   <p className="text-[11px] text-slate-500 font-mono mt-0.5">
@@ -910,7 +921,7 @@ export const DoctorDirectoryPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsDetailsModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 transition-colors"
                 aria-label="Close details"
               >
                 <X className="w-5 h-5" />
@@ -918,13 +929,13 @@ export const DoctorDirectoryPage: React.FC = () => {
             </div>
 
             {/* Licensure & Privacy Security Box */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-teal-50/60 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/60 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-teal-50/60 border border-teal-100 text-xs">
               <div className="space-y-1">
-                <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                <span className="font-bold text-slate-800 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-teal-800 ">
                   <ShieldCheck className="w-4 h-4 text-teal-600" />
                   Verified Clinical Licensure
                 </span>
-                <p className="text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                <p className="text-slate-700 font-mono text-[11px]">
                   {selectedDoctorForDetails.licenseNumber || 'ASHA CCC-SLP Verified'}
                 </p>
                 <p className="text-[10px] text-slate-500">
@@ -933,11 +944,11 @@ export const DoctorDirectoryPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                <span className="font-bold text-slate-800 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-teal-800 ">
                   <Lock className="w-4 h-4 text-teal-600" />
                   Telepractice Security Protocol
                 </span>
-                <p className="text-slate-700 dark:text-slate-300 text-[11px]">
+                <p className="text-slate-700 text-[11px]">
                   {selectedDoctorForDetails.telepracticeSecurity || 'HIPAA & DPDP Act 2023 Compliant'}
                 </p>
                 <p className="text-[10px] text-slate-500">
@@ -951,7 +962,7 @@ export const DoctorDirectoryPage: React.FC = () => {
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Clinical Background & Practice Overview
               </h4>
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100 ">
                 {selectedDoctorForDetails.bio}
               </p>
             </div>
@@ -965,7 +976,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                 {selectedDoctorForDetails.specialties.map((s, idx) => (
                   <span
                     key={idx}
-                    className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60"
+                    className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 border border-teal-200/60 "
                   >
                     {s}
                   </span>
@@ -973,7 +984,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                 {selectedDoctorForDetails.clinicalApproach?.map((app, idx) => (
                   <span
                     key={`app-${idx}`}
-                    className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60"
+                    className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800 border border-indigo-200/60 "
                   >
                     {app}
                   </span>
@@ -982,10 +993,10 @@ export const DoctorDirectoryPage: React.FC = () => {
             </div>
 
             {/* Practice Details Grid: Insurance, Format & Fee */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl border border-slate-100 bg-slate-50/60 text-xs">
               <div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Consultation Rate</span>
-                <span className="font-bold text-sm text-slate-900 dark:text-white">
+                <span className="font-bold text-sm text-slate-900 ">
                   ${selectedDoctorForDetails.hourlyRate}/hr
                 </span>
                 <span className="text-[10px] text-slate-500 block">FSA / HSA Eligible</span>
@@ -993,7 +1004,7 @@ export const DoctorDirectoryPage: React.FC = () => {
 
               <div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Format</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200 block">
+                <span className="font-semibold text-slate-800 block">
                   {selectedDoctorForDetails.virtualAvailable ? 'Virtual Telehealth' : 'In-Clinic Only'}
                 </span>
                 <span className="text-[10px] text-slate-500 block truncate">{selectedDoctorForDetails.location}</span>
@@ -1001,7 +1012,7 @@ export const DoctorDirectoryPage: React.FC = () => {
 
               <div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Insurance</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200 block">
+                <span className="font-semibold text-slate-800 block">
                   {selectedDoctorForDetails.acceptsInsurance ? 'Insurance Accepted' : 'Self-Pay / Superbill'}
                 </span>
                 <span className="text-[10px] text-slate-500 block">Itemized Superbill Provided</span>
@@ -1009,7 +1020,7 @@ export const DoctorDirectoryPage: React.FC = () => {
             </div>
 
             {/* Privacy Safeguard Notice */}
-            <div className="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/50 text-[11px] text-slate-500 flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-slate-100/70 text-[11px] text-slate-500 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-teal-600 shrink-0" />
               <span>
                 <strong>Anti-Scraping & Privacy Protected:</strong> Direct clinician contact is routed through secure in-app telehealth rooms to protect provider and patient privacy.
@@ -1021,7 +1032,7 @@ export const DoctorDirectoryPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsDetailsModalOpen(false)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
               >
                 Close
               </button>
@@ -1031,7 +1042,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs transition-colors"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Book Consultation with {selectedDoctorForDetails.name.split(',')[0]}</span>
+                <span>Book Consultation with {selectedDoctorForDetails.name.split(', ')[0]}</span>
               </button>
             </div>
           </div>
@@ -1040,36 +1051,36 @@ export const DoctorDirectoryPage: React.FC = () => {
 
       {/* BOOKING MODAL */}
       {isBookingModalOpen && selectedDoctor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:p-8 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8 max-h-[90vh] overflow-y-auto">
             {bookingSuccess ? (
               <div className="text-center py-6 space-y-4 animate-fadeIn">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-bold text-xl text-slate-900 dark:text-white">
+                <h3 className="font-bold text-xl text-slate-900 ">
                   Appointment Confirmed!
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
+                <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
                   Your appointment with <span className="font-bold">{bookingSuccess.doctorName}</span> is booked for <span className="font-bold">{bookingSuccess.date} at {bookingSuccess.timeSlot}</span>.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 text-xs text-left space-y-1.5">
+                <div className="p-4 rounded-2xl bg-teal-50 border border-teal-100 text-xs text-left space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Format:</span>
                     <span className="font-semibold capitalize">{bookingSuccess.sessionType} Consultation</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Telehealth Link:</span>
-                    <span className="font-mono text-teal-600 dark:text-teal-400">{bookingSuccess.meetLink}</span>
+                    <span className="font-mono text-teal-600 ">{bookingSuccess.meetLink}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">Attached ML Data:</span>
                     <span className="font-semibold text-emerald-600">{bookingSuccess.attachedSessionId ? 'Yes (Acoustic Report)' : 'None'}</span>
                   </div>
-                  <div className="flex justify-between pt-1 border-t border-teal-100 dark:border-teal-900/60">
+                  <div className="flex justify-between pt-1 border-t border-teal-100 ">
                     <span className="text-slate-500">Security:</span>
-                    <span className="font-semibold text-teal-700 dark:text-teal-300">HIPAA & DPDP Protected</span>
+                    <span className="font-semibold text-teal-700 ">HIPAA & DPDP Protected</span>
                   </div>
                 </div>
 
@@ -1088,23 +1099,23 @@ export const DoctorDirectoryPage: React.FC = () => {
             ) : !isAuthenticated ? (
               /* If patient is not authenticated, prompt secure account sign-in */
               <div className="space-y-4 text-center py-4">
-                <div className="w-14 h-14 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center mx-auto border border-teal-200/60 dark:border-teal-800/60">
+                <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto border border-teal-200/60 ">
                   <ShieldCheck className="w-7 h-7" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-lg text-slate-900 ">
                     Patient Sign-In Required
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-sm mx-auto leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1 max-w-sm mx-auto leading-relaxed">
                     To generate an end-to-end encrypted telehealth room and protect your clinical speech recordings under HIPAA & DPDP Act 2023, please sign in or create an account before scheduling with {selectedDoctor.name}.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-left text-xs space-y-1">
-                  <p className="font-bold text-slate-800 dark:text-slate-200">What an account provides:</p>
-                  <p className="text-slate-500 dark:text-slate-400">• Confidential 1-on-1 video room tokens</p>
-                  <p className="text-slate-500 dark:text-slate-400">• Optional acoustic biofeedback sharing</p>
-                  <p className="text-slate-500 dark:text-slate-400">• Secure superbill receipt for insurance claims</p>
+                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1">
+                  <p className="font-bold text-slate-800 ">What an account provides:</p>
+                  <p className="text-slate-500 ">• Confidential 1-on-1 video room tokens</p>
+                  <p className="text-slate-500 ">• Optional acoustic biofeedback sharing</p>
+                  <p className="text-slate-500 ">• Secure superbill receipt for insurance claims</p>
                 </div>
 
                 <div className="flex gap-2 pt-2">
@@ -1122,7 +1133,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                       setIsBookingModalOpen(false);
                       setCurrentPage('register');
                     }}
-                    className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs hover:bg-slate-50 transition-colors"
+                    className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50 transition-colors"
                   >
                     Create Patient Account
                   </button>
@@ -1131,7 +1142,7 @@ export const DoctorDirectoryPage: React.FC = () => {
             ) : (
               <form onSubmit={handleConfirmBooking} className="space-y-4">
                 {/* Header */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 ">
                   <div className="flex items-center gap-3">
                     <img
                       src={selectedDoctor.avatar}
@@ -1139,10 +1150,10 @@ export const DoctorDirectoryPage: React.FC = () => {
                       className="h-12 w-12 rounded-xl object-cover border border-teal-500/20"
                     />
                     <div>
-                      <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+                      <h3 className="font-bold text-sm text-slate-900 ">
                         Book Consultation
                       </h3>
-                      <p className="text-xs text-teal-700 dark:text-teal-400 font-medium">
+                      <p className="text-xs text-teal-700 font-medium">
                         {selectedDoctor.name}
                       </p>
                     </div>
@@ -1150,7 +1161,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsBookingModalOpen(false)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 "
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1158,7 +1169,7 @@ export const DoctorDirectoryPage: React.FC = () => {
 
                 {/* Date Picker */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     Select Consultation Date
                   </label>
                   <input
@@ -1167,13 +1178,13 @@ export const DoctorDirectoryPage: React.FC = () => {
                     value={bookingDate}
                     onChange={(e) => setBookingDate(e.target.value)}
                     min="2026-09-04"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-semibold text-slate-800 "
                   />
                 </div>
 
                 {/* Time Slots */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     Available Time Slot
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -1184,8 +1195,8 @@ export const DoctorDirectoryPage: React.FC = () => {
                         onClick={() => setBookingTime(slot)}
                         className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${
                           bookingTime === slot
-                            ? 'border-teal-600 bg-teal-50 text-teal-700 dark:border-teal-500 dark:bg-teal-950 dark:text-teal-300 shadow-xs ring-1 ring-teal-600'
-                            : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'
+                            ? 'border-teal-600 bg-teal-50 text-teal-700 shadow-xs ring-1 ring-teal-600'
+                            : 'border-slate-200 text-slate-600 hover:border-slate-300'
                         }`}
                       >
                         {slot}
@@ -1196,7 +1207,7 @@ export const DoctorDirectoryPage: React.FC = () => {
 
                 {/* Consultation Format */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     Consultation Format
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -1205,8 +1216,8 @@ export const DoctorDirectoryPage: React.FC = () => {
                       onClick={() => setBookingFormat('virtual')}
                       className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl border text-xs font-semibold ${
                         bookingFormat === 'virtual'
-                          ? 'border-teal-600 bg-teal-50 text-teal-700 dark:border-teal-500 dark:bg-teal-950 dark:text-teal-300 shadow-xs ring-1 ring-teal-600'
-                          : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
+                          ? 'border-teal-600 bg-teal-50 text-teal-700 shadow-xs ring-1 ring-teal-600'
+                          : 'border-slate-200 text-slate-600'
                       }`}
                     >
                       <Video className="w-3.5 h-3.5" />
@@ -1218,10 +1229,10 @@ export const DoctorDirectoryPage: React.FC = () => {
                       disabled={!selectedDoctor.inPersonAvailable}
                       className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl border text-xs font-semibold ${
                         bookingFormat === 'in-person'
-                          ? 'border-teal-600 bg-teal-50 text-teal-700 dark:border-teal-500 dark:bg-teal-950 dark:text-teal-300 shadow-xs ring-1 ring-teal-600'
+                          ? 'border-teal-600 bg-teal-50 text-teal-700 shadow-xs ring-1 ring-teal-600'
                           : !selectedDoctor.inPersonAvailable
                           ? 'opacity-40 cursor-not-allowed border-slate-200'
-                          : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
+                          : 'border-slate-200 text-slate-600'
                       }`}
                     >
                       <MapPin className="w-3.5 h-3.5" />
@@ -1232,7 +1243,7 @@ export const DoctorDirectoryPage: React.FC = () => {
 
                 {/* Reason */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     Reason for Consultation / Primary Symptoms
                   </label>
                   <input
@@ -1240,16 +1251,16 @@ export const DoctorDirectoryPage: React.FC = () => {
                     required
                     value={bookingReason}
                     onChange={(e) => setBookingReason(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-800 "
                   />
                 </div>
 
                 {/* Attach ML Data Toggle */}
-                <div className="p-3 rounded-2xl bg-teal-50/70 border border-teal-200 dark:bg-teal-950/30 dark:border-teal-900/60 flex items-center justify-between">
+                <div className="p-3 rounded-2xl bg-teal-50/70 border border-teal-200 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <FileAudio className="w-4 h-4 text-teal-600" />
                     <div>
-                      <p className="text-xs font-bold text-slate-900 dark:text-white">
+                      <p className="text-xs font-bold text-slate-900 ">
                         Attach ML Speech Model Inference
                       </p>
                       <p className="text-[11px] text-slate-500">
@@ -1266,8 +1277,8 @@ export const DoctorDirectoryPage: React.FC = () => {
                 </div>
 
                 {/* Medical Privacy & DPDP Consent Checkbox */}
-                <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
-                  <label className="flex items-start gap-2 cursor-pointer text-slate-700 dark:text-slate-300 text-[11px]">
+                <div className="pt-1 border-t border-slate-100 ">
+                  <label className="flex items-start gap-2 cursor-pointer text-slate-700 text-[11px]">
                     <input
                       type="checkbox"
                       required
@@ -1289,7 +1300,7 @@ export const DoctorDirectoryPage: React.FC = () => {
                     className="w-full py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      'Securing Appointment...'
+'Securing Appointment...'
                     ) : (
                       <>
                         <CheckCircle2 className="w-4 h-4" />

@@ -143,29 +143,29 @@ export const DashboardPage: React.FC = () => {
       <section
         id="dashboard-hero"
         aria-label="Welcome Overview"
-        className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900 shadow-xs"
+        className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-[#F0FDFA]/55 p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-6px_rgba(15,23,42,0.05)]"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-md bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800">
-              <Sparkles className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+            <div className="inline-flex items-center gap-2 rounded-lg bg-teal-50/90 px-2.5 py-1 text-xs font-semibold text-teal-800 border border-teal-200/70">
+              <Sparkles className="w-3.5 h-3.5 text-teal-700" />
               Evidence-Informed Speech Care
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-              Welcome back, {user?.fullName?.split(' ')[0] || (user?.email ? user.email.split('@')[0] : 'Friend')} 👋
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Welcome back, {user?.fullName?.split(' ')[0] || (user?.email ? user.email.split('@')[0] : 'Friend')}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Ready for today's speaking practice? Your speech fluency baseline is steady at{' '}
-              <strong className="text-teal-700 dark:text-teal-400 font-semibold">84.5%</strong>. Taking just 5 minutes today helps maintain your muscle memory and vocal comfort.
+              <strong className="text-teal-700 font-semibold tabular-nums">{avgFluency}%</strong>. Taking just 5 minutes today helps maintain your muscle memory and vocal comfort.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={() => setCurrentPage('speech_practice')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-xs transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition-all"
               >
                 <Play className="w-4 h-4 fill-white" />
                 Start Today's Practice
@@ -173,7 +173,7 @@ export const DashboardPage: React.FC = () => {
 
               <button
                 onClick={() => setCurrentPage('daily_plan')}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors shadow-2xs"
               >
                 <Calendar className="w-4 h-4 text-slate-500" />
                 View My Plan
@@ -182,18 +182,18 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Quick Streak Card */}
-          <div className="flex items-center gap-4 p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/60 dark:border-slate-700 self-start lg:self-center">
-            <div className="w-12 h-12 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-white/95 border border-slate-200/80 shadow-xs self-start lg:self-center">
+            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center shrink-0">
               <Flame className="w-6 h-6 fill-amber-500 text-amber-600" />
             </div>
             <div>
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500">
                 Weekly Practice Streak
               </span>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">
+              <p className="font-display text-xl font-bold text-slate-900 tabular-nums">
                 {streakDays} {streakDays === 1 ? 'Day' : 'Days'} Consistent
               </p>
-              <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">
+              <p className="text-xs text-emerald-700 font-medium mt-0.5">
                 {streakDays > 0 ? 'On track for weekly goal' : 'Start your first practice today'}
               </p>
             </div>
@@ -205,26 +205,26 @@ export const DashboardPage: React.FC = () => {
       <section
         id="todays-practice"
         aria-label="Today's Practice"
-        className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6"
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-6"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 ">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-bold text-slate-900 ">
                 Today's Practice Plan
               </h2>
-              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/60 dark:bg-teal-950/60 dark:text-teal-300">
+              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/60 ">
                 {dailyTasks.filter((t) => t.completed).length} / {dailyTasks.length} Completed
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Live scheduled motor-speech drills. Check off completed exercises or start a live session directly.
             </p>
           </div>
 
           <button
             onClick={() => setCurrentPage('daily_plan')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors"
           >
             Open Full Daily Plan <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -236,16 +236,16 @@ export const DashboardPage: React.FC = () => {
               key={task.id}
               className={`flex flex-col justify-between p-4 rounded-xl border transition-all ${
                 task.completed
-                  ? 'border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20'
-                  : 'border-slate-200/80 bg-slate-50/50 hover:bg-white hover:border-teal-300 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-slate-800/90'
+                  ? 'border-emerald-200/80 bg-emerald-50/40'
+                  : 'border-slate-200/80 bg-slate-50/50 hover:bg-white hover:border-teal-300'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 ">
                     {task.timeOfDay}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                  <span className="inline-flex items-center gap-1 text-slate-500 font-mono text-[11px]">
                     <Clock className="w-3 h-3 text-slate-400" />
                     {task.durationMinutes}m
                   </span>
@@ -254,25 +254,25 @@ export const DashboardPage: React.FC = () => {
                 <h3
                   className={`font-bold text-xs transition-colors ${
                     task.completed
-                      ? 'text-stone-500 dark:text-stone-400 line-through'
-                      : 'text-slate-900 dark:text-slate-100'
+                      ? 'text-stone-500 line-through'
+                      : 'text-slate-900'
                   }`}
                 >
                   {task.title}
                 </h3>
 
-                <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                <p className="mt-1 text-[11px] text-slate-600 leading-relaxed line-clamp-2">
                   {task.description}
                 </p>
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
+              <div className="mt-3 pt-2.5 border-t border-slate-200/60 flex items-center justify-between">
                 <button
                   onClick={() => toggleDailyTask(task.id)}
                   className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-md transition-colors ${
                     task.completed
-                      ? 'text-emerald-700 bg-emerald-100/80 dark:bg-emerald-950 dark:text-emerald-300'
-                      : 'text-slate-600 hover:text-teal-700 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+                      ? 'text-emerald-700 bg-emerald-100/80'
+                      : 'text-slate-600 hover:text-teal-700 hover:bg-slate-100'
                   }`}
                 >
                   {task.completed ? (
@@ -286,7 +286,7 @@ export const DashboardPage: React.FC = () => {
 
                 <button
                   onClick={() => setCurrentPage(task.targetRoute || 'speech_practice')}
-                  className="p-1 rounded-md bg-teal-50 text-teal-700 hover:bg-teal-700 hover:text-white dark:bg-teal-950 dark:text-teal-300 dark:hover:bg-teal-700 transition-colors"
+                  className="p-1 rounded-md bg-teal-50 text-teal-700 hover:bg-teal-700 hover:text-white transition-colors"
                   title="Launch drill"
                 >
                   <Play className="w-3 h-3 fill-current" />
@@ -300,10 +300,10 @@ export const DashboardPage: React.FC = () => {
       {/* 3. Healthcare Services Quick Navigation */}
       <section id="healthcare-services" aria-label="Healthcare Services" className="space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-lg font-bold text-slate-900">
             Healthcare Services & Support
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500">
             Select a service to begin practicing, consult with a clinician, or review your milestones.
           </p>
         </div>
@@ -315,27 +315,27 @@ export const DashboardPage: React.FC = () => {
               <div
                 key={service.id}
                 onClick={() => setCurrentPage(service.id)}
-                className="cursor-pointer rounded-xl border border-slate-200 bg-white p-5 hover:border-teal-400 hover:shadow-xs dark:border-slate-800 dark:bg-slate-900 transition-all group flex flex-col justify-between"
+                className="cursor-pointer rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-teal-300 hover:shadow-[0_6px_20px_-6px_rgba(15,118,110,0.1)] transition-all group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-semibold text-slate-500">
                       {service.tag}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-bold text-sm text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
+                  <h3 className="font-display mt-4 font-bold text-sm text-slate-900 group-hover:text-teal-700 transition-colors">
                     {service.title}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-400 group-hover:translate-x-0.5 transition-transform">
+                <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-teal-700 group-hover:translate-x-0.5 transition-transform">
                   <span>Open Service</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </div>
@@ -351,41 +351,41 @@ export const DashboardPage: React.FC = () => {
         <section
           id="counsellor-entry"
           aria-label="AI Speech Counsellor"
-          className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between space-y-4"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-col justify-between space-y-4"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                <div className="p-2 rounded-lg bg-sky-50 text-sky-700 ">
                   <MessageSquareHeart className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-base text-slate-900 ">
                     Need Someone to Talk To?
                   </h3>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-slate-500 ">
                     Empathetic AI Speech Companion
                   </span>
                 </div>
               </div>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700 ">
                 Always Available
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Your AI speech counsellor is here to help you prepare for upcoming speaking situations, manage situational anxiety, and practice reframing tension before meetings or phone calls.
             </p>
 
             {/* Situation tags */}
             <div className="flex flex-wrap gap-2 pt-1">
-              <span className="text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700">
+              <span className="text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/60 ">
                 Upcoming Phone Call
               </span>
-              <span className="text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700">
+              <span className="text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/60 ">
                 Pre-Meeting Nervousness
               </span>
-              <span className="text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700">
+              <span className="text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/60 ">
                 Gentle Start Reframing
               </span>
             </div>
@@ -405,45 +405,45 @@ export const DashboardPage: React.FC = () => {
         <section
           id="assigned-therapist"
           aria-label="Speech Clinician"
-          className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs flex flex-col justify-between space-y-4"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-col justify-between space-y-4"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+              <h3 className="font-bold text-base text-slate-900 ">
                 Your Speech Clinician
               </h3>
-              <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 Telehealth Active
               </span>
             </div>
 
             {nextApt ? (
-              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+              <div className="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70 ">
                 <img
                   src={nextApt.doctorAvatar || "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=120&auto=format&fit=crop&q=80"}
                   alt={nextApt.doctorName}
-                  className="h-12 w-12 rounded-lg object-cover border border-slate-200 dark:border-slate-700"
+                  className="h-12 w-12 rounded-lg object-cover border border-slate-200 "
                 />
                 <div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+                  <h4 className="font-bold text-sm text-slate-900 ">
                     {nextApt.doctorName}
                   </h4>
-                  <p className="text-xs text-teal-700 dark:text-teal-400 font-medium">
+                  <p className="text-xs text-teal-700 font-medium">
                     Confirmed Telehealth Session
                   </p>
                   <p className="text-[11px] text-slate-500 mt-0.5">
-                    Appointment: <strong className="text-slate-700 dark:text-slate-300">{nextApt.date} at {nextApt.timeSlot}</strong>
+                    Appointment: <strong className="text-slate-700 ">{nextApt.date} at {nextApt.timeSlot}</strong>
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
                   <Stethoscope className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-xs text-slate-900 dark:text-white">
+                  <h4 className="font-bold text-xs text-slate-900 ">
                     No Consultations Scheduled
                   </h4>
                   <p className="text-[11px] text-slate-500 mt-0.5">
@@ -453,8 +453,8 @@ export const DashboardPage: React.FC = () => {
               </div>
             )}
 
-            <div className="p-3 rounded-lg bg-teal-50/50 border border-teal-100 dark:bg-teal-950/30 dark:border-teal-900/40 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              <strong className="text-teal-800 dark:text-teal-300 block mb-1">Clinician Note:</strong>
+            <div className="p-3 rounded-lg bg-teal-50/50 border border-teal-100 text-xs text-slate-600 leading-relaxed">
+              <strong className="text-teal-800 block mb-1">Clinician Note:</strong>
               {hasSessions
                 ? `"${user?.fullName ? `${user.fullName.split(' ')[0]}, your` : 'Your'} articulatory movements are coordinating nicely. Continue focusing on gentle phonatory onset drills during daily practice."`
                 : `"Welcome to StutterCare AI, ${user?.fullName ? user.fullName.split(' ')[0] : 'Friend'}! Complete your first guided speech drill or diaphragmatic breath anchor to start tracking your clinical progress."`
@@ -471,7 +471,7 @@ export const DashboardPage: React.FC = () => {
             </button>
             <button
               onClick={() => setCurrentPage('doctors')}
-              className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors"
             >
               Browse SLPs
             </button>
@@ -483,39 +483,39 @@ export const DashboardPage: React.FC = () => {
       <section
         id="speech-progress"
         aria-label="Speech Progress Overview"
-        className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6"
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-6"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 ">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-900 ">
               Speech Fluency & Consistency
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Clear, patient-friendly progress tracked during your guided speech sessions.
             </p>
           </div>
           <button
             onClick={() => setCurrentPage('progress')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors"
           >
             View Detailed Progress <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/50 dark:border-slate-700/80">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 ">
+            <span className="text-xs font-medium text-slate-500 ">
               Speech Fluency Score
             </span>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900 dark:text-white">
+              <span className="text-2xl font-bold text-slate-900 ">
                 {hasSessions ? `${avgFluency}%` : '85.0%'}
               </span>
-              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="text-xs font-semibold text-emerald-700 ">
                 {hasSessions ? `+${Math.min(5, (streakDays * 0.8)).toFixed(1)}% this week` : 'Initial Baseline'}
               </span>
             </div>
-            <div className="mt-3 w-full bg-slate-200 rounded-full h-1.5 dark:bg-slate-700">
+            <div className="mt-3 w-full bg-slate-200 rounded-full h-1.5 ">
               <div
                 className="bg-teal-700 h-1.5 rounded-full"
                 style={{ width: hasSessions ? `${avgFluency}%` : '0%' }}
@@ -523,19 +523,19 @@ export const DashboardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/50 dark:border-slate-700/80">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 ">
+            <span className="text-xs font-medium text-slate-500 ">
               Weekly Practice Goal
             </span>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900 dark:text-white">
+              <span className="text-2xl font-bold text-slate-900 ">
                 {streakDays} / 7 Days
               </span>
-              <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">
+              <span className="text-xs font-semibold text-teal-700 ">
                 {Math.min(100, Math.round((streakDays / 7) * 100))}% Completed
               </span>
             </div>
-            <div className="mt-3 w-full bg-slate-200 rounded-full h-1.5 dark:bg-slate-700">
+            <div className="mt-3 w-full bg-slate-200 rounded-full h-1.5 ">
               <div
                 className="bg-teal-700 h-1.5 rounded-full"
                 style={{ width: `${Math.min(100, Math.round((streakDays / 7) * 100))}%` }}
@@ -543,19 +543,19 @@ export const DashboardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 dark:bg-slate-800/50 dark:border-slate-700/80">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 ">
+            <span className="text-xs font-medium text-slate-500 ">
               Speaking Rate Control
             </span>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-slate-900 dark:text-white">
+              <span className="text-2xl font-bold text-slate-900 ">
                 {latestWpm} WPM
               </span>
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span className="text-xs font-semibold text-slate-600 ">
                 {hasSessions ? 'Optimal Target' : 'Camperdown Baseline'}
               </span>
             </div>
-            <div className="mt-3 w-full bg-slate-200 rounded-full h-1.5 dark:bg-slate-700">
+            <div className="mt-3 w-full bg-slate-200 rounded-full h-1.5 ">
               <div
                 className="bg-teal-700 h-1.5 rounded-full"
                 style={{ width: hasSessions ? '88%' : '0%' }}
@@ -569,41 +569,41 @@ export const DashboardPage: React.FC = () => {
       <section
         id="exercise-library-highlights"
         aria-label="Recommended Exercises"
-        className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-5"
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3 ">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-900 ">
               Recommended for You
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Targeted exercises based on your recent fluency sessions and clinician recommendations.
             </p>
           </div>
           <button
             onClick={() => setCurrentPage('exercises')}
-            className="text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-teal-800 transition-colors"
+            className="text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors"
           >
             Explore All Exercises
           </button>
         </div>
 
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-slate-100 ">
           {libraryHighlights.map((drill, idx) => (
             <div
               key={idx}
-              className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 px-2 rounded-lg transition-colors"
+              className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 px-2 rounded-lg transition-colors"
             >
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-sm text-slate-900 ">
                     {drill.title}
                   </h3>
-                  <span className="text-[11px] font-semibold px-2 py-0.2 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold px-2 py-0.2 rounded-full bg-slate-100 text-slate-600 ">
                     {drill.level}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 ">
                   {drill.purpose}
                 </p>
               </div>
@@ -614,7 +614,7 @@ export const DashboardPage: React.FC = () => {
                 </span>
                 <button
                   onClick={() => setCurrentPage('exercises')}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-teal-50 hover:border-teal-300 hover:text-teal-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-teal-950 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-teal-50 hover:border-teal-300 hover:text-teal-800 transition-colors"
                 >
                   Start Drill
                 </button>
@@ -628,46 +628,46 @@ export const DashboardPage: React.FC = () => {
       <section
         id="privacy-trust"
         aria-label="Clinical Trust & Privacy"
-        className="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-800/40 text-slate-700 dark:text-slate-300"
+        className="rounded-2xl border border-slate-200/80 bg-slate-50 p-6 text-slate-700 "
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-teal-100/70 text-teal-800 dark:bg-teal-950 dark:text-teal-300 shrink-0">
+            <div className="p-2 rounded-lg bg-teal-100/70 text-teal-800 shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white uppercase tracking-wider">
+              <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
                 Confidential & Secure
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                 Your speech audio is processed locally or in encrypted healthcare pipelines. We never sell or share patient voice recordings.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-teal-100/70 text-teal-800 dark:bg-teal-950 dark:text-teal-300 shrink-0">
+            <div className="p-2 rounded-lg bg-teal-100/70 text-teal-800 shrink-0">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white uppercase tracking-wider">
+              <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
                 Evidence-Based Science
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                 Exercises are grounded in established stuttering modification (Van Riper) and fluency shaping protocols (Camperdown Program).
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-teal-100/70 text-teal-800 dark:bg-teal-950 dark:text-teal-300 shrink-0">
+            <div className="p-2 rounded-lg bg-teal-100/70 text-teal-800 shrink-0">
               <HeartHandshake className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-xs text-slate-900 dark:text-white uppercase tracking-wider">
+              <h3 className="font-bold text-xs text-slate-900 uppercase tracking-wider">
                 SLP Supervised
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                 Designed to complement your real-world speech therapy, allowing you to share objective progress notes with your clinician.
               </p>
             </div>

@@ -17,7 +17,7 @@ interface ProstheticAidsPanelProps {
 }
 
 export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
-  className = '',
+  className ='',
   isCompact = false
 }) => {
   const [isActive, setIsActive] = useState<boolean>(false);
@@ -76,7 +76,7 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
 
       // FAF Frequency Filter simulation Node (Biquad Peak/Notch to shift perceived harmonic frequency)
       const biquad = ctx.createBiquadFilter();
-      biquad.type = 'peaking';
+      biquad.type ='peaking';
       biquad.frequency.setValueAtTime(fafEnabled ? 1000 + (fafPitchShiftCents * 2) : 1000, ctx.currentTime);
       biquad.Q.setValueAtTime(1.5, ctx.currentTime);
       biquad.gain.setValueAtTime(fafEnabled ? 8 : 0, ctx.currentTime);
@@ -160,27 +160,27 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
   };
 
   return (
-    <div className={`rounded-2xl border border-teal-200 dark:border-teal-900/60 bg-gradient-to-br from-teal-50/50 via-white to-slate-50 dark:from-teal-950/20 dark:via-slate-900 dark:to-slate-950 p-5 shadow-xs transition-all ${className}`}>
+    <div className={`rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50/50 via-white to-slate-50 p-5 shadow-xs transition-all ${className}`}>
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-teal-100 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-teal-100 ">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-teal-600 text-white shadow-xs">
             <Radio className={`w-4 h-4 ${isActive ? 'animate-pulse' : ''}`} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-slate-900 ">
                 Prosthetic Speech Aids (DAF & FAF)
               </h3>
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider ${
                 isActive
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-300'
-                  : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700'
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                  : 'bg-slate-100 text-slate-600 border-slate-200'
               }`}>
                 {isActive ? '● Live Monitoring Active' : 'Standby'}
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 ">
               Delayed & Frequency-Altered Auditory Feedback for real-time fluency induction.
             </p>
           </div>
@@ -202,7 +202,7 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
 
       {/* Headphone Safety Notice */}
       {!headphoneWarningAcknowledged && (
-        <div className="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-start justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
+        <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start justify-between gap-3 text-xs text-amber-900 ">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>
@@ -211,7 +211,7 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
           </div>
           <button
             onClick={() => setHeadphoneWarningAcknowledged(true)}
-            className="text-[11px] font-bold text-amber-700 dark:text-amber-400 hover:underline shrink-0"
+            className="text-[11px] font-bold text-amber-700 hover:underline shrink-0"
           >
             Got it
           </button>
@@ -219,7 +219,7 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
       )}
 
       {errorMsg && (
-        <div className="mt-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200">
+        <div className="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 ">
           {errorMsg}
         </div>
       )}
@@ -227,9 +227,9 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
       {/* Controls Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
         {/* DAF Section */}
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-3">
+        <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-bold text-slate-900 cursor-pointer">
               <input
                 type="checkbox"
                 checked={dafEnabled}
@@ -238,12 +238,12 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
               />
               <span>Delayed Auditory Feedback (DAF)</span>
             </label>
-            <span className="text-xs font-mono font-bold text-teal-700 dark:text-teal-400">
+            <span className="text-xs font-mono font-bold text-teal-700 ">
               {dafDelayMs} ms
             </span>
           </div>
 
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-slate-500 ">
             Delays playback of your voice by milliseconds to trigger the neurological choral speech effect.
           </p>
 
@@ -267,9 +267,9 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
         </div>
 
         {/* FAF Section */}
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-3">
+        <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-bold text-slate-900 cursor-pointer">
               <input
                 type="checkbox"
                 checked={fafEnabled}
@@ -278,12 +278,12 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
               />
               <span>Frequency-Altered Feedback (FAF)</span>
             </label>
-            <span className="text-xs font-mono font-bold text-teal-700 dark:text-teal-400">
+            <span className="text-xs font-mono font-bold text-teal-700 ">
               {fafPitchShiftCents > 0 ? `+${fafPitchShiftCents}` : fafPitchShiftCents} cents
             </span>
           </div>
 
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-slate-500 ">
             Shifts voice pitch up or down so your brain perceives you are speaking synchronously with another person.
           </p>
 
@@ -308,17 +308,17 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
       </div>
 
       {/* Ear Monitor Volume & Clinical Presets */}
-      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Presets */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">
             Presets:
           </span>
           {presets.map((p, idx) => (
             <button
               key={idx}
               onClick={() => applyPreset(p)}
-              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              className="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors"
               title={p.desc}
             >
               {p.label}
@@ -329,7 +329,7 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
         {/* Volume Slider */}
         <div className="flex items-center gap-2 min-w-[180px]">
           <Volume2 className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-[11px] font-medium text-slate-500 ">
             Ear Volume:
           </span>
           <input
@@ -341,7 +341,7 @@ export const ProstheticAidsPanel: React.FC<ProstheticAidsPanelProps> = ({
             onChange={(e) => setMonitorVolume(Number(e.target.value))}
             className="w-24 accent-teal-600"
           />
-          <span className="text-[11px] font-mono text-slate-600 dark:text-slate-300 w-8">
+          <span className="text-[11px] font-mono text-slate-600 w-8">
             {Math.round(monitorVolume * 100)}%
           </span>
         </div>

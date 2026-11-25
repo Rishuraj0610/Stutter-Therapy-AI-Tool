@@ -42,11 +42,19 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
     if (!ctx) return;
 
     if (!isActive || !analyser) {
-      // Clear canvas with pleasant neutral grid
-      ctx.fillStyle = '#0f172a';
+      // Clear canvas with crisp light clinical background
+      ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#334155';
-      ctx.font = '11px sans-serif';
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let y = 32; y < canvas.height; y += 32) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('Live Spectrogram & Vocal Formant Tracker (Activate mic to stream)', canvas.width / 2, canvas.height / 2);
       return;
@@ -154,14 +162,14 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
         setFormants({ f1: f1Hz, f2: f2Hz, vowel: vowelName });
       }
 
-      // 3. Render Spectrogram Canvas
+      // 3. Render Spectrogram Canvas (Light Clinical Paper Instrument)
       const width = canvas.width;
       const height = canvas.height;
-      ctx.fillStyle = '#090d16';
+      ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, width, height);
 
       // Draw frequency grid lines
-      ctx.strokeStyle = '#1e293b';
+      ctx.strokeStyle = '#e2e8f0';
       ctx.lineWidth = 1;
       const freqMarkers = [500, 1000, 2000, 3000];
       const maxDisplayFreq = 3500;
@@ -173,9 +181,9 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
         ctx.lineTo(width, y);
         ctx.stroke();
 
-        ctx.fillStyle = '#475569';
+        ctx.fillStyle = '#64748b';
         ctx.font = '9px monospace';
-        ctx.fillText(`${freq}Hz`, width - 36, y - 2);
+        ctx.fillText(`${freq}Hz`, width - 38, y - 2);
       });
 
       // Draw waterfall spectrogram columns
@@ -188,34 +196,39 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
 
         for (let b = 0; b < displayBins; b += 2) {
           const val = slice[b];
-          if (val < 15) continue; // Noise gate
+          if (val < 18) continue; // Noise gate
 
           const y = height - (b / displayBins) * height;
           const binHeight = (height / displayBins) * 2 + 1;
 
-          // Color scale: low = dark purple, mid = teal, high = bright yellow
+          // Light-canvas spectral color scale: soft ice-teal -> deep clinical teal -> warm amber -> rose
           const norm = val / 255;
           let r = 0;
           let g = 0;
           let bCol = 0;
+          let alpha = 0.85;
 
           if (norm < 0.4) {
-            r = Math.floor(norm * 2.5 * 13);
-            g = Math.floor(norm * 2.5 * 148);
-            bCol = Math.floor(norm * 2.5 * 136);
+            const t = norm / 0.4;
+            r = Math.floor(204 - t * (204 - 20));
+            g = Math.floor(251 - t * (251 - 184));
+            bCol = Math.floor(241 - t * (241 - 166));
+            alpha = 0.45 + t * 0.45;
           } else if (norm < 0.75) {
             const t = (norm - 0.4) / 0.35;
-            r = Math.floor(13 + t * (234 - 13));
-            g = Math.floor(148 + t * (179 - 148));
-            bCol = Math.floor(136 - t * 100);
+            r = Math.floor(15 + t * (217 - 15));
+            g = Math.floor(118 + t * (119 - 118));
+            bCol = Math.floor(110 - t * (110 - 6));
+            alpha = 0.9;
           } else {
             const t = (norm - 0.75) / 0.25;
-            r = 255;
-            g = Math.floor(200 + t * 55);
-            bCol = Math.floor(100 + t * 155);
+            r = Math.floor(217 + t * (225 - 217));
+            g = Math.floor(119 - t * (119 - 29));
+            bCol = Math.floor(6 + t * (72 - 6));
+            alpha = 0.95;
           }
 
-          ctx.fillStyle = `rgb(${r}, ${g}, ${bCol})`;
+          ctx.fillStyle = `rgba(${r}, ${g}, ${bCol}, ${alpha})`;
           ctx.fillRect(x, y - binHeight, colWidth + 0.5, binHeight);
         }
       }
@@ -226,14 +239,14 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
         const f1Y = height - (formants.f1 / maxDisplayFreq) * height;
         const f2Y = height - (formants.f2 / maxDisplayFreq) * height;
 
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = '#0284c7';
         ctx.beginPath();
-        ctx.arc(lastX, f1Y, 3, 0, Math.PI * 2);
+        ctx.arc(lastX, f1Y, 3.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#f43f5e';
+        ctx.fillStyle = '#e11d48';
         ctx.beginPath();
-        ctx.arc(lastX, f2Y, 3, 0, Math.PI * 2);
+        ctx.arc(lastX, f2Y, 3.5, 0, Math.PI * 2);
         ctx.fill();
       }
     };
@@ -248,12 +261,12 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
   }, [isActive, analyser, sampleRate]);
 
   return (
-    <div className={`rounded-2xl border border-slate-800 bg-slate-950 p-4 text-white shadow-md ${className}`}>
+    <div className={`rounded-2xl border border-slate-200/90 bg-white p-4 text-slate-900 shadow-xs ${className}`}>
       {/* Visualizer Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-teal-400 animate-pulse" />
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+          <Activity className="w-4 h-4 text-teal-600 animate-pulse" />
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800">
             Real-Time Acoustic Spectrogram & Vowel Formants
           </h4>
         </div>
@@ -261,15 +274,15 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
         {/* Glottal Attack Quality Pill */}
         <div className="flex items-center gap-1.5 self-start sm:self-auto">
           {glottalOnsetQuality.status === 'hard_attack' ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-rose-500 text-rose-300 text-[11px] font-bold animate-pulse">
-              <ShieldAlert className="w-3 h-3 text-rose-400" /> Hard Vocal Attack!
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold animate-pulse">
+              <ShieldAlert className="w-3 h-3 text-rose-600" /> Hard Vocal Attack!
             </span>
           ) : glottalOnsetQuality.status === 'optimal' ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-950/80 border border-teal-500 text-teal-300 text-[11px] font-bold">
-              <Sparkles className="w-3 h-3 text-teal-400" /> Gentle Phonation Onset
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold">
+              <Sparkles className="w-3 h-3 text-teal-600" /> Gentle Phonation Onset
             </span>
           ) : (
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-medium">
+            <span className="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-slate-500 text-[10px] font-semibold">
               Awaiting Voice
             </span>
           )}
@@ -277,7 +290,7 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
       </div>
 
       {/* Canvas */}
-      <div className="mt-3 relative rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950">
+      <div className="mt-3 relative rounded-xl overflow-hidden border border-slate-200/80 bg-slate-50">
         <canvas
           ref={canvasRef}
           width={600}
@@ -286,30 +299,30 @@ export const LiveSpectrogramVisualizer: React.FC<LiveSpectrogramVisualizerProps>
         />
 
         {/* Overlay Legend */}
-        <div className="absolute left-2.5 bottom-2 flex items-center gap-3 text-[10px] bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-800">
+        <div className="absolute left-2.5 bottom-2 flex items-center gap-3 text-[10px] bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-200/90 shadow-2xs">
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
-            <span className="text-slate-300 font-mono">F1 Formant ({formants.f1} Hz)</span>
+            <span className="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+            <span className="text-slate-700 font-mono tabular-nums">F1 Formant ({formants.f1} Hz)</span>
           </div>
           <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#f43f5e]"></span>
-            <span className="text-slate-300 font-mono">F2 Formant ({formants.f2} Hz)</span>
+            <span className="w-2 h-2 rounded-full bg-[#e11d48]"></span>
+            <span className="text-slate-700 font-mono tabular-nums">F2 Formant ({formants.f2} Hz)</span>
           </div>
-          <span className="text-teal-400 font-bold">{formants.vowel}</span>
+          <span className="text-teal-700 font-bold">{formants.vowel}</span>
         </div>
       </div>
 
       {/* Real-time Clinical Biofeedback Advice */}
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-300">
-        <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
-          <span className="text-slate-400">Glottal Attack Status:</span>
-          <span className={`font-bold ${glottalOnsetQuality.status === 'hard_attack' ? 'text-rose-400' : 'text-emerald-400'}`}>
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-700">
+        <div className="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 flex items-center justify-between gap-2">
+          <span className="text-slate-500 font-medium">Glottal Attack Status:</span>
+          <span className={`font-bold text-right ${glottalOnsetQuality.status === 'hard_attack' ? 'text-rose-600' : 'text-emerald-700'}`}>
             {glottalOnsetQuality.label}
           </span>
         </div>
-        <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
-          <span className="text-slate-400">Tongue Vowel Space:</span>
-          <span className="font-mono text-cyan-300 font-bold">
+        <div className="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/80 flex items-center justify-between gap-2">
+          <span className="text-slate-500 font-medium">Tongue Vowel Space:</span>
+          <span className="font-mono text-teal-800 font-bold tabular-nums">
             F1: {formants.f1} Hz | F2: {formants.f2} Hz
           </span>
         </div>

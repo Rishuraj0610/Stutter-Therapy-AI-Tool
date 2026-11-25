@@ -12,7 +12,6 @@ import {
   User,
   ShieldCheck,
   LogOut,
-  HeartPulse,
   Flame,
   Gamepad2,
   FileAudio,
@@ -65,7 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 transition-all duration-300 ease-in-out lg:static shrink-0 ${
+      className={`fixed inset-y-0 left-0 z-40 border-r border-slate-200/80 bg-white transition-all duration-300 ease-in-out lg:static shrink-0 ${
         isOpen
           ? 'w-64 translate-x-0 opacity-100 shadow-lg lg:shadow-none'
           : '-translate-x-full lg:translate-x-0 lg:w-0 lg:p-0 lg:overflow-hidden lg:border-none opacity-0 pointer-events-none'
@@ -79,18 +78,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
               onClick={() => handleNav('dashboard')}
               className="flex items-center gap-2.5 cursor-pointer group flex-1 min-w-0"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg overflow-hidden shadow-xs border border-teal-500/20 group-hover:scale-105 transition-transform bg-white dark:bg-slate-800 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg overflow-hidden shadow-xs border border-teal-500/20 group-hover:scale-105 transition-transform bg-white shrink-0">
                 <img
-                  src="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
+                  src="/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png"
                   alt="StutterCare AI"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="truncate">
-                <span className="font-display font-bold text-base text-slate-900 dark:text-white leading-none block">
+                <span className="font-display font-bold text-base text-slate-900 leading-none block">
                   StutterCare AI
                 </span>
-                <span className="text-[11px] text-teal-700 dark:text-teal-400 font-medium truncate block">
+                <span className="text-[11px] text-teal-700 font-medium truncate block">
                   Speech Therapy Portal
                 </span>
               </div>
@@ -99,7 +98,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
             {/* Collapse/Hide Sidebar Button */}
             <button
               onClick={onToggle || onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-500 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
               title="Hide sidebar menu"
               aria-label="Hide sidebar menu"
             >
@@ -116,20 +115,20 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
                 <button
                   key={item.id}
                   onClick={() => handleNav(item.id)}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-medium transition-colors ${
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-teal-50 text-teal-800 font-semibold border-l-2 border-teal-700 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-500'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-slate-100'
+                      ? 'bg-teal-50/90 text-teal-800 font-semibold ring-1 ring-teal-200/70 shadow-2xs'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      isActive ? 'text-teal-700 dark:text-teal-400' : 'text-slate-400'
+                      isActive ? 'text-teal-700' : 'text-slate-400'
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
                   {item.id === 'daily_plan' && (
-                    <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-950/80 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-300">
+                    <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-800 tabular-nums">
                       <Flame className="w-2.5 h-2.5 fill-amber-500 text-amber-600" />
                       {streakDays}d
                     </span>
@@ -141,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
             {/* Quick Hide Button at bottom of navigation */}
             <button
               onClick={onToggle || onClose}
-              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/80 transition-colors mt-2 border border-slate-200/60 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-800/20"
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors mt-2 border border-slate-200/60 bg-slate-50/50 "
               title="Hide sidebar menu"
             >
               <span className="flex items-center gap-2">
@@ -154,9 +153,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
         </div>
 
         {/* Bottom Actions & User Profile */}
-        <div className="space-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="space-y-2 pt-4 border-t border-slate-100 ">
           {/* User Account Tile */}
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100 ">
             <div
               onClick={() => handleNav('profile')}
               className="flex items-center gap-2.5 overflow-hidden cursor-pointer flex-1"
@@ -164,13 +163,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
               <img
                 src={user?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.fullName}`}
                 alt={user?.fullName}
-                className="h-7 w-7 rounded-full bg-slate-200 object-cover shrink-0 border border-slate-200 dark:border-slate-700"
+                className="h-7 w-7 rounded-full bg-slate-200 object-cover shrink-0 border border-slate-200 "
               />
               <div className="truncate text-left">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate leading-tight">
+                <p className="text-xs font-bold text-slate-800 truncate leading-tight">
                   {user?.fullName || (user?.email ? user.email.split('@')[0] : 'My Account')}
                 </p>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                <p className="text-[10px] text-slate-500 truncate">
                   {user?.role === 'therapist' ? 'Clinician' : 'Active Patient'}
                 </p>
               </div>
@@ -178,7 +177,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, onTog
 
             <button
               onClick={logout}
-              className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors"
+              className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />

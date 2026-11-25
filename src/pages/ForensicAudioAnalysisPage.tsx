@@ -19,9 +19,9 @@ import {
 
 interface ForensicEvent {
   timestampMs: number;
-  type: 'block' | 'prolongation' | 'repetition' | 'tension_spike';
+  type: 'block' |'prolongation' |'repetition' |'tension_spike';
   durationMs: number;
-  severity: 'mild' | 'moderate' | 'severe';
+  severity: 'mild' |'moderate' |'severe';
   phonemeTarget: string;
   description: string;
 }
@@ -79,7 +79,7 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
       // Send acoustic profile extracted from the audio to Gemini AI forensic evaluator
       const response = await fetch('/api/ml/forensic-audio-analysis', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {'Content-Type': 'application/json' },
         body: JSON.stringify({
           fileName,
           durationSec: duration,
@@ -176,7 +176,7 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
       // Submit extracted acoustic vector to backend Generative AI & ML analysis
       const response = await fetch('/api/ml/forensic-audio-analysis', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {'Content-Type': 'application/json' },
         body: JSON.stringify({
           fileName: file.name,
           durationSec: Math.round(duration * 10) / 10,
@@ -212,22 +212,22 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 ">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" /> Generative AI & Machine Learning Forensic Lab
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 ">
             Forensic Audio & Acoustic Disfluency Analyzer
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Upload any speech recording (.wav, .mp3, .m4a) to run deep acoustic segmentation, Camperdown severity rating, and disfluency event timeline mapping.
           </p>
         </div>
 
         <button
           onClick={handleSampleLoad}
-          className="px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 text-xs font-bold hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2 self-start sm:self-auto shrink-0 shadow-xs"
+          className="px-4 py-2.5 rounded-xl border border-indigo-200 bg-white text-indigo-600 text-xs font-bold hover:bg-indigo-50 transition-colors flex items-center gap-2 self-start sm:self-auto shrink-0 shadow-xs"
         >
           <Zap className="w-4 h-4 text-amber-500" />
           <span>Load Clinical Sample</span>
@@ -235,7 +235,7 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
       </div>
 
       {/* Upload Zone */}
-      <div className="rounded-3xl border-2 border-dashed border-indigo-200 dark:border-slate-800 bg-indigo-50/40 dark:bg-slate-900/40 p-8 text-center transition-all hover:border-indigo-400">
+      <div className="rounded-3xl border-2 border-dashed border-indigo-200 bg-indigo-50/40 p-8 text-center transition-all hover:border-indigo-400">
         <input
           type="file"
           id="audio-file-input"
@@ -250,10 +250,10 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold text-slate-900 ">
               {file ? file.name : 'Select or Drop Audio File to Analyze'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
               Supports .wav, .mp3, .m4a, and .webm speech samples. Decodes client-side and processes via Gemini Acoustic Evaluator.
             </p>
           </div>
@@ -261,7 +261,7 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <label
               htmlFor="audio-file-input"
-              className="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:border-indigo-500 cursor-pointer shadow-xs transition-colors"
+              className="px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs hover:border-indigo-500 cursor-pointer shadow-xs transition-colors"
             >
               Browse Audio File
             </label>
@@ -290,7 +290,7 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
       </div>
 
       {analysisError && (
-        <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200 flex items-center gap-2">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{analysisError}</span>
         </div>
@@ -301,85 +301,85 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
         <div className="space-y-6">
           {/* Key Metric Gauges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Camperdown Scale</span>
-              <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">
+              <p className="text-2xl font-black text-indigo-600 mt-0.5">
                 {report.camperdownSeverityScore} <span className="text-xs text-slate-400 font-normal">/ 9</span>
               </p>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
+              <span className="text-[11px] text-slate-500 mt-1 block">
                 {report.camperdownSeverityScore <= 3 ? 'Mild Disfluency' : report.camperdownSeverityScore <= 6 ? 'Moderate Disfluency' : 'Significant Severity'}
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Disfluency Rate</span>
-              <p className="text-2xl font-black text-rose-600 dark:text-rose-400 mt-0.5">
+              <p className="text-2xl font-black text-rose-600 mt-0.5">
                 {report.disfluencyPercentage}%
               </p>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
+              <span className="text-[11px] text-slate-500 mt-1 block">
                 Target: &lt; 3.0%
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Estimated Pacing</span>
-              <p className="text-2xl font-black text-teal-600 dark:text-teal-400 mt-0.5">
+              <p className="text-2xl font-black text-teal-600 mt-0.5">
                 {report.estimatedWpm} <span className="text-xs text-slate-400 font-normal">WPM</span>
               </p>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
+              <span className="text-[11px] text-slate-500 mt-1 block">
                 Ideal Range: 110 - 140
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Vocal Tension</span>
-              <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-0.5">
+              <p className="text-2xl font-black text-amber-600 mt-0.5">
                 {report.vocalTensionIndex} <span className="text-xs text-slate-400 font-normal">/ 5.0</span>
               </p>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block">
+              <span className="text-[11px] text-slate-500 mt-1 block">
                 Subglottic Pressure
               </span>
             </div>
           </div>
 
           {/* Clinical Speech Impression */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-indigo-600" />
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-slate-900 ">
                 Clinical Forensic Summary & Diagnostic Impression
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {report.summary}
             </p>
           </div>
 
           {/* Disfluency Event Timeline Scrubber */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-slate-900 ">
                   Acoustic Event Timeline & Phonemic Markers
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 ">
                   Click any detected event marker to inspect the exact acoustic moment and phoneme.
                 </p>
               </div>
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono text-slate-500 ">
                 Total Duration: {durationSec}s
               </span>
             </div>
 
             {/* Simulated Waveform & Marker Bar */}
-            <div className="relative h-20 rounded-xl bg-slate-950 p-2 overflow-hidden flex items-center justify-between gap-0.5">
+            <div className="relative h-20 rounded-xl bg-slate-50 border border-slate-200/90 p-2.5 overflow-hidden flex items-center justify-between gap-0.5">
               {/* Audio waveform bars */}
               {Array.from({ length: 60 }).map((_, idx) => {
                 const heightPct = 15 + Math.sin(idx * 0.4) * 35 + ((idx % 7) * 8);
                 return (
                   <div
                     key={idx}
-                    className="flex-1 bg-slate-800 rounded-full"
+                    className="flex-1 bg-teal-600/25 rounded-full"
                     style={{ height: `${heightPct}%` }}
                   />
                 );
@@ -416,27 +416,27 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
                 <div
                   key={idx}
                   onClick={() => seekToEvent(ev.timestampMs)}
-                  className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 hover:border-indigo-400 cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                  className="p-3 rounded-xl border border-slate-100 bg-slate-50 hover:border-indigo-400 cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
                       ev.type === 'block'
-                        ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                        ? 'bg-rose-100 text-rose-800'
                         : ev.type === 'prolongation'
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                        : 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-teal-100 text-teal-800'
                     }`}>
                       {ev.type}
                     </span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                    <span className="font-bold text-slate-800 ">
                       Target: {ev.phonemeTarget}
                     </span>
-                    <span className="text-slate-500 dark:text-slate-400">
+                    <span className="text-slate-500 ">
                       ({ev.durationMs}ms duration)
                     </span>
                   </div>
 
-                  <span className="text-slate-600 dark:text-slate-400">
+                  <span className="text-slate-600 ">
                     {ev.description}
                   </span>
                 </div>
@@ -446,11 +446,11 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
 
           {/* Clinical Interventions & Recommendations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5">
+            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Primary Trigger Phonemes & Secondary Behaviors
               </h3>
-              <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+              <ul className="space-y-1.5 text-xs text-slate-700 ">
                 {report.primaryTriggerPhonemes.map((ph, idx) => (
                   <li key={idx} className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
@@ -458,7 +458,7 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
                   </li>
                 ))}
                 {report.secondaryBehaviorsDetected.map((sb, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
+                  <li key={idx} className="flex items-center gap-2 text-amber-700 ">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                     <span>{sb}</span>
                   </li>
@@ -466,11 +466,11 @@ export const ForensicAudioAnalysisPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5">
+            <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Evidence-Based Clinical Interventions
               </h3>
-              <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+              <ul className="space-y-1.5 text-xs text-slate-700 ">
                 {report.clinicalInterventions.map((int, idx) => (
                   <li key={idx} className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />

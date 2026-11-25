@@ -199,28 +199,28 @@ export const AdminTherapistPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 mb-2">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 mb-2">
             <Stethoscope className="h-3.5 w-3.5" />
             Speech-Language Pathologist Supervision • Caseload Portal
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 ">
             Clinician Supervision Dashboard
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-xs sm:text-sm text-slate-600 ">
             Monitor client practice adherence, review acoustic speech metrics, assign targeted homework, generate AI SOAP notes, and launch telehealth consultations.
           </p>
         </div>
 
-        <div className="rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-semibold text-teal-900 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-200 flex items-center gap-2 self-start sm:self-auto">
+        <div className="rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-semibold text-teal-900 flex items-center gap-2 self-start sm:self-auto">
           <ShieldCheck className="h-4 w-4 text-teal-600" />
           <span>Logged in as Licensed Clinician ({user?.fullName || 'Dr. Marcus Vance, CCC-SLP'})</span>
         </div>
       </div>
 
       {/* Caseload Alerts Banner */}
-      <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-5 dark:border-amber-900/60 dark:bg-amber-950/30 space-y-3 text-xs">
+      <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-5 space-y-3 text-xs">
         <div className="flex items-center justify-between">
-          <span className="font-bold text-amber-900 dark:text-amber-200 flex items-center gap-2">
+          <span className="font-bold text-amber-900 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
             Caseload Priority Alerts (2 Clients Require Clinical Follow-up)
           </span>
@@ -228,10 +228,10 @@ export const AdminTherapistPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 flex items-start justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-white border border-amber-200 flex items-start justify-between gap-2">
             <div>
-              <strong className="text-slate-900 dark:text-white">Sarah Jenkins:</strong>
-              <p className="text-amber-800 dark:text-amber-300 text-[11px] mt-0.5">
+              <strong className="text-slate-900 ">Sarah Jenkins:</strong>
+              <p className="text-amber-800 text-[11px] mt-0.5">
                 Practice adherence dropped to 44% (missed last 3 morning warmups).
               </p>
             </div>
@@ -243,10 +243,10 @@ export const AdminTherapistPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 flex items-start justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-white border border-amber-200 flex items-start justify-between gap-2">
             <div>
-              <strong className="text-slate-900 dark:text-white">Emily Chen:</strong>
-              <p className="text-amber-800 dark:text-amber-300 text-[11px] mt-0.5">
+              <strong className="text-slate-900 ">Emily Chen:</strong>
+              <p className="text-amber-800 text-[11px] mt-0.5">
                 Acoustic disfluency spike detected on voiceless plosives (/t/, /k/).
               </p>
             </div>
@@ -262,29 +262,29 @@ export const AdminTherapistPage: React.FC = () => {
 
       {/* Aggregate Caseload Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs ">
           <span className="text-xs font-semibold text-slate-500">Enrolled Patients</span>
-          <p className="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          <p className="font-display text-3xl font-extrabold text-slate-900 mt-1">
             {stats?.totalUsers || 24}
           </p>
-          <span className="text-[11px] text-teal-600 dark:text-teal-400 font-medium">
+          <span className="text-[11px] text-teal-600 font-medium">
             Active under supervision
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs ">
           <span className="text-xs font-semibold text-slate-500">Total Practice Sessions</span>
-          <p className="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          <p className="font-display text-3xl font-extrabold text-slate-900 mt-1">
             {stats?.totalSessionsLogged || 142}
           </p>
-          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+          <span className="text-[11px] text-emerald-600 font-medium">
             +18 logged this week
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs ">
           <span className="text-xs font-semibold text-slate-500">Caseload Avg Fluency</span>
-          <p className="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          <p className="font-display text-3xl font-extrabold text-slate-900 mt-1">
             {stats?.averageFluencyScore || 82}%
           </p>
           <span className="text-[11px] text-slate-400 font-medium">
@@ -292,25 +292,25 @@ export const AdminTherapistPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs ">
           <span className="text-xs font-semibold text-slate-500">Plan Adherence</span>
-          <p className="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+          <p className="font-display text-3xl font-extrabold text-slate-900 mt-1">
             {stats?.activeTherapyPlans || 88}%
           </p>
-          <span className="text-[11px] text-sky-600 dark:text-sky-400 font-medium">
+          <span className="text-[11px] text-sky-600 font-medium">
             Completing 5+ days/week
           </span>
         </div>
       </div>
 
       {/* Client Caseload Roster */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs ">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-600 ">
               Active Patient Caseload
             </span>
-            <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="font-display text-xl font-bold text-slate-900 ">
               Patient Progress & Clinical Workflow Console
             </h3>
           </div>
@@ -322,14 +322,14 @@ export const AdminTherapistPage: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by client name..."
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 "
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-400 dark:border-slate-800 dark:bg-slate-800/60">
+          <table className="w-full text-left text-xs text-slate-600 ">
+            <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wider text-slate-400 ">
               <tr>
                 <th className="py-3 px-4">Patient Name</th>
                 <th className="py-3 px-4">Age</th>
@@ -339,10 +339,10 @@ export const AdminTherapistPage: React.FC = () => {
                 <th className="py-3 px-4 text-right">Clinical Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 ">
               {filteredUsers.map((client) => (
-                <tr key={client.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
+                <tr key={client.id} className="hover:bg-slate-50/70 transition-colors">
+                  <td className="py-3.5 px-4 font-bold text-slate-900 ">
                     <div>
                       <span>{client.fullName}</span>
                       <span className="block text-[11px] font-normal text-slate-400">{client.email}</span>
@@ -350,11 +350,11 @@ export const AdminTherapistPage: React.FC = () => {
                   </td>
                   <td className="py-3.5 px-4">{client.age}</td>
                   <td className="py-3.5 px-4 font-semibold">{client.sessionsCompleted ?? client.totalSessions ?? 0}</td>
-                  <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-white">
+                  <td className="py-3.5 px-4 font-semibold text-slate-900 ">
                     {client.recentPace ?? 108} WPM
                   </td>
                   <td className="py-3.5 px-4">
-                    <span className="inline-flex items-center rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+                    <span className="inline-flex items-center rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-teal-700 ">
                       {client.avgScore ?? client.averageFluency ?? 75}%
                     </span>
                   </td>
@@ -362,7 +362,7 @@ export const AdminTherapistPage: React.FC = () => {
                     {/* Assign Homework */}
                     <button
                       onClick={() => setSelectedUserForHomework(client)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 "
                       title="Assign Targeted Homework Drills"
                     >
                       <BookOpen className="h-3.5 w-3.5 text-indigo-600" />
@@ -372,7 +372,7 @@ export const AdminTherapistPage: React.FC = () => {
                     {/* AI SOAP Note */}
                     <button
                       onClick={() => handleOpenSoapModal(client)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/60 px-2.5 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100 dark:border-teal-900 dark:bg-teal-950 dark:text-teal-300"
+                      className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/60 px-2.5 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100 "
                       title="Generate and Edit AI SOAP Note"
                     >
                       <Sparkles className="h-3.5 w-3.5 text-teal-600" />
@@ -385,7 +385,7 @@ export const AdminTherapistPage: React.FC = () => {
                         setSelectedUserForSuperbill(client);
                         setShowSuperbillModal(true);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 "
                       title="Generate Insurance Claim Superbill"
                     >
                       <FileText className="h-3.5 w-3.5 text-amber-600" />
@@ -411,38 +411,38 @@ export const AdminTherapistPage: React.FC = () => {
 
       {/* MODAL 1: ASSIGN HOMEWORK */}
       {selectedUserForHomework && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 relative space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl relative space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-indigo-600" />
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="font-display text-base font-bold text-slate-900 ">
                   Assign Daily Homework to {selectedUserForHomework.fullName}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedUserForHomework(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="text-slate-400 hover:text-slate-600 "
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {homeworkSavedStatus ? (
-              <div className="rounded-xl bg-teal-50 p-4 text-center text-xs font-semibold text-teal-800 dark:bg-teal-950/50 dark:text-teal-200">
+              <div className="rounded-xl bg-teal-50 p-4 text-center text-xs font-semibold text-teal-800 ">
                 <CheckCircle2 className="mx-auto h-6 w-6 text-teal-600 mb-1" />
                 {homeworkSavedStatus}
               </div>
             ) : (
               <div className="space-y-4 text-xs">
                 <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="font-bold text-slate-700 block mb-1">
                     Select Target Motor Drill:
                   </label>
                   <select
                     value={homeworkDrill}
                     onChange={(e) => setHomeworkDrill(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-slate-900 "
                   >
                     <option value="Gentle Onset Vowel Glides">Gentle Onset Vowel Glides (/a/ → /i/ → /u/)</option>
                     <option value="DAF Speech Pacing (75ms Delay)">DAF Prosthetic Aid Speech Pacing (75ms Delay)</option>
@@ -454,13 +454,13 @@ export const AdminTherapistPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="font-bold text-slate-700 block mb-1">
                     Prescribed Practice Frequency:
                   </label>
                   <select
                     value={homeworkFrequency}
                     onChange={(e) => setHomeworkFrequency(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-slate-900 "
                   >
                     <option value="2x Daily (Morning & Evening)">2x Daily (Morning & Evening)</option>
                     <option value="1x Daily (5 min Warmup)">1x Daily (5 min Morning Warmup)</option>
@@ -470,14 +470,14 @@ export const AdminTherapistPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                  <label className="font-bold text-slate-700 block mb-1">
                     Clinical Instructions for Patient:
                   </label>
                   <textarea
                     rows={3}
                     value={homeworkNotes}
                     onChange={(e) => setHomeworkNotes(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-800 text-slate-900 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-slate-900 "
                   />
                 </div>
 
@@ -503,13 +503,13 @@ export const AdminTherapistPage: React.FC = () => {
 
       {/* MODAL 2: AI-DRAFTED SOAP NOTE EDITOR */}
       {selectedUserForSoap && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900 relative space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl relative space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-teal-600" />
                 <div>
-                  <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-display text-base font-bold text-slate-900 ">
                     AI-Drafted SOAP Note: {selectedUserForSoap.fullName}
                   </h3>
                   <span className="text-[10px] text-slate-400">
@@ -519,14 +519,14 @@ export const AdminTherapistPage: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedUserForSoap(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="text-slate-400 hover:text-slate-600 "
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {soapSavedStatus ? (
-              <div className="rounded-xl bg-teal-50 p-4 text-center text-xs font-semibold text-teal-800 dark:bg-teal-950/50 dark:text-teal-200">
+              <div className="rounded-xl bg-teal-50 p-4 text-center text-xs font-semibold text-teal-800 ">
                 <CheckCircle2 className="mx-auto h-6 w-6 text-teal-600 mb-1" />
                 {soapSavedStatus}
               </div>
@@ -534,53 +534,53 @@ export const AdminTherapistPage: React.FC = () => {
               <div className="space-y-3 text-xs">
                 {/* S: Subjective */}
                 <div>
-                  <label className="font-bold text-teal-700 dark:text-teal-400 block mb-1">
+                  <label className="font-bold text-teal-700 block mb-1">
                     S (Subjective) - Patient-Reported Perceptions & Symptoms:
                   </label>
                   <textarea
                     rows={2}
                     value={soapData.subjective}
                     onChange={(e) => setSoapData({ ...soapData, subjective: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 "
                   />
                 </div>
 
                 {/* O: Objective */}
                 <div>
-                  <label className="font-bold text-indigo-700 dark:text-indigo-400 block mb-1">
+                  <label className="font-bold text-indigo-700 block mb-1">
                     O (Objective) - Measured Acoustic & Disfluency Metrics:
                   </label>
                   <textarea
                     rows={3}
                     value={soapData.objective}
                     onChange={(e) => setSoapData({ ...soapData, objective: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 "
                   />
                 </div>
 
                 {/* A: Assessment */}
                 <div>
-                  <label className="font-bold text-amber-700 dark:text-amber-400 block mb-1">
+                  <label className="font-bold text-amber-700 block mb-1">
                     A (Assessment) - Clinical Diagnosis & Progress Synthesis:
                   </label>
                   <textarea
                     rows={3}
                     value={soapData.assessment}
                     onChange={(e) => setSoapData({ ...soapData, assessment: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 "
                   />
                 </div>
 
                 {/* P: Plan */}
                 <div>
-                  <label className="font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
+                  <label className="font-bold text-emerald-700 block mb-1">
                     P (Plan) - Prescribed Motor Interventions & Next Appointment:
                   </label>
                   <textarea
                     rows={3}
                     value={soapData.plan}
                     onChange={(e) => setSoapData({ ...soapData, plan: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 "
                   />
                 </div>
 
@@ -611,54 +611,54 @@ export const AdminTherapistPage: React.FC = () => {
 
       {/* MODAL 3: TELEHEALTH VIDEO ROOM */}
       {activeTelehealthUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-xs p-4">
-          <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-slate-900 p-6 shadow-2xl text-white relative space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-xs p-4">
+          <div className="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl text-slate-900 relative space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <h3 className="font-display text-base font-bold text-white">
+                <h3 className="font-display text-base font-bold text-slate-900">
                   Live Telehealth Consultation: {activeTelehealthUser.fullName}
                 </h3>
               </div>
               <button
                 onClick={() => setActiveTelehealthUser(null)}
-                className="text-slate-400 hover:text-white"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Video preview simulation */}
-            <div className="relative aspect-video rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center overflow-hidden">
+            <div className="relative aspect-video rounded-2xl bg-gradient-to-br from-slate-50 via-teal-50/40 to-sky-50/40 border border-slate-200/90 flex flex-col items-center justify-center overflow-hidden">
               <div className="text-center space-y-2">
-                <div className="w-16 h-16 rounded-full bg-teal-600/30 border-2 border-teal-500 flex items-center justify-center mx-auto text-xl font-bold">
+                <div className="w-16 h-16 rounded-full bg-teal-50 border-2 border-teal-500 text-teal-800 flex items-center justify-center mx-auto text-xl font-bold shadow-xs">
                   {activeTelehealthUser.fullName.charAt(0)}
                 </div>
-                <p className="text-sm font-bold text-white">{activeTelehealthUser.fullName}</p>
-                <span className="text-xs text-emerald-400 flex items-center justify-center gap-1.5 font-medium">
-                  <Activity className="w-3.5 h-3.5 animate-pulse" /> WebRTC Encrypted Video Stream Ready
+                <p className="text-sm font-bold text-slate-900">{activeTelehealthUser.fullName}</p>
+                <span className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full inline-flex items-center justify-center gap-1.5 font-semibold">
+                  <Activity className="w-3.5 h-3.5 animate-pulse text-emerald-600" /> WebRTC Encrypted Video Stream Ready
                 </span>
               </div>
 
               {/* Shared prompter overlay */}
-              <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
-                <strong className="text-teal-400 block mb-0.5">Shared Telehealth Practice Prompt:</strong>
+              <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-sm text-xs text-slate-700">
+                <strong className="text-teal-700 block mb-0.5">Shared Telehealth Practice Prompt:</strong>
                 "Let's practice the 4-second gentle onset breath together before saying your introduction."
               </div>
             </div>
 
             <div className="flex justify-between items-center text-xs">
-              <span className="text-slate-400">HIPAA Compliant P2P WebRTC Connection</span>
+              <span className="text-slate-500 font-medium">HIPAA Compliant P2P WebRTC Connection</span>
               <div className="flex gap-2">
                 <button
-                  onClick={() => alert('Appointment reminder sent via SMS / WhatsApp')}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold"
+                  type="button"
+                  className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 font-bold transition-colors"
                 >
                   Send WhatsApp Reminder
                 </button>
                 <button
                   onClick={() => setActiveTelehealthUser(null)}
-                  className="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold"
+                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-xs transition-colors"
                 >
                   End Telehealth Call
                 </button>

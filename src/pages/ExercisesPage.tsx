@@ -28,7 +28,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 
-type ToolTab = 'metronome' | 'choral' | 'ladder' | 'desensitization' | 'fear_words' | 'classic_drills';
+type ToolTab ='metronome' |'choral' |'ladder' |'desensitization' |'fear_words' |'classic_drills';
 
 export const ExercisesPage: React.FC = () => {
   const { setCurrentPage, recordPracticeSessionCompleted } = useAuth();
@@ -43,9 +43,9 @@ export const ExercisesPage: React.FC = () => {
   const [stsSyllableIndex, setStsSyllableIndex] = useState<number>(0);
 
   const stsPassageSyllables = [
-    'One', 'step', 'at', 'a', 'time', 'brings', 'stea', 'dy', 'ca', 'dence.',
-    'Clear', 'air', 'flows', 'gently', 'through', 'the', 'lungs.',
-    'Eve', 'ry', 'sy', 'lla', 'ble', 'has', 'its', 'own', 'space', 'to', 'breathe.'
+'One', 'step', 'at', 'a', 'time', 'brings', 'stea', 'dy', 'ca', 'dence.',
+'Clear', 'air', 'flows', 'gently', 'through', 'the', 'lungs.',
+'Eve', 'ry', 'sy', 'lla', 'ble', 'has', 'its', 'own', 'space', 'to', 'breathe.'
   ];
 
   const playClickSound = () => {
@@ -60,7 +60,7 @@ export const ExercisesPage: React.FC = () => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
-      osc.type = 'sine';
+      osc.type ='sine';
       osc.frequency.setValueAtTime(880, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.04);
 
@@ -218,7 +218,7 @@ export const ExercisesPage: React.FC = () => {
 
   const [activeLadderStep, setActiveLadderStep] = useState<LadderStep>(ladderSteps[2]);
 
-  const handleUpdateLadderConfidence = (stepId: string, type: 'pre' | 'post', val: number) => {
+  const handleUpdateLadderConfidence = (stepId: string, type: 'pre' |'post', val: number) => {
     setLadderSteps((prev) =>
       prev.map((s) => (s.id === stepId ? { ...s, [type === 'pre' ? 'preConfidence' : 'postConfidence']: val } : s))
     );
@@ -239,7 +239,7 @@ export const ExercisesPage: React.FC = () => {
 
   // ================= VOLUNTARY STUTTERING & DESENSITIZATION =================
   const [desensitizationCount, setDesensitizationCount] = useState<number>(14);
-  const [selectedVoluntaryType, setSelectedVoluntaryType] = useState<'bouncing' | 'slide' | 'freezing'>('bouncing');
+  const [selectedVoluntaryType, setSelectedVoluntaryType] = useState<'bouncing' |'slide' |'freezing'>('bouncing');
 
   const voluntaryDrills = {
     bouncing: {
@@ -264,11 +264,11 @@ export const ExercisesPage: React.FC = () => {
 
   // ================= FEAR-WORD & TRIGGER-SOUND TRACKER =================
   const [fearWords, setFearWords] = useState<string[]>([
-    'Alexander',
-    'Presentation',
-    'Pharmacy',
-    'Schedule',
-    'Algorithm'
+'Alexander',
+'Presentation',
+'Pharmacy',
+'Schedule',
+'Algorithm'
   ]);
   const [newFearWord, setNewFearWord] = useState<string>('');
   const [generatedFearDrill, setGeneratedFearDrill] = useState<string | null>(null);
@@ -300,17 +300,17 @@ export const ExercisesPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl space-y-8 pb-16">
       {/* Header Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-950/60 dark:text-teal-300">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 ">
               <Zap className="w-3.5 h-3.5 text-teal-600" />
               Advanced Fluency Laboratory • Evidence-Based Motor Conditioning
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 ">
               Clinical Fluency Tools & Drills
             </h1>
-            <p className="max-w-2xl text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <p className="max-w-2xl text-xs sm:text-sm text-slate-600 ">
               Specialized neuromuscular interventions including syllable-timed pacing, choral shadowing, voluntary stuttering desensitization, trigger word tracking, and avoidance hierarchies.
             </p>
           </div>
@@ -326,13 +326,13 @@ export const ExercisesPage: React.FC = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200 ">
         <button
           onClick={() => setActiveTab('metronome')}
           className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 border ${
             activeTab === 'metronome'
               ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
           }`}
         >
           <Activity className="w-4 h-4" />
@@ -344,7 +344,7 @@ export const ExercisesPage: React.FC = () => {
           className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 border ${
             activeTab === 'choral'
               ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
           }`}
         >
           <Headphones className="w-4 h-4" />
@@ -356,7 +356,7 @@ export const ExercisesPage: React.FC = () => {
           className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 border ${
             activeTab === 'ladder'
               ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
           }`}
         >
           <Compass className="w-4 h-4" />
@@ -368,7 +368,7 @@ export const ExercisesPage: React.FC = () => {
           className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 border ${
             activeTab === 'desensitization'
               ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
@@ -380,7 +380,7 @@ export const ExercisesPage: React.FC = () => {
           className={`px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 border ${
             activeTab === 'fear_words'
               ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
           }`}
         >
           <Target className="w-4 h-4" />
@@ -391,10 +391,10 @@ export const ExercisesPage: React.FC = () => {
       {/* ================= TAB 1: METRONOME & SYLLABLE-TIMED SPEECH ================= */}
       {activeTab === 'metronome' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 ">
               <div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-bold text-base text-slate-900 ">
                   Syllable-Timed Speech (STS) Pacer
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -416,7 +416,7 @@ export const ExercisesPage: React.FC = () => {
             </div>
 
             {/* Visual Beat Indicator */}
-            <div className="flex flex-col items-center justify-center p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="flex flex-col items-center justify-center p-8 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
               <div className="relative flex items-center justify-center w-28 h-28">
                 <div
                   className={`absolute inset-0 rounded-full transition-all duration-100 ${
@@ -424,7 +424,7 @@ export const ExercisesPage: React.FC = () => {
                       ? 'bg-teal-500/40 scale-125'
                       : isMetronomePlaying
                       ? 'bg-teal-500/20 scale-110'
-                      : 'bg-slate-200 dark:bg-slate-700 scale-100'
+                      : 'bg-slate-200 scale-100'
                   }`}
                 />
                 <div
@@ -433,7 +433,7 @@ export const ExercisesPage: React.FC = () => {
                       ? metronomeBeat === 0
                         ? 'bg-teal-500 scale-105'
                         : 'bg-teal-600 scale-100'
-                      : 'bg-slate-400 dark:bg-slate-600'
+                      : 'bg-slate-400'
                   }`}
                 >
                   <span>{metronomeBpm}</span>
@@ -449,7 +449,7 @@ export const ExercisesPage: React.FC = () => {
                     className={`w-3.5 h-3.5 rounded-full transition-all ${
                       isMetronomePlaying && metronomeBeat === b
                         ? 'bg-teal-500 scale-125 shadow-xs'
-                        : 'bg-slate-300 dark:bg-slate-700'
+                        : 'bg-slate-300'
                     }`}
                   />
                 ))}
@@ -459,13 +459,13 @@ export const ExercisesPage: React.FC = () => {
             {/* Syllable-timed reading prompter */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-700 dark:text-slate-300">
+                <span className="font-bold text-slate-700 ">
                   Rhythm Syllable Prompter:
                 </span>
                 <span className="text-slate-400">Match 1 syllable per click</span>
               </div>
 
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800/80 shadow-2xs leading-loose flex flex-wrap gap-2 text-base font-medium">
+              <div className="p-5 rounded-2xl bg-white border border-teal-200 shadow-2xs leading-loose flex flex-wrap gap-2 text-base font-medium">
                 {stsPassageSyllables.map((syl, i) => {
                   const isCurrent = isMetronomePlaying && i === stsSyllableIndex;
                   return (
@@ -474,7 +474,7 @@ export const ExercisesPage: React.FC = () => {
                       className={`px-2 py-0.5 rounded-lg transition-all ${
                         isCurrent
                           ? 'bg-teal-600 text-white font-bold scale-110 shadow-xs'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          : 'text-slate-700 hover:bg-slate-100'
                       }`}
                     >
                       {syl}
@@ -487,8 +487,8 @@ export const ExercisesPage: React.FC = () => {
 
           {/* Controls & Clinical Source */}
           <div className="space-y-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-4">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+              <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-teal-600" />
                 Tempo Pacing Controls
               </h4>
@@ -514,24 +514,24 @@ export const ExercisesPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <div className="pt-3 border-t border-slate-100 space-y-2">
                 <span className="text-[11px] font-bold uppercase text-slate-400">Tempo Presets:</span>
                 <div className="grid grid-cols-3 gap-2">
                   <button
                     onClick={() => setMetronomeBpm(60)}
-                    className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-slate-700"
+                    className="p-2 rounded-xl bg-slate-50 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-700 "
                   >
                     60 BPM
                   </button>
                   <button
                     onClick={() => setMetronomeBpm(80)}
-                    className="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-xs font-bold text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800"
+                    className="p-2 rounded-xl bg-teal-50 text-xs font-bold text-teal-700 border border-teal-200 "
                   >
                     80 BPM
                   </button>
                   <button
                     onClick={() => setMetronomeBpm(110)}
-                    className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-slate-700"
+                    className="p-2 rounded-xl bg-slate-50 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-700 "
                   >
                     110 BPM
                   </button>
@@ -539,12 +539,12 @@ export const ExercisesPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-teal-200/80 bg-teal-50/50 p-5 dark:border-teal-900 dark:bg-teal-950/30 space-y-2 text-xs">
-              <span className="font-bold text-teal-900 dark:text-teal-200 flex items-center gap-1.5">
+            <div className="rounded-3xl border border-teal-200/80 bg-teal-50/50 p-5 space-y-2 text-xs">
+              <span className="font-bold text-teal-900 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-teal-600" />
                 Clinical Background: Syllable-Timed Speech
               </span>
-              <p className="text-teal-800 dark:text-teal-300/90 leading-relaxed">
+              <p className="text-teal-800 leading-relaxed">
                 Documented in SLP literature (Packman et al., 2007; The Westmead Program), speaking one syllable to each beat of a rhythmic stimulus provides an external timing pacing cue that bypasses basal ganglia timing deficits.
               </p>
             </div>
@@ -555,10 +555,10 @@ export const ExercisesPage: React.FC = () => {
       {/* ================= TAB 2: CHORAL & SHADOW SPEAKING ================= */}
       {activeTab === 'choral' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 ">
               <div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-bold text-base text-slate-900 ">
                   Choral & Shadow-Speaking Studio
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -580,11 +580,11 @@ export const ExercisesPage: React.FC = () => {
             </div>
 
             {/* Choral Prompter */}
-            <div className="p-6 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/80 space-y-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+            <div className="p-6 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-4">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 ">
                 Shadowing Script (Read in Unison):
               </span>
-              <p className="text-lg font-serif leading-loose text-slate-800 dark:text-slate-200">
+              <p className="text-lg font-serif leading-loose text-slate-800 ">
                 {choralWords.map((word, idx) => {
                   const isActive = isChoralPlaying && idx === choralActiveWordIdx;
                   return (
@@ -593,7 +593,7 @@ export const ExercisesPage: React.FC = () => {
                       className={`inline-block mr-2 px-1.5 py-0.5 rounded-lg transition-all ${
                         isActive
                           ? 'bg-indigo-600 text-white font-bold scale-110 shadow-xs'
-                          : 'text-slate-800 dark:text-slate-200'
+                          : 'text-slate-800'
                       }`}
                     >
                       {word}
@@ -610,8 +610,8 @@ export const ExercisesPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-4">
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+              <h4 className="font-bold text-sm text-slate-900 ">
                 Audio Speed & Voice Controls
               </h4>
 
@@ -637,12 +637,12 @@ export const ExercisesPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-indigo-200/80 bg-indigo-50/50 p-5 dark:border-indigo-900 dark:bg-indigo-950/30 space-y-2 text-xs">
-              <span className="font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
+            <div className="rounded-3xl border border-indigo-200/80 bg-indigo-50/50 p-5 space-y-2 text-xs">
+              <span className="font-bold text-indigo-900 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
                 The Choral Speech Phenomenon
               </span>
-              <p className="text-indigo-800 dark:text-indigo-300/90 leading-relaxed">
+              <p className="text-indigo-800 leading-relaxed">
                 When a person who stutters reads in unison with another speaker, stuttering frequency decreases by 80–95% (Ingham et al., 2012). This occurs because hearing another voice modifies the auditory feedback loop in the left superior temporal gyrus.
               </p>
             </div>
@@ -653,9 +653,9 @@ export const ExercisesPage: React.FC = () => {
       {/* ================= TAB 3: SPEAKING SITUATION LADDER ================= */}
       {activeTab === 'ladder' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6">
+          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
             <div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+              <h3 className="font-bold text-base text-slate-900 ">
                 Speaking Situation Ladder (Avoidance Hierarchy)
               </h3>
               <p className="text-xs text-slate-500">
@@ -672,22 +672,22 @@ export const ExercisesPage: React.FC = () => {
                     onClick={() => setActiveLadderStep(step)}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
                       isSelected
-                        ? 'border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 shadow-xs'
-                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                        ? 'border-amber-500 bg-amber-50/40 shadow-xs'
+                        : 'border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
                         className={`w-8 h-8 rounded-xl font-bold flex items-center justify-center text-xs shrink-0 ${
                           step.completed
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-amber-100 text-amber-800'
                         }`}
                       >
                         {step.completed ? <Check className="w-4 h-4" /> : `L${step.level}`}
                       </div>
                       <div>
-                        <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+                        <h4 className="font-bold text-sm text-slate-900 ">
                           {step.scenario}
                         </h4>
                         <p className="text-xs text-slate-500 line-clamp-1">{step.description}</p>
@@ -711,8 +711,8 @@ export const ExercisesPage: React.FC = () => {
 
           {/* Active Ladder Step Practice Card */}
           <div className="space-y-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 ">
                 <span className="text-xs font-bold uppercase text-amber-600">
                   Level {activeLadderStep.level} Challenge
                 </span>
@@ -721,7 +721,7 @@ export const ExercisesPage: React.FC = () => {
                   className={`px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                     activeLadderStep.completed
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-100 hover:text-emerald-800'
+                      : 'bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -729,21 +729,21 @@ export const ExercisesPage: React.FC = () => {
                 </button>
               </div>
 
-              <h4 className="font-bold text-base text-slate-900 dark:text-white">
+              <h4 className="font-bold text-base text-slate-900 ">
                 {activeLadderStep.scenario}
               </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 {activeLadderStep.description}
               </p>
 
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-1">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
                 <span className="text-[10px] font-bold uppercase text-slate-400">Rehearsal Prompt:</span>
-                <p className="text-xs font-serif text-slate-800 dark:text-slate-200 italic">
+                <p className="text-xs font-serif text-slate-800 italic">
                   {activeLadderStep.samplePrompt}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="space-y-3 pt-3 border-t border-slate-100 ">
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1">
                     <span className="text-slate-500">Pre-Speech Confidence:</span>
@@ -788,10 +788,10 @@ export const ExercisesPage: React.FC = () => {
       {/* ================= TAB 4: VOLUNTARY STUTTERING ================= */}
       {activeTab === 'desensitization' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100 ">
               <div>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                <h3 className="font-bold text-base text-slate-900 ">
                   Voluntary Stuttering & Desensitization Studio
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -801,7 +801,7 @@ export const ExercisesPage: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-500">Exposures:</span>
-                <span className="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-mono font-bold text-sm">
+                <span className="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-mono font-bold text-sm">
                   {desensitizationCount} Completed
                 </span>
               </div>
@@ -815,11 +815,11 @@ export const ExercisesPage: React.FC = () => {
                   onClick={() => setSelectedVoluntaryType(type)}
                   className={`p-3.5 rounded-2xl border text-left transition-all ${
                     selectedVoluntaryType === type
-                      ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/30 shadow-xs'
-                      : 'border-slate-200 dark:border-slate-800'
+                      ? 'border-emerald-600 bg-emerald-50/50 shadow-xs'
+                      : 'border-slate-200'
                   }`}
                 >
-                  <span className="font-bold text-xs capitalize text-slate-900 dark:text-white block">
+                  <span className="font-bold text-xs capitalize text-slate-900 block">
                     {voluntaryDrills[type].name}
                   </span>
                 </button>
@@ -827,22 +827,22 @@ export const ExercisesPage: React.FC = () => {
             </div>
 
             {/* Drill Practice Details */}
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-4">
-              <h4 className="font-bold text-base text-slate-900 dark:text-white">
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <h4 className="font-bold text-base text-slate-900 ">
                 {voluntaryDrills[selectedVoluntaryType].name}
               </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 <strong>How to do it:</strong> {voluntaryDrills[selectedVoluntaryType].aim}
               </p>
               <p className="text-xs text-slate-500 leading-relaxed">
                 <strong>Clinical Purpose:</strong> {voluntaryDrills[selectedVoluntaryType].why}
               </p>
 
-              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800">
+              <div className="p-4 rounded-xl bg-white border border-emerald-300 ">
                 <span className="text-[10px] font-bold uppercase text-emerald-600 block mb-1">
                   Read aloud with voluntary disfluency:
                 </span>
-                <p className="text-base font-serif font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-base font-serif font-bold text-slate-800 ">
                   "{voluntaryDrills[selectedVoluntaryType].practicePhrase}"
                 </p>
               </div>
@@ -861,12 +861,12 @@ export const ExercisesPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-3xl border border-emerald-200/80 bg-emerald-50/50 p-5 dark:border-emerald-900 dark:bg-emerald-950/30 space-y-2 text-xs">
-              <span className="font-bold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
+            <div className="rounded-3xl border border-emerald-200/80 bg-emerald-50/50 p-5 space-y-2 text-xs">
+              <span className="font-bold text-emerald-900 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 Van Riper's Principle of Desensitization
               </span>
-              <p className="text-emerald-800 dark:text-emerald-300/90 leading-relaxed">
+              <p className="text-emerald-800 leading-relaxed">
                 Charles Van Riper established that the struggle of stuttering is primarily an effort to hide it. When a speaker deliberately stutters with ease, fear is extinguished, secondary facial tension disappears, and speech motor control returns.
               </p>
             </div>
@@ -877,9 +877,9 @@ export const ExercisesPage: React.FC = () => {
       {/* ================= TAB 5: FEAR-WORD & TRIGGER-SOUND TRACKER ================= */}
       {activeTab === 'fear_words' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 shadow-xs space-y-6">
+          <div className="lg:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
             <div>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+              <h3 className="font-bold text-base text-slate-900 ">
                 Fear-Word & Trigger-Sound Tracker
               </h3>
               <p className="text-xs text-slate-500">
@@ -892,8 +892,8 @@ export const ExercisesPage: React.FC = () => {
                 type="text"
                 value={newFearWord}
                 onChange={(e) => setNewFearWord(e.target.value)}
-                placeholder="Enter difficult word or phoneme (e.g. 'Appointment', '/p/')..."
-                className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                placeholder="Enter difficult word or phoneme (e.g.'Appointment', '/p/')..."
+                className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-900 "
               />
               <button
                 type="submit"
@@ -913,7 +913,7 @@ export const ExercisesPage: React.FC = () => {
                 {fearWords.map((word) => (
                   <span
                     key={word}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-xs font-semibold text-rose-800 dark:text-rose-300"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800 "
                   >
                     <span>{word}</span>
                     <button
@@ -938,11 +938,11 @@ export const ExercisesPage: React.FC = () => {
 
             {/* Generated Targeted Passage */}
             {generatedFearDrill && (
-              <div className="p-6 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/80 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+              <div className="p-6 rounded-2xl bg-rose-50/50 border border-rose-200 space-y-3">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-700 ">
                   Custom Phonation Drill for Your Triggers:
                 </span>
-                <div className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed font-sans">
+                <div className="text-xs text-slate-800 whitespace-pre-line leading-relaxed font-sans">
                   {generatedFearDrill}
                 </div>
               </div>
@@ -950,12 +950,12 @@ export const ExercisesPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-3xl border border-rose-200/80 bg-rose-50/50 p-5 dark:border-rose-900 dark:bg-rose-950/30 space-y-2 text-xs">
-              <span className="font-bold text-rose-900 dark:text-rose-200 flex items-center gap-1.5">
+            <div className="rounded-3xl border border-rose-200/80 bg-rose-50/50 p-5 space-y-2 text-xs">
+              <span className="font-bold text-rose-900 flex items-center gap-1.5">
                 <Target className="w-3.5 h-3.5 text-rose-600" />
                 Extinguishing Fear Word Avoidance
               </span>
-              <p className="text-rose-800 dark:text-rose-300/90 leading-relaxed">
+              <p className="text-rose-800 leading-relaxed">
                 Word substitution (switching to a synonym to avoid a feared word) reinforces anticipatory anxiety. By deliberately practicing feared words in low-stakes drills with easy onset, the neural association of panic is permanently extinguished.
               </p>
             </div>

@@ -17,7 +17,7 @@ export const MobileBottomNav: React.FC = () => {
     <nav
       id="mobile-bottom-nav"
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 dark:bg-slate-900/95 dark:border-slate-800 lg:hidden px-2 py-1.5 flex items-center justify-around shadow-sm"
+      className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 lg:hidden px-2 py-1.5 flex items-center justify-around shadow-sm"
     >
       {navItems.map((item) => {
         const Icon = item.icon;
@@ -28,13 +28,13 @@ export const MobileBottomNav: React.FC = () => {
             onClick={() => setCurrentPage(item.id)}
             className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-lg transition-colors text-[11px] font-medium ${
               isActive
-                ? 'text-teal-700 dark:text-teal-400 font-semibold'
-                : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'text-teal-700 font-semibold'
+                : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             <Icon
               className={`w-5 h-5 mb-0.5 ${
-                isActive ? 'text-teal-700 dark:text-teal-400' : 'text-slate-400 dark:text-slate-500'
+                isActive ? 'text-teal-700' : 'text-slate-400'
               }`}
             />
             <span>{item.label}</span>

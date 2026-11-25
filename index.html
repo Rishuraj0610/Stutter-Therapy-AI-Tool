@@ -1,33 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <title>StutterCare AI - Stuttering Therapy & Clinician Platform</title>
-    <meta name="description" content="Evidence-based stuttering therapy, real-time ML acoustic speech disfluency analysis, customizable accessibility themes, and verified doctor booking directory." />
+    <meta name="description" content="Evidence-based stuttering therapy, real-time ML acoustic speech disfluency analysis, clinical guidance, and verified Speech-Language Pathologist directory." />
     <meta property="og:title" content="StutterCare AI - Stuttering Therapy & Clinician Platform" />
-    <meta property="og:description" content="Evidence-based stuttering therapy, real-time ML acoustic speech disfluency analysis, customizable accessibility themes, and verified doctor booking directory." />
-    <link rel="icon" type="image/png" href="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png" />
-    <link rel="apple-touch-icon" href="/public/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png" />
+    <meta property="og:description" content="Evidence-based stuttering therapy, real-time ML acoustic speech disfluency analysis, clinical guidance, and verified Speech-Language Pathologist directory." />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/Gradient_Speech_and_Brain_Emblem_7d0b8ccf.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>
       (function() {
         try {
-          var saved = localStorage.getItem('fluency_dark_theme');
-          if (saved === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        } catch (e) {
           document.documentElement.classList.remove('dark');
-        }
+          localStorage.removeItem('fluency_dark_theme');
+        } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100 min-h-screen">
+  <body class="bg-[#F7F9FB] text-slate-900 antialiased min-h-screen selection:bg-teal-100 selection:text-teal-900">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

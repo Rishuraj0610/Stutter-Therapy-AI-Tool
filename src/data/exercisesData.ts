@@ -306,7 +306,7 @@ export const INITIAL_EXERCISES: TherapyExercise[] = [
     difficulty: 'beginner',
     durationMinutes: 5,
     instructions: [
-      'Read each affirmation out loud with quiet conviction:',
+      'Read each affirmation out loud with quiet conviction: ',
       '1. "I have the right to take up time and space when I speak."',
       '2. "My worth as a human being is completely independent of my fluency."',
       '3. "I am patient with my speech system as it builds new habits."',

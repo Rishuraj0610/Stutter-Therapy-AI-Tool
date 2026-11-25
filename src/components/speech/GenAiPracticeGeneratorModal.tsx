@@ -21,7 +21,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
 }) => {
   const [selectedPhonemes, setSelectedPhonemes] = useState<string[]>(['/p/', '/b/']);
   const [topic, setTopic] = useState<string>('space exploration');
-  const [difficulty, setDifficulty] = useState<'beginner' | 'intermediate' | 'advanced'>('intermediate');
+  const [difficulty, setDifficulty] = useState<'beginner' |'intermediate' |'advanced'>('intermediate');
   const [language, setLanguage] = useState<string>('en');
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [generatedResult, setGeneratedResult] = useState<any | null>(null);
@@ -40,12 +40,12 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
   ];
 
   const topicSuggestions = [
-    'Space exploration & Mars colony',
-    'Ordering espresso at a busy café',
-    'Tech job interview introduction',
-    'Mountain hiking adventure',
-    'Cooking a delicious Italian pasta',
-    'Mindful morning walk in the park'
+'Space exploration & Mars colony',
+'Ordering espresso at a busy café',
+'Tech job interview introduction',
+'Mountain hiking adventure',
+'Cooking a delicious Italian pasta',
+'Mindful morning walk in the park'
   ];
 
   const handleTogglePhonemeGroup = (values: string[]) => {
@@ -59,7 +59,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
     try {
       const response = await fetch('/api/ai/generate-custom-practice', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {'Content-Type': 'application/json' },
         body: JSON.stringify({
           targetPhonemes: selectedPhonemes,
           topic,
@@ -101,19 +101,19 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative space-y-6">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-200 ">
           <div className="flex items-center gap-2.5">
             <div className="p-2.5 rounded-xl bg-gradient-to-tr from-teal-500 to-indigo-600 text-white shadow-xs">
               <Wand2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 ">
                 Generative AI Practice Passage Creator
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 ">
                 Generate personalized clinical drills targeting your exact trouble phonemes and interests.
               </p>
             </div>
@@ -121,7 +121,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,7 +131,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
         <div className="space-y-4 text-xs">
           {/* Target Phonemes */}
           <div className="space-y-1.5">
-            <label className="font-bold text-slate-700 dark:text-slate-300">
+            <label className="font-bold text-slate-700 ">
               1. Select Target Speech Sounds (Stuttering Trigger Phonemes):
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -144,8 +144,8 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
                     onClick={() => handleTogglePhonemeGroup(opt.values)}
                     className={`p-2.5 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 font-bold ring-1 ring-teal-500'
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                        ? 'border-teal-600 bg-teal-50 text-teal-900 font-bold ring-1 ring-teal-500'
+                        : 'border-slate-200 bg-slate-50/50 text-slate-700'
                     }`}
                   >
                     {opt.label}
@@ -157,7 +157,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
 
           {/* Topic & Interest */}
           <div className="space-y-1.5">
-            <label className="font-bold text-slate-700 dark:text-slate-300">
+            <label className="font-bold text-slate-700 ">
               2. Enter a Topic or Scenario of Personal Interest:
             </label>
             <input
@@ -165,7 +165,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g. Preparing for a marketing meeting or walking my dog"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs focus:ring-1 focus:ring-teal-500"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-xs focus:ring-1 focus:ring-teal-500"
             />
             {/* Quick Topic Chips */}
             <div className="flex flex-wrap gap-1.5 pt-1">
@@ -174,7 +174,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
                   key={idx}
                   type="button"
                   onClick={() => setTopic(sug)}
-                  className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[10px] text-slate-600 dark:text-slate-400 transition-colors"
+                  className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 transition-colors"
                 >
                   + {sug}
                 </button>
@@ -185,11 +185,11 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
           {/* Difficulty & Language */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-300">Difficulty:</label>
+              <label className="font-bold text-slate-700 ">Difficulty:</label>
               <select
                 value={difficulty}
                 onChange={(e: any) => setDifficulty(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs"
+                className="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-xs"
               >
                 <option value="beginner">Beginner (Slow, short phrases)</option>
                 <option value="intermediate">Intermediate (Standard speech flow)</option>
@@ -198,11 +198,11 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-300">Language:</label>
+              <label className="font-bold text-slate-700 ">Language:</label>
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs"
+                className="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-xs"
               >
                 <option value="en">English (US)</option>
                 <option value="es">Español (Spanish)</option>
@@ -216,7 +216,7 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200">
+          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 ">
             {errorMsg}
           </div>
         )}
@@ -244,21 +244,21 @@ export const GenAiPracticeGeneratorModal: React.FC<GenAiPracticeGeneratorModalPr
 
         {/* Generated Passage Result */}
         {generatedResult && (
-          <div className="p-5 rounded-2xl bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/60 space-y-3 pt-4">
+          <div className="p-5 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-3 pt-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-slate-900 ">
                 {generatedResult.title}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold">
                 Target: {generatedResult.recommendedWpm} WPM
               </span>
             </div>
 
-            <p className="font-serif text-sm leading-relaxed text-slate-800 dark:text-slate-100 p-3 rounded-xl bg-white dark:bg-slate-900 border border-teal-100 dark:border-slate-800">
+            <p className="font-serif text-sm leading-relaxed text-slate-800 p-3 rounded-xl bg-white border border-teal-100 ">
               {generatedResult.passageText}
             </p>
 
-            <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
+            <div className="text-xs text-slate-600 space-y-1">
               <p><strong>Clinical Focus:</strong> {generatedResult.clinicalGoal}</p>
               <p><strong>SLP Motor Tip:</strong> {generatedResult.techniqueTip}</p>
             </div>

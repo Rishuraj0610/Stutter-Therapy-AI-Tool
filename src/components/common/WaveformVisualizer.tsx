@@ -80,7 +80,7 @@ export const WaveformVisualizer: React.FC<WaveformProps> = ({ isRecording, strea
             ? Math.sin(phase + i * 0.3) * 24 + 30
             : Math.sin(phase + i * 0.2) * 6 + 10;
 
-          ctx.fillStyle = isRecording ? '#0d9488' : '#94a3b8';
+          ctx.fillStyle = isRecording ? '#0f766e' : '#cbd5e1';
           ctx.beginPath();
           ctx.roundRect(
             i * barWidth + 2,
@@ -110,13 +110,13 @@ export const WaveformVisualizer: React.FC<WaveformProps> = ({ isRecording, strea
   }, [isRecording, stream]);
 
   return (
-    <div className="relative flex flex-col items-center justify-between w-full rounded-2xl bg-slate-900 p-5 border border-slate-800 shadow-inner group">
-      <div className="flex items-center justify-between w-full mb-3 text-xs font-medium text-slate-400 px-1">
+    <div className="relative flex flex-col items-center justify-between w-full rounded-2xl bg-white p-5 border border-slate-200/90 shadow-xs group">
+      <div className="flex items-center justify-between w-full mb-3 text-xs font-medium text-slate-600 px-1">
         <span className="flex items-center gap-2">
-          <span className={`h-2 w-2 rounded-full ${isRecording ? 'bg-teal-400 animate-ping' : 'bg-slate-600'}`} />
+          <span className={`h-2 w-2 rounded-full ${isRecording ? 'bg-teal-600 animate-ping' : 'bg-slate-300'}`} />
           {isRecording ? 'Microphone Active • Analyzing Live Cadence' : 'Audio Monitor Ready'}
         </span>
-        <span className="font-mono text-slate-400 text-[11px]">
+        <span className="font-mono text-slate-500 text-[11px]">
           {isRecording ? 'LIVE ACOUSTIC SENSORS' : 'SENSOR STANDBY'}
         </span>
       </div>
@@ -125,16 +125,16 @@ export const WaveformVisualizer: React.FC<WaveformProps> = ({ isRecording, strea
         ref={canvasRef}
         width={560}
         height={88}
-        className="w-full h-20 rounded-xl"
+        className="w-full h-20 rounded-xl bg-slate-50/90 border border-slate-200/70"
       />
 
-      <div className="flex items-end justify-between w-full mt-3 pt-2 border-t border-slate-800/80 px-1">
+      <div className="flex items-end justify-between w-full mt-3 pt-2.5 border-t border-slate-100 px-1">
         <span className="text-[11px] text-slate-500 font-medium">
           {isRecording ? 'Detecting phonation onsets & airflow stability' : 'Ready to capture speech baseline'}
         </span>
         <div className="text-right">
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Confidence</p>
-          <p className="text-white font-mono text-sm font-bold">{isRecording ? '98.2%' : '--'}</p>
+          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Confidence</p>
+          <p className="text-slate-900 font-mono text-sm font-bold tabular-nums">{isRecording ? '98.2%' : '--'}</p>
         </div>
       </div>
     </div>

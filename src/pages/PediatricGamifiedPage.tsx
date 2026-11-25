@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export const PediatricGamifiedPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'game' | 'storybook'>('game');
+  const [activeTab, setActiveTab] = useState<'game' |'storybook'>('game');
   const [isPlayingGame, setIsPlayingGame] = useState<boolean>(false);
   const [score, setScore] = useState<number>(0);
   const [starsCollected, setStarsCollected] = useState<number>(0);
@@ -53,7 +53,7 @@ export const PediatricGamifiedPage: React.FC = () => {
     {
       title: "Pip the Penguin's Peaceful Slide",
       character: "🐧",
-      text: "Pip the Penguin slid down the snowy ice hill. [breath] He let the frosty wind carry him smoothly. 'Wheeee!' Pip whispered softly, sliding all the way to the blue sea.",
+      text: "Pip the Penguin slid down the snowy ice hill. [breath] He let the frosty wind carry him smoothly.'Wheeee!' Pip whispered softly, sliding all the way to the blue sea.",
       targetWords: ['Pip', 'Penguin', 'peaceful', 'whispered', 'softly'],
       rewardStar: 4
     },
@@ -106,7 +106,8 @@ export const PediatricGamifiedPage: React.FC = () => {
         { x: 700, y: 50, size: 55 }
       ];
     } catch (err: any) {
-      alert('Microphone access is needed for the Sky Glider game: ' + err.message);
+      setFeedbackPrompt('Microphone access notice: ' + (err?.message || 'Please allow microphone access to play.'));
+      setIsPlayingGame(false);
     }
   };
 
@@ -189,7 +190,7 @@ export const PediatricGamifiedPage: React.FC = () => {
         cloud.x -= 0.8;
         if (cloud.x < -100) cloud.x = canvas.width + 50;
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+        ctx.fillStyle ='rgba(255, 255, 255, 0.7)';
         ctx.beginPath();
         ctx.arc(cloud.x, cloud.y, cloud.size, 0, Math.PI * 2);
         ctx.arc(cloud.x + 35, cloud.y - 10, cloud.size * 0.8, 0, Math.PI * 2);
@@ -227,11 +228,11 @@ export const PediatricGamifiedPage: React.FC = () => {
           }
 
           // Draw Glowing Star
-          ctx.fillStyle = '#facc15';
+          ctx.fillStyle ='#facc15';
           ctx.beginPath();
           ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = '#fef08a';
+          ctx.fillStyle ='#fef08a';
           ctx.beginPath();
           ctx.arc(star.x, star.y, star.radius * 0.5, 0, Math.PI * 2);
           ctx.fill();
@@ -244,13 +245,13 @@ export const PediatricGamifiedPage: React.FC = () => {
       ctx.translate(plane.x, pY);
 
       // Fuselage
-      ctx.fillStyle = '#f43f5e';
+      ctx.fillStyle ='#f43f5e';
       ctx.beginPath();
       ctx.ellipse(0, 0, 24, 12, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // Wing
-      ctx.fillStyle = '#fb7185';
+      ctx.fillStyle ='#fb7185';
       ctx.beginPath();
       ctx.moveTo(-6, -4);
       ctx.lineTo(8, -18);
@@ -259,14 +260,14 @@ export const PediatricGamifiedPage: React.FC = () => {
       ctx.fill();
 
       // Window & Smile
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle ='#ffffff';
       ctx.beginPath();
       ctx.arc(10, -2, 5, 0, Math.PI * 2);
       ctx.fill();
 
       // Jet stream trails if voice active
       if (rms > 0.04) {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fillStyle ='rgba(255, 255, 255, 0.8)';
         ctx.beginPath();
         ctx.arc(-26, 0, 4 + rms * 15, 0, Math.PI * 2);
         ctx.fill();
@@ -348,49 +349,49 @@ export const PediatricGamifiedPage: React.FC = () => {
         <div className="space-y-4">
           {/* Game Stats Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3 shadow-xs">
-              <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-xs">
+              <div className="p-2.5 rounded-xl bg-amber-100 text-amber-600">
                 <Star className="w-5 h-5 fill-amber-500 text-amber-500" />
               </div>
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase">Stars</span>
-                <p className="text-lg font-extrabold text-slate-900 dark:text-white">{starsCollected}</p>
+                <p className="text-lg font-extrabold text-slate-900 ">{starsCollected}</p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3 shadow-xs">
-              <div className="p-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-xs">
+              <div className="p-2.5 rounded-xl bg-indigo-100 text-indigo-600">
                 <Award className="w-5 h-5" />
               </div>
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase">Score</span>
-                <p className="text-lg font-extrabold text-slate-900 dark:text-white">{score}</p>
+                <p className="text-lg font-extrabold text-slate-900 ">{score}</p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3 shadow-xs">
-              <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-xs">
+              <div className="p-2.5 rounded-xl bg-emerald-100 text-emerald-600">
                 <Smile className="w-5 h-5" />
               </div>
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase">Smooth Streak</span>
-                <p className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">{smoothStreak} pts</p>
+                <p className="text-lg font-extrabold text-emerald-600 ">{smoothStreak} pts</p>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3 shadow-xs">
-              <div className="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600">
+            <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-xs">
+              <div className="p-2.5 rounded-xl bg-rose-100 text-rose-600">
                 <Heart className="w-5 h-5 fill-rose-500 text-rose-500" />
               </div>
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase">Praise Badges</span>
-                <p className="text-lg font-extrabold text-rose-600 dark:text-rose-400">{praiseCount}</p>
+                <p className="text-lg font-extrabold text-rose-600 ">{praiseCount}</p>
               </div>
             </div>
           </div>
 
           {/* Canvas Viewport */}
-          <div className="relative rounded-3xl overflow-hidden border-4 border-amber-300 dark:border-amber-600/60 shadow-xl bg-sky-200">
+          <div className="relative rounded-3xl overflow-hidden border-4 border-amber-300 shadow-xl bg-sky-200">
             <canvas
               ref={canvasRef}
               width={800}
@@ -400,17 +401,17 @@ export const PediatricGamifiedPage: React.FC = () => {
 
             {/* In-Game Overlay Controls */}
             {!isPlayingGame && (
-              <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center text-white space-y-3">
+              <div className="absolute inset-0 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center text-slate-900 space-y-3">
                 <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center shadow-lg animate-bounce">
                   <Play className="w-8 h-8 text-white fill-white ml-1" />
                 </div>
-                <h2 className="text-xl font-black">Ready to Pilot the Sky Glider?</h2>
-                <p className="text-xs max-w-md text-slate-200">
+                <h2 className="font-display text-xl font-extrabold text-slate-900">Ready to Pilot the Sky Glider?</h2>
+                <p className="text-xs max-w-md text-slate-600">
                   Speak or hum gently into your microphone. Soft, smooth voice makes your plane fly up to collect stars!
                 </p>
                 <button
                   onClick={startGameAudio}
-                  className="px-6 py-2.5 rounded-2xl bg-teal-500 hover:bg-teal-600 font-extrabold text-white shadow-lg transition-transform hover:scale-105"
+                  className="px-6 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 font-extrabold text-white shadow-md transition-transform hover:scale-105"
                 >
                   Start Flying Now
                 </button>
@@ -421,24 +422,24 @@ export const PediatricGamifiedPage: React.FC = () => {
               <div className="absolute top-3 right-3">
                 <button
                   onClick={stopGameAudio}
-                  className="px-3.5 py-1.5 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur-xs text-white text-xs font-bold transition-all flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-xl bg-white/95 hover:bg-white border border-slate-200 shadow-xs text-slate-800 text-xs font-bold transition-all flex items-center gap-1.5"
                 >
-                  <VolumeX className="w-3.5 h-3.5" /> Stop Flight
+                  <VolumeX className="w-3.5 h-3.5 text-rose-600" /> Stop Flight
                 </button>
               </div>
             )}
 
             {/* Coach Speech Bubble at bottom */}
-            <div className="absolute bottom-3 left-3 right-3 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-amber-200 dark:border-slate-700 flex items-center justify-between gap-3 shadow-md">
+            <div className="absolute bottom-3 left-3 right-3 p-3 rounded-2xl bg-white/95 backdrop-blur-xs border border-amber-200 flex items-center justify-between gap-3 shadow-md">
               <div className="flex items-center gap-2.5">
                 <div className="text-2xl">🦸</div>
                 <div>
                   <span className="text-[10px] font-bold text-amber-600 uppercase">Fluency Coach:</span>
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-100">{feedbackPrompt}</p>
+                  <p className="text-xs font-bold text-slate-800 ">{feedbackPrompt}</p>
                 </div>
               </div>
               {isPlayingGame && (
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 ">
                   <Mic className="w-3.5 h-3.5 animate-pulse" /> Listening
                 </div>
               )}
@@ -446,27 +447,27 @@ export const PediatricGamifiedPage: React.FC = () => {
           </div>
 
           {/* Lidcombe Praise Station for Parents & Clinicians */}
-          <div className="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 space-y-2.5">
+          <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold text-rose-900 dark:text-rose-200 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-extrabold text-rose-900 uppercase tracking-wider flex items-center gap-1.5">
                 <ThumbsUp className="w-4 h-4 text-rose-600" /> Parent & Therapist Praise Station (Lidcombe Reinforcement)
               </span>
-              <span className="text-[11px] text-rose-700 dark:text-rose-300">
+              <span className="text-[11px] text-rose-700 ">
                 Click to reward your child when they speak smoothly!
               </span>
             </div>
 
             <div className="flex flex-wrap gap-2">
               {[
-                '🌟 "That was so smooth!"',
-                '🦋 "I loved that gentle onset!"',
-                '🐻 "Super soft easy start!"',
-                '🎉 "Way to keep the words flowing!"'
+'🌟 "That was so smooth!"',
+'🦋 "I loved that gentle onset!"',
+'🐻 "Super soft easy start!"',
+'🎉 "Way to keep the words flowing!"'
               ].map((praise, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleParentPraise(praise)}
-                  className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-transform active:scale-95 shadow-xs"
+                  className="px-3.5 py-1.5 rounded-xl bg-white border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100 transition-transform active:scale-95 shadow-xs"
                 >
                   {praise}
                 </button>
@@ -484,13 +485,13 @@ export const PediatricGamifiedPage: React.FC = () => {
                 onClick={() => setCurrentStoryIndex(idx)}
                 className={`p-4 rounded-2xl border text-left transition-all ${
                   currentStoryIndex === idx
-                    ? 'border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/40 ring-2 ring-indigo-500'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                    ? 'border-indigo-600 bg-indigo-50/80 ring-2 ring-indigo-500'
+                    : 'border-slate-200 bg-white'
                 }`}
               >
                 <div className="text-3xl mb-1">{st.character}</div>
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white">{st.title}</h3>
-                <span className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold mt-1 block">
+                <h3 className="font-bold text-sm text-slate-900 ">{st.title}</h3>
+                <span className="text-[11px] text-indigo-600 font-semibold mt-1 block">
                   Reward: +{st.rewardStar} Stars
                 </span>
               </button>
@@ -498,22 +499,22 @@ export const PediatricGamifiedPage: React.FC = () => {
           </div>
 
           {/* Story Reading Canvas */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-6 text-center">
+          <div className="p-8 rounded-3xl bg-white border border-slate-200 shadow-md space-y-6 text-center">
             <div className="text-6xl animate-pulse">
               {stories[currentStoryIndex].character}
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 ">
               {stories[currentStoryIndex].title}
             </h2>
 
-            <div className="font-serif text-lg sm:text-xl leading-loose max-w-2xl mx-auto p-4 rounded-2xl bg-amber-50/60 dark:bg-slate-800/60 border border-amber-200 dark:border-slate-700 text-slate-800 dark:text-slate-100">
+            <div className="font-serif text-lg sm:text-xl leading-loose max-w-2xl mx-auto p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-slate-800 ">
               {stories[currentStoryIndex].text.split(/(\[breath\])/).map((segment, idx) => {
                 if (segment === '[breath]') {
                   return (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1 mx-2 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 text-xs font-bold font-sans align-middle"
+                      className="inline-flex items-center gap-1 mx-2 px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold font-sans align-middle"
                     >
                       💨 Soft Breath
                     </span>
@@ -528,7 +529,7 @@ export const PediatricGamifiedPage: React.FC = () => {
               {stories[currentStoryIndex].targetWords.map((word, wIdx) => (
                 <span
                   key={wIdx}
-                  className="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold text-xs"
+                  className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs"
                 >
                   ★ {word}
                 </span>
