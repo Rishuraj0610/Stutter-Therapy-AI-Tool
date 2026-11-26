@@ -21,7 +21,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, isSidebarOpen }) => {
-  const { user, isAuthenticated, logout, switchDemoRole, setCurrentPage, currentPage, streakDays } = useAuth();
+  const { user, isAuthenticated, logout, setCurrentPage, currentPage, streakDays } = useAuth();
   const [showNotif, setShowNotif] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -126,32 +126,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar, isSidebarOpen }
             <Wind className="w-3.5 h-3.5 text-teal-600 " />
             <span>Calm Reset</span>
           </button>
-        )}
-
-        {/* Demo Role Switcher */}
-        {isAuthenticated && (
-          <div className="hidden lg:flex items-center bg-slate-100 p-0.5 rounded-full text-xs font-medium border border-slate-200 ">
-            <button
-              onClick={() => switchDemoRole('patient')}
-              className={`px-2.5 py-1 rounded-full transition-all text-xs ${
-                user?.role === 'patient'
-                  ? 'bg-white text-teal-800 font-semibold shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Patient
-            </button>
-            <button
-              onClick={() => switchDemoRole('therapist')}
-              className={`px-2.5 py-1 rounded-full transition-all text-xs ${
-                user?.role === 'therapist'
-                  ? 'bg-white text-teal-800 font-semibold shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Clinician
-            </button>
-          </div>
         )}
 
         {/* Real-Time Streak Badge */}

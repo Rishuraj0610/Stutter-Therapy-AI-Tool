@@ -50,6 +50,8 @@ interface AuthContextType {
   authSubPage?: string; // 'login' | 'register' | 'forgot' | 'reset' | 'verify'
   authParamToken?: string;
   streakDays: number;
+  lastVisitDate: string;
+  visitDates: string[];
   lastPracticeDate: string;
   dailyTasks: DailyTask[];
   currentTime: Date;
@@ -80,7 +82,6 @@ interface AuthContextType {
   deleteAccountWithGracePeriod: () => void;
   cancelAccountDeletion: () => void;
   downloadUserData: () => void;
-  switchDemoRole: (role: UserRole) => void;
   dismissInactivityWarning: () => void;
   updateUserProfile: (updates: Partial<User>) => void;
 }
@@ -136,17 +137,91 @@ export const INITIAL_DAILY_TASKS: DailyTask[] = [
 
 export interface UserDataStore {
   streakDays: number;
+  lastVisitDate: string;
+  visitDates: string[];
   lastPracticeDate: string;
   dailyTasks: DailyTask[];
   practiceSessions: PracticeSession[];
 }
 
+export function getLocalDateKey(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function getCalendarDayDiff(fromDateKey: string, toDateKey: string): number {
+  if (!fromDateKey || !toDateKey) return 0;
+  const [fy, fm, fd] = fromDateKey.split('-').map(Number);
+  const [ty, tm, td] = toDateKey.split('-').map(Number);
+  if (!fy || !fm || !fd || !ty || !tm || !td) return 0;
+  const fromUtc = Date.UTC(fy, fm - 1, fd);
+  const toUtc = Date.UTC(ty, tm - 1, td);
+  return Math.round((toUtc - fromUtc) / (24 * 60 * 60 * 1000));
+}
+
 export function createFreshUserData(): UserDataStore {
   return {
     streakDays: 0,
+    lastVisitDate: '',
+    visitDates: [],
     lastPracticeDate: '',
     dailyTasks: INITIAL_DAILY_TASKS.map((t) => ({ ...t, completed: false, completedAt: undefined })),
     practiceSessions: []
+  };
+}
+
+/**
+ * Updates a user's daily-visit streak:
+ * - First-ever visit / registration starts at streakDays = 0.
+ * - Visiting again on the same calendar day keeps streakDays unchanged.
+ * - Visiting on the next consecutive calendar day increases streakDays by +1.
+ * - Missing one or more calendar days resets streakDays to 0.
+ */
+export function applyDailyVisit(data: UserDataStore, todayKey: string = getLocalDateKey()): UserDataStore {
+  const existingDates = Array.isArray(data.visitDates) ? data.visitDates : [];
+  const nextVisitDates = existingDates.includes(todayKey)
+    ? existingDates
+    : [...existingDates, todayKey].sort();
+
+  // First visit for a newly signed-up / first-time user: start streak at 0
+  if (!data.lastVisitDate) {
+    return {
+      ...data,
+      streakDays: 0,
+      lastVisitDate: todayKey,
+      visitDates: nextVisitDates
+    };
+  }
+
+  // Already visited today: do not double-count
+  if (data.lastVisitDate === todayKey) {
+    return {
+      ...data,
+      visitDates: nextVisitDates
+    };
+  }
+
+  const diffDays = getCalendarDayDiff(data.lastVisitDate, todayKey);
+  if (diffDays < 0) {
+    // Device clock moved backward; keep current streak intact
+    return data;
+  }
+
+  const nextStreak = diffDays === 1 ? data.streakDays + 1 : 0;
+  const freshTasksForNewDay = data.dailyTasks.map((t) => ({
+    ...t,
+    completed: false,
+    completedAt: undefined
+  }));
+
+  return {
+    ...data,
+    streakDays: nextStreak,
+    lastVisitDate: todayKey,
+    visitDates: nextVisitDates,
+    dailyTasks: freshTasksForNewDay
   };
 }
 
@@ -165,7 +240,9 @@ export function loadUserDataForUser(emailOrId: string | undefined): UserDataStor
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         return {
-          streakDays: typeof parsed.streakDays === 'number' ? parsed.streakDays : 0,
+          streakDays: typeof parsed.streakDays === 'number' && parsed.streakDays >= 0 ? parsed.streakDays : 0,
+          lastVisitDate: typeof parsed.lastVisitDate === 'string' ? parsed.lastVisitDate : '',
+          visitDates: Array.isArray(parsed.visitDates) ? parsed.visitDates.filter((d: unknown) => typeof d === 'string') : [],
           lastPracticeDate: typeof parsed.lastPracticeDate === 'string' ? parsed.lastPracticeDate : '',
           dailyTasks: Array.isArray(parsed.dailyTasks) && parsed.dailyTasks.length > 0
             ? parsed.dailyTasks
@@ -264,28 +341,6 @@ export function findAccountByEmail(email: string): User | undefined {
   return accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase());
 }
 
-const DEMO_THERAPIST: User = {
-  id: 'usr-dr-marcus',
-  email: 'marcus.vance@speechclinic.org',
-  fullName: 'Dr. Marcus Vance, CCC-SLP',
-  role: 'therapist',
-  avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80',
-  credentials: 'Ph.D., CCC-SLP, BCS-F',
-  specialization: 'Fluency Disorders & Neurogenic Stuttering',
-  clinicName: 'Stuttering & Neuro-Fluency Institute',
-  preferredTheme: 'teal',
-  fontSize: 'normal',
-  emailVerified: true,
-  verificationStatus: 'verified',
-  licenseNumber: 'RCI-SLP-49201',
-  institution: 'National Institute for Speech & Hearing Sciences',
-  yearsOfExperience: 16,
-  dpdpConsent: true,
-  researchConsent: false,
-  twoFactorEnabled: true,
-  activeSessions: INITIAL_SESSIONS
-};
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(() => {
     const saved = localStorage.getItem('fluency_user');
@@ -363,18 +418,46 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [remainingInactivitySeconds, setRemainingInactivitySeconds] = useState<number>(60);
   const lastActivityRef = useRef<number>(Date.now());
 
-  // Real-time Streak and Practice tracking - STRICTLY USER-SCOPED
+  // Real-time Streak and Daily Visit tracking - STRICTLY USER-SCOPED (starts at 0)
   const [streakDays, setStreakDaysState] = useState<number>(() => {
     const savedUserRaw = localStorage.getItem('fluency_user');
     if (savedUserRaw) {
       try {
         const parsed = JSON.parse(savedUserRaw);
         if (parsed?.email) {
-          return loadUserDataForUser(parsed.email).streakDays;
+          const updated = applyDailyVisit(loadUserDataForUser(parsed.email));
+          saveUserDataForUser(parsed.email, updated);
+          return updated.streakDays;
         }
       } catch (e) {}
     }
     return 0;
+  });
+
+  const [lastVisitDate, setLastVisitDate] = useState<string>(() => {
+    const savedUserRaw = localStorage.getItem('fluency_user');
+    if (savedUserRaw) {
+      try {
+        const parsed = JSON.parse(savedUserRaw);
+        if (parsed?.email) {
+          return loadUserDataForUser(parsed.email).lastVisitDate;
+        }
+      } catch (e) {}
+    }
+    return '';
+  });
+
+  const [visitDates, setVisitDates] = useState<string[]>(() => {
+    const savedUserRaw = localStorage.getItem('fluency_user');
+    if (savedUserRaw) {
+      try {
+        const parsed = JSON.parse(savedUserRaw);
+        if (parsed?.email) {
+          return loadUserDataForUser(parsed.email).visitDates;
+        }
+      } catch (e) {}
+    }
+    return [];
   });
 
   const [lastPracticeDate, setLastPracticeDate] = useState<string>(() => {
@@ -421,34 +504,73 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return [];
   });
 
-  // Load respective user data whenever active user changes
+  // Load respective user data and record today's visit whenever active user changes
   useEffect(() => {
     if (user?.email) {
-      const uData = loadUserDataForUser(user.email);
+      const uData = applyDailyVisit(loadUserDataForUser(user.email));
+      saveUserDataForUser(user.email, uData);
       setStreakDaysState(uData.streakDays);
+      setLastVisitDate(uData.lastVisitDate);
+      setVisitDates(uData.visitDates);
       setLastPracticeDate(uData.lastPracticeDate);
       setDailyTasks(uData.dailyTasks);
       setPracticeSessions(uData.practiceSessions);
     } else {
       // Unauthenticated state: clean fresh baseline
       setStreakDaysState(0);
+      setLastVisitDate('');
+      setVisitDates([]);
       setLastPracticeDate('');
       setDailyTasks(INITIAL_DAILY_TASKS.map((t) => ({ ...t, completed: false, completedAt: undefined })));
       setPracticeSessions([]);
     }
   }, [user?.email]);
 
-  // Persist user-scoped data whenever streak, tasks, or sessions change
+  // Persist user-scoped data whenever streak, visit history, tasks, or sessions change
   useEffect(() => {
     if (user?.email) {
       saveUserDataForUser(user.email, {
         streakDays,
+        lastVisitDate,
+        visitDates,
         lastPracticeDate,
         dailyTasks,
         practiceSessions
       });
     }
-  }, [user?.email, streakDays, lastPracticeDate, dailyTasks, practiceSessions]);
+  }, [user?.email, streakDays, lastVisitDate, visitDates, lastPracticeDate, dailyTasks, practiceSessions]);
+
+  // Automatically record a new daily visit if the user stays signed in across midnight or returns on a new day
+  const currentDateKey = getLocalDateKey(currentTime);
+  useEffect(() => {
+    if (!user?.email) return;
+
+    const syncDailyVisit = () => {
+      const todayKey = getLocalDateKey(new Date());
+      const stored = loadUserDataForUser(user.email);
+      if (stored.lastVisitDate !== todayKey) {
+        const updated = applyDailyVisit(stored, todayKey);
+        saveUserDataForUser(user.email, updated);
+        setStreakDaysState(updated.streakDays);
+        setLastVisitDate(updated.lastVisitDate);
+        setVisitDates(updated.visitDates);
+        setDailyTasks(updated.dailyTasks);
+      }
+    };
+
+    syncDailyVisit();
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        syncDailyVisit();
+      }
+    };
+    window.addEventListener('focus', syncDailyVisit);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener('focus', syncDailyVisit);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, [user?.email, currentDateKey]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -586,7 +708,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const isClinician =
       roleOverride === 'therapist' ||
       cleanEmail.includes('dr.') ||
-      cleanEmail.includes('marcus') ||
       cleanEmail.includes('slp') ||
       cleanEmail.includes('therapist');
 
@@ -595,10 +716,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     if (!targetUser) {
       // Create user account from login credentials dynamically
-      const displayName = cleanEmail.includes('marcus')
-        ? 'Dr. Marcus Vance, CCC-SLP'
-        : formatNameFromEmail(cleanEmail);
-
+      const displayName = formatNameFromEmail(cleanEmail);
       const targetRole: UserRole = isClinician ? 'therapist' : (roleOverride || 'patient');
 
       targetUser = {
@@ -648,9 +766,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('fluency_user', JSON.stringify(targetUser));
     localStorage.setItem('fluency_token', mockToken);
 
-    // Explicitly load this respective user's data into state
-    const personalData = loadUserDataForUser(targetUser.email);
+    // Load user data and record today's visit (starts at 0, increments on consecutive daily visits)
+    const personalData = applyDailyVisit(loadUserDataForUser(targetUser.email));
+    saveUserDataForUser(targetUser.email, personalData);
     setStreakDaysState(personalData.streakDays);
+    setLastVisitDate(personalData.lastVisitDate);
+    setVisitDates(personalData.visitDates);
     setLastPracticeDate(personalData.lastPracticeDate);
     setDailyTasks(personalData.dailyTasks);
     setPracticeSessions(personalData.practiceSessions);
@@ -670,7 +791,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!pending2FAUser) {
       return { success: false, error: 'No active sign-in session to verify.' };
     }
-    // Accept valid 6-digit code or demo default 123456
     if (totpCode.trim().length === 6) {
       const authenticatedUser = pending2FAUser;
       setUser(authenticatedUser);
@@ -680,8 +800,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('fluency_user', JSON.stringify(authenticatedUser));
       localStorage.setItem('fluency_token', mockToken);
 
-      const personalData = loadUserDataForUser(authenticatedUser.email);
+      const personalData = applyDailyVisit(loadUserDataForUser(authenticatedUser.email));
+      saveUserDataForUser(authenticatedUser.email, personalData);
       setStreakDaysState(personalData.streakDays);
+      setLastVisitDate(personalData.lastVisitDate);
+      setVisitDates(personalData.visitDates);
       setLastPracticeDate(personalData.lastPracticeDate);
       setDailyTasks(personalData.dailyTasks);
       setPracticeSessions(personalData.practiceSessions);
@@ -801,6 +924,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setToken(null);
     setPending2FAUser(null);
     setStreakDaysState(0);
+    setLastVisitDate('');
+    setVisitDates([]);
     setLastPracticeDate('');
     setDailyTasks(INITIAL_DAILY_TASKS.map((t) => ({ ...t, completed: false, completedAt: undefined })));
     setPracticeSessions([]);
@@ -879,66 +1004,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     URL.revokeObjectURL(url);
   };
 
-  // Quick Demo Role Switcher
-  const switchDemoRole = (targetRole: UserRole) => {
-    if (targetRole === 'therapist') {
-      setUser(DEMO_THERAPIST);
-      const mockToken = `jwt-therapist-${DEMO_THERAPIST.id}`;
-      setToken(mockToken);
-      localStorage.setItem('fluency_user', JSON.stringify(DEMO_THERAPIST));
-      localStorage.setItem('fluency_token', mockToken);
-      saveAccountToRegistry(DEMO_THERAPIST);
-      setCurrentPage('admin');
-    } else {
-      // Find registered patient in registry or preserve current user as patient
-      const stored = getStoredAccounts();
-      const existingPatient = stored.find((a) => a.role === 'patient');
-
-      let patientUser: User;
-      if (existingPatient) {
-        patientUser = existingPatient;
-      } else if (user && user.role !== 'therapist') {
-        patientUser = user;
-      } else {
-        const defaultName = user?.fullName && !user.fullName.includes('Marcus') ? user.fullName : 'Patient Member';
-        patientUser = {
-          id: `usr-patient-${Date.now()}`,
-          email: user?.email && !user.email.includes('marcus') ? user.email : 'patient@stuttercare.ai',
-          fullName: defaultName,
-          role: 'patient',
-          avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(defaultName)}`,
-          preferredTheme: appTheme,
-          fontSize: fontSize,
-          baselineDisfluencyRate: 5.6,
-          streakDays: 0,
-          emailVerified: true,
-          verificationStatus: 'verified',
-          stutterSeverity: 'moderate',
-          primaryGoal: 'Conquer anticipatory phone call blocks with gentle onset',
-          dpdpConsent: true,
-          researchConsent: true,
-          twoFactorEnabled: false,
-          activeSessions: INITIAL_SESSIONS
-        };
-      }
-
-      saveAccountToRegistry(patientUser);
-      setUser(patientUser);
-      const mockToken = `jwt-patient-${patientUser.id}`;
-      setToken(mockToken);
-      localStorage.setItem('fluency_user', JSON.stringify(patientUser));
-      localStorage.setItem('fluency_token', mockToken);
-
-      const pData = loadUserDataForUser(patientUser.email);
-      setStreakDaysState(pData.streakDays);
-      setLastPracticeDate(pData.lastPracticeDate);
-      setDailyTasks(pData.dailyTasks);
-      setPracticeSessions(pData.practiceSessions);
-
-      setCurrentPage('dashboard');
-    }
-  };
-
   // Update profile for currently logged-in user
   const updateUserProfile = (updates: Partial<User>) => {
     if (!user) return;
@@ -969,6 +1034,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         authSubPage,
         authParamToken,
         streakDays,
+        lastVisitDate,
+        visitDates,
         lastPracticeDate,
         dailyTasks,
         currentTime,
@@ -997,7 +1064,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         deleteAccountWithGracePeriod,
         cancelAccountDeletion,
         downloadUserData,
-        switchDemoRole,
         dismissInactivityWarning,
         updateUserProfile
       }}

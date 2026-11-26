@@ -690,34 +690,6 @@ export const AuthPages: React.FC<AuthPagesProps> = ({ initialMode ='login' }) =>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              {/* Quick Clinical Testing Preset Card */}
-              <div className="pt-3 border-t border-slate-100 space-y-1.5">
-                <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 text-center">
-                  Quick Access Demo Credentials
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('marcus.vance@speechclinic.org');
-                    setPassword('slpSpecialist2026!');
-                    setRole('therapist');
-                  }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-teal-50/80 border border-slate-200 text-xs text-slate-700 font-medium text-left flex items-center justify-between group transition-all"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xs">
-                      SLP
-                    </div>
-                    <div>
-                      <div className="font-semibold text-slate-900 ">Dr. Marcus Vance, CCC-SLP</div>
-                      <div className="text-[10px] text-slate-500">Clinician Portal • Full caseload access</div>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-bold text-teal-700 px-2 py-0.5 rounded bg-teal-50 border border-teal-200/60 group-hover:bg-teal-600 group-hover:text-white transition-all">
-                    Load
-                  </span>
-                </button>
-              </div>
             </form>
           )}
 
@@ -786,7 +758,7 @@ export const AuthPages: React.FC<AuthPagesProps> = ({ initialMode ='login' }) =>
                     type="text"
                     autoComplete="name"
                     required
-                    placeholder={role === 'therapist' ? 'e.g. Dr. Marcus Vance, CCC-SLP' : 'e.g. Sarah Miller'}
+                    placeholder={role === 'therapist' ? 'e.g. Dr. Sarah Chen, CCC-SLP' : 'e.g. Sarah Miller'}
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     onBlur={() => handleBlur('fullName')}

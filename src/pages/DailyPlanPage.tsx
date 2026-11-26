@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, getLocalDateKey } from '../context/AuthContext';
 import {
   CalendarCheck,
   Flame,
@@ -24,6 +24,7 @@ import { DailyTask } from '../types';
 export const DailyPlanPage: React.FC = () => {
   const {
     streakDays,
+    visitDates,
     dailyTasks,
     toggleDailyTask,
     completeDailyTask,
@@ -65,17 +66,17 @@ export const DailyPlanPage: React.FC = () => {
   const completionPercentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
   const isAllCompleted = totalCount > 0 && completedCount === totalCount;
 
-  // Real-time 7-day week calendar generation
+  // Real-time 7-day week calendar generation (Monday -> Sunday of current week)
   const todayDayIndex = currentTime.getDay(); // 0 = Sunday, 1 = Monday...
-  const daysOfWeek = [
-    { label: 'Mon', index: 1 },
-    { label: 'Tue', index: 2 },
-    { label: 'Wed', index: 3 },
-    { label: 'Thu', index: 4 },
-    { label: 'Fri', index: 5 },
-    { label: 'Sat', index: 6 },
-    { label: 'Sun', index: 0 }
-  ];
+  const mondayOffset = todayDayIndex === 0 ? -6 : 1 - todayDayIndex;
+  const daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label, idx) => {
+    const dayDate = new Date(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate() + mondayOffset + idx);
+    return {
+      label,
+      index: dayDate.getDay(),
+      dateKey: getLocalDateKey(dayDate)
+    };
+  });
 
   const handleToggle = (taskId: string) => {
     const target = dailyTasks.find((t) => t.id === taskId);
@@ -133,7 +134,7 @@ export const DailyPlanPage: React.FC = () => {
             </h1>
 
             <p className="text-sm text-stone-600 ">
-              {formattedDate} • Prescribed by Dr. Marcus Vance, CCC-SLP
+              {formattedDate} • Personalized Daily Fluency & Breathwork Routine
             </p>
           </div>
 
@@ -148,7 +149,7 @@ export const DailyPlanPage: React.FC = () => {
                   Current Streak
                 </div>
                 <div className="text-lg font-bold text-amber-950 ">
-                  {streakDays} Days Consistent
+                  {streakDays} {streakDays === 1 ? 'Day' : 'Days'} Consistent
                 </div>
               </div>
             </div>
@@ -206,8 +207,8 @@ export const DailyPlanPage: React.FC = () => {
         <div className="grid grid-cols-7 gap-2 sm:gap-3 text-center">
           {daysOfWeek.map((day) => {
             const isToday = day.index === todayDayIndex;
-            const isPast = day.index < todayDayIndex && day.index !== 0;
-            const isCompleted = isToday ? completedCount > 0 : isPast;
+            const isVisited = visitDates.includes(day.dateKey);
+            const isCompleted = isToday ? (isVisited || completedCount > 0) : isVisited;
 
             return (
               <div

@@ -159,7 +159,7 @@ export const ProgressPage: React.FC = () => {
           <span className="text-xs text-slate-400 font-semibold">Current Practice Streak</span>
           <p className="mt-2 text-3xl font-bold text-orange-500">{streakDays} {streakDays === 1 ? 'Day' : 'Days'}</p>
           <p className="mt-1 text-xs text-slate-500 font-medium">
-            {streakDays > 0 ? 'Consistent Daily Vocal Warmups' : 'Ready to start Day 1 practice'}
+            {streakDays > 0 ? 'Consistent Daily Visits & Warmups' : 'Visit daily to build your streak'}
           </p>
         </div>
 

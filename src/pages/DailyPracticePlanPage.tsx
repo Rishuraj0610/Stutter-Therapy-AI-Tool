@@ -96,7 +96,7 @@ export const createFresh7DayPlans = (): DailyPracticePlan[] => [
 ];
 
 export const DailyPracticePlanPage: React.FC = () => {
-  const { user, token, setCurrentPage, streakDays, setStreakDays } = useAuth();
+  const { user, token, setCurrentPage, streakDays } = useAuth();
   
   const planStorageKey = user?.email
     ? `fluency_plans_${user.email.toLowerCase()}`
@@ -178,15 +178,12 @@ export const DailyPracticePlanPage: React.FC = () => {
           } else if (Array.isArray(data)) {
             setPlans(data);
           }
-          if (typeof data.streakDays === 'number') {
-            setStreakDays(data.streakDays);
-          }
           if (data.remindersEnabled !== undefined) {
             setRemindersEnabled(data.remindersEnabled);
           }
           if (data.reminderTime) {
             // Normalize to HH:MM format if needed
-            const timeStr = data.reminderTime.includes('')
+            const timeStr = data.reminderTime.includes(' ')
               ? (data.reminderTime.startsWith('08') ? '08:30' : '09:00')
               : data.reminderTime;
             setReminderTime(timeStr);
@@ -202,7 +199,7 @@ export const DailyPracticePlanPage: React.FC = () => {
       }
     };
     fetchPlan();
-  }, [token, setStreakDays]);
+  }, [token]);
 
   const toggleTask = async (taskId: string, currentCompleted: boolean) => {
     const nextCompleted = !currentCompleted;
@@ -238,9 +235,6 @@ export const DailyPracticePlanPage: React.FC = () => {
 
       if (res.ok) {
         const data = await res.json();
-        if (typeof data.streakDays === 'number') {
-          setStreakDays(data.streakDays);
-        }
         if (Array.isArray(data.plans)) {
           setPlans(data.plans);
         }
@@ -329,7 +323,7 @@ export const DailyPracticePlanPage: React.FC = () => {
                     Current Verified Streak:
                   </span>
                   <span className="font-display font-extrabold text-amber-700 text-sm">
-                    {streakDays} Consecutive Days
+                    {streakDays} Consecutive {streakDays === 1 ? 'Day' : 'Days'}
                   </span>
                 </div>
               </div>

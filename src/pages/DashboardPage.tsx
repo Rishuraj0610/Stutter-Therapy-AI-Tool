@@ -194,7 +194,7 @@ export const DashboardPage: React.FC = () => {
                 {streakDays} {streakDays === 1 ? 'Day' : 'Days'} Consistent
               </p>
               <p className="text-xs text-emerald-700 font-medium mt-0.5">
-                {streakDays > 0 ? 'On track for weekly goal' : 'Start your first practice today'}
+                {streakDays > 0 ? 'On track for weekly goal' : 'Visit daily to build your streak'}
               </p>
             </div>
           </div>

@@ -32,7 +32,6 @@ export const ProfilePage: React.FC = () => {
   const {
     user,
     role,
-    switchDemoRole,
     logout,
     fontSize,
     setFontSize,
@@ -781,57 +780,6 @@ export const ProfilePage: React.FC = () => {
               Large +
             </button>
           </div>
-        </div>
-      </div>
-
-      {/* Role Switching for Demonstration */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck className="w-5 h-5 text-indigo-600" />
-          <div>
-            <h3 className="font-bold text-sm text-slate-900 ">
-              Switch Platform Perspectives
-            </h3>
-            <p className="text-xs text-slate-500">
-              Quickly test the platform as an active Speech Patient or a Licensed Doctor / Therapist
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <button
-            onClick={() => switchDemoRole('patient')}
-            className={`p-4 rounded-2xl border text-left transition-all ${
-              role === 'patient'
-                ? 'border-teal-600 bg-teal-50/60 shadow-xs'
-                : 'border-slate-200 hover:border-slate-300'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-slate-900 ">Patient Perspective</span>
-              {role === 'patient' && <Check className="w-4 h-4 text-teal-600" />}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              Access the ML speech spectrogram lab, daily exercises, doctor booking, and AI counsellor.
-            </p>
-          </button>
-
-          <button
-            onClick={() => switchDemoRole('therapist')}
-            className={`p-4 rounded-2xl border text-left transition-all ${
-              role === 'therapist'
-                ? 'border-teal-600 bg-teal-50/60 shadow-xs'
-                : 'border-slate-200 hover:border-slate-300'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-slate-900 ">Speech Doctor Perspective</span>
-              {role === 'therapist' && <Check className="w-4 h-4 text-teal-600" />}
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              Clinician view: review incoming patient recordings, manage appointment schedules, and prescribe drills.
-            </p>
-          </button>
         </div>
       </div>
 

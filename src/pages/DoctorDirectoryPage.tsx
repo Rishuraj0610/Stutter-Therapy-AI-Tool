@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 
 export const DoctorDirectoryPage: React.FC = () => {
-  const { user, token, isAuthenticated, setCurrentPage, login } = useAuth();
+  const { user, token, isAuthenticated, setCurrentPage } = useAuth();
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [activeTab, setActiveTab] = useState<'directory' |'my_appointments' |'doctor_portal'>('directory');
@@ -388,12 +388,10 @@ export const DoctorDirectoryPage: React.FC = () => {
             <span>Are you a licensed Speech Clinician?</span>
             <button
               type="button"
-              onClick={() => {
-                login('marcus.vance@speechclinic.org', 'slpSpecialist2026!', true, 'therapist');
-              }}
+              onClick={() => setCurrentPage('login')}
               className="text-teal-700 font-bold hover:underline"
             >
-              Quick SLP Clinician Sign In
+              Sign In to Clinician Portal
             </button>
           </div>
         </div>
@@ -869,14 +867,6 @@ export const DoctorDirectoryPage: React.FC = () => {
                   className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs transition-colors"
                 >
                   Sign In with Clinician Account
-                </button>
-                <button
-                  onClick={() => {
-                    login('marcus.vance@speechclinic.org', 'slpSpecialist2026!', true, 'therapist');
-                  }}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors"
-                >
-                  Load Dr. Marcus Vance (Demo SLP)
                 </button>
               </div>
             </div>
