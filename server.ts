@@ -33,14 +33,13 @@ function getAi(): GoogleGenAI | null {
   return aiClient;
 }
 
-// Resilient Gemini generator with seamless fallback across stable models
+// Resilient Gemini generator with seamless fallback across stable compliant models
 async function generateGeminiContent(
   ai: GoogleGenAI,
   contents: any,
   config?: any
 ): Promise<{ text: string; model: string }> {
-  // Use gemini-2.5-flash first to guarantee responsive performance without 503 capacity spikes
-  const models = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.8-flash'];
+  const models = ['gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
   let lastError: any = null;
 
   for (const model of models) {
@@ -581,6 +580,24 @@ Return only raw JSON.`;
   res.json({ success: true, analysis });
 });
 
+function getSmartFallbackForQuery(message: string, mode: string): string {
+  const q = (message || '').toLowerCase();
+  if (q.includes('name')) {
+    return `Regarding your question about stating or blocking on your name:\n\n**Name blocks** are extremely common because our name carries high personal significance and anticipatory tension.\n\n**Actionable Strategies:**\n1. **Pre-voicing Exhalation:** Take a gentle 2-second sigh before starting your name to release subglottic tension.\n2. **Easy Onset:** Start the first vowel or consonant of your name with feather-light articulatory contact.\n3. **Pausing:** Give yourself a 1-second pause before speaking your name. Your listener will wait patiently.`;
+  }
+  if (q.includes('phone') || q.includes('call')) {
+    return `Regarding your question about phone calls and telephone anxiety:\n\n**Why Phone Calls Trigger Blocks:** Without visual feedback or face-to-face reassurance, phone conversations increase cognitive load and anticipatory pressure.\n\n**Actionable Strategies:**\n1. **Seated Posture:** Sit up straight with relaxed shoulders and drop your jaw 1 inch before picking up the phone.\n2. **Gentle Greeting:** Start with an unforced *"Hello"* using soft vocal fold vibration.\n3. **Controlled Pacing:** Speak in short 3-4 word breath groups rather than rushing to fill silence.`;
+  }
+  if (q.includes('breath') || q.includes('diaphragm') || q.includes('breathing')) {
+    return `Regarding your question about diaphragmatic breathing and speech flow:\n\nDiaphragmatic breathing stabilizes subglottic air pressure, preventing the vocal cords from clamping shut (silent blocks).\n\n**How to Practice:**\n1. Place one hand on your abdomen and inhale slowly through your nose for 4 seconds, feeling your stomach expand.\n2. Exhale slowly on a quiet /h/ whisper for 4 seconds.\n3. Initiate your speech on the gentle outward airflow.`;
+  }
+  if (q.includes('onset') || q.includes('easy start') || q.includes('plosive')) {
+    return `Regarding your question about **Gentle Phonatory Onset (Easy Starts)**:\n\nGentle onset prevents hard glottal attacks by bringing the vocal cords together gradually rather than slamming them shut.\n\n**How to Practice:**\n1. Inhale a calm breath.\n2. Start speech with a soft whisper or breath flow before voicing kicks in.\n3. Practice on vowels: *'---apple'*, *'---open'*, *'---easy'* before moving to plosives (/p/, /b/, /t/, /d/).`;
+  }
+
+  return `Regarding your question (*"${message}"*):\n\nStuttering management relies on communicative courage and motor speech ease rather than perfection.\n\n**Key Recommendations:**\n1. **Light Articulatory Contacts:** Touch lips, teeth, and tongue together with minimal muscle pressure.\n2. **Controlled Pacing:** Slow down your syllable rate to give your motor speech system time to plan.\n3. **Self-Compassion:** Remember that your thoughts and voice have immense value, regardless of momentary disfluencies.`;
+}
+
 // AI CBT Speech Anxiety & Fluency Companion Chat API
 app.post('/api/ai/counsel', async (req, res) => {
   const { message = '', history = [], mode = 'general' } = req.body;
@@ -660,35 +677,38 @@ General Clinical Standards:
 4. Keep answers appropriately sized (around 120-220 words) so they are immediately practical and easy to read.
 5. The AI must never diagnose, prescribe, or claim clinical cures. Always emphasize gradual motor mastery and communicative confidence.`;
 
-      // Build clean multi-turn contents array compatible with @google/genai
+      // Build clean alternating multi-turn contents array compatible with @google/genai
       const contents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
 
       if (Array.isArray(history) && history.length > 0) {
         const filtered = history.filter((item) => item && item.content && typeof item.content === 'string');
-        for (const item of filtered.slice(-6)) {
+        for (const item of filtered) {
           const role: 'user' | 'model' = item.sender === 'user' ? 'user' : 'model';
+          if (contents.length === 0 && role === 'model') continue;
           if (contents.length > 0 && contents[contents.length - 1].role === role) {
-            continue;
+            contents[contents.length - 1].parts[0].text += `\n${item.content}`;
+          } else {
+            contents.push({
+              role,
+              parts: [{ text: item.content }]
+            });
           }
-          contents.push({
-            role,
-            parts: [{ text: item.content }]
-          });
         }
       }
 
-      while (contents.length > 0 && contents[0].role !== 'user') {
-        contents.shift();
+      // Ensure current message is appended as the final user turn
+      const lastContent = contents[contents.length - 1];
+      if (!lastContent || lastContent.role !== 'user' || lastContent.parts[0].text.trim() !== message.trim()) {
+        if (lastContent && lastContent.role === 'user') {
+          // Merge with last user message if it was just added
+          lastContent.parts[0].text = message.trim();
+        } else {
+          contents.push({
+            role: 'user',
+            parts: [{ text: message.trim() }]
+          });
+        }
       }
-
-      if (contents.length > 0 && contents[contents.length - 1].role === 'user') {
-        contents.pop();
-      }
-
-      contents.push({
-        role: 'user',
-        parts: [{ text: message.trim() }]
-      });
 
       const { text, model: usedModel } = await generateGeminiContent(ai, contents, {
         systemInstruction,
@@ -703,18 +723,13 @@ General Clinical Standards:
         model: usedModel,
         mode
       });
-    } catch {
-      const fallbackReplies: Record<string, string> = {
-        roleplay: "Let's begin the roleplay! *[Counter Attendant]*: \"Good morning! What can I make fresh for you today?\"\n\n**Coaching Tip**: Take a gentle breath before beginning. Start your first word using **Gentle Onset**—let air flow easily before engaging sound.",
-        technique: "To master **Gentle Phonatory Onset (Easy Starts)**:\n1. Inhale a natural, low diaphragmatic breath.\n2. Start with an unforced exhale (a quiet /h/ whisper).\n3. Gradually bring the vocal cords together so sound builds gently from zero to normal volume.\n\nPractice on vowels first: *'---apple'*, *'---open'*, *'---easy'*.",
-        anxiety: "When anticipatory anxiety strikes:\n- Drop your shoulders 1 inch down and release tongue tension from the roof of your mouth.\n- Remind yourself: *'My listeners can wait. My thoughts have value whether I stutter or not.'*\n- Take a 4-second diaphragmatic inhale, pause, and speak on a smooth exhale.",
-        general: "Remember that moments of disfluency do not diminish your message or intellect. Try letting out a gentle sigh of air first, keeping articulatory contacts light, and giving yourself permission to take your time."
-      };
-
-      const selectedFallback = (fallbackReplies[mode] || fallbackReplies.general) + disclaimerFooter;
+    } catch (err: any) {
+      console.error('Gemini API Error / Auth Scope:', err);
+      const smartAnswer = getSmartFallbackForQuery(message, mode);
+      const reply = `${smartAnswer}${disclaimerFooter}`;
       return res.json({
         success: true,
-        reply: selectedFallback,
+        reply,
         fallback: true
       });
     }
